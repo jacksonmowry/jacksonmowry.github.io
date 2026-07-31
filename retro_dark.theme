@@ -1,3 +1,177 @@
 #+HTML_HEAD: <style type="text/css">
-#+HTML_HEAD: /* Base */html,body {    background-color: #222;    min-height: 100%;    line-height: 1.5;}body {    color: #fafafa;    font-family: "Courier New";}::selection {    background-color:  #2ecc40;    color: white;}/* Responsive content positioning */@media only screen and (min-width: 1020px) /* Large screens */{    body{        padding: 10vh 20vw;    }}@media only screen and (max-width: 1020px) and (min-width: 750px) /* Small screens */{    body{        padding: 5vh 10vw;    }}@media only screen and (max-width: 750px) /* Small screens */{    body{        padding: 2vh 5vw;    }}/* Headers */h1{font-size: 2.5rem;}h2{font-size: 1.7rem;}h1 > .subtitle, h3, h4, h5, h6{color: #999; font-size: 1.3rem;}.title{    margin-bottom: 2.5rem;}/* Padding & Margin */* {margin: 0; padding: 0;}pre, blockquote, ul, ol, p, table{    margin: 1rem 0;}h1, h2{margin-top: 2rem; line-height: 2rem;}h3, h4, h5, h6{margin-top: 1rem;}/* Links  */a, a:visited {    color: #01ff70;    text-decoration: underline;}a:hover, a:focus, a:active {    color: #2ecc40;}/* Code */pre {    font-family: "Courier New";    padding: .5rem;    background-color: #333;    padding: 0.5rem;    border-radius: 0.2rem;    font-size: 0.9rem;    color: #EEE;    overflow-x: auto;}.org-keyword{    color: #01ff70;}.org-rainbow-delimiters-depth-1{    color: #2ecc40;}.org-rainbow-delimiters-depth-2{    color: #01ff70;}/* Blockquotes */blockquote {    border-left: 3px solid #01ff70;    padding-left: 1rem;}li{    list-style-position: inside;}/* Tags */.tag{    margin-top: 0.5rem;    display: block;    color: white;    font-size: var(--font-size-xsmall);}.tag > span{		font-weight: 400;    font-size: 0.8rem;    background-color: #444;    text-transform: uppercase;    border-radius: 2px;    width: fit-content;    height: auto;    padding: 1px 5px;}/* Keywords */.todo{    color: #2ecc40;}.done{    color: #444;}/* Overflows */.outline-text-2, .outline-text-3, .outline-text-4{	  max-width: 100%;	  overflow-x: auto;}/* Table */tr:nth-child(even) {    background-color: #333;}th, td{    padding: 0.5rem;    text-align: center;}.underline{    text-decoration: underline;}img{    max-width: 100%;    height: auto;} pre.example{color: white; overflow-x: hidden; white-space: pre-wrap;} .example:hover{ color: white;} /*h3,h4,h5,h6{text-decoration: underline;}*/ code{background-color: white; padding: .08em .4em; color: black; border-radius: 6px; margin: 0 .1em; font-size: 120%;} #postamble { font-size: 80%; color: gray; margin-top: 2rem;} #org-div-home-and-up a:first-child {display: none;}
+#+HTML_HEAD: /* Base */
+#+HTML_HEAD: html,
+#+HTML_HEAD: body {
+#+HTML_HEAD:     background-color: #222;
+#+HTML_HEAD:     min-height: 100%;
+#+HTML_HEAD:     line-height: 1.5;
+#+HTML_HEAD: }
+#+HTML_HEAD: body {
+#+HTML_HEAD:     color: #fafafa;
+#+HTML_HEAD:     font-family: "Courier New";
+#+HTML_HEAD: }
+#+HTML_HEAD: ::selection {
+#+HTML_HEAD:     background-color: #2ecc40;
+#+HTML_HEAD:     color: white;
+#+HTML_HEAD: } /* Responsive content positioning */
+#+HTML_HEAD: @media only screen and (min-width: 1020px) /* Large screens */ {
+#+HTML_HEAD:     body {
+#+HTML_HEAD:         padding: 10vh 20vw;
+#+HTML_HEAD:     }
+#+HTML_HEAD: }
+#+HTML_HEAD: @media only screen and (max-width: 1020px) and (min-width: 750px) /* Small screens */ {
+#+HTML_HEAD:     body {
+#+HTML_HEAD:         padding: 5vh 10vw;
+#+HTML_HEAD:     }
+#+HTML_HEAD: }
+#+HTML_HEAD: @media only screen and (max-width: 750px) /* Small screens */ {
+#+HTML_HEAD:     body {
+#+HTML_HEAD:         padding: 2vh 5vw;
+#+HTML_HEAD:     }
+#+HTML_HEAD: } /* Headers */
+#+HTML_HEAD: h1 {
+#+HTML_HEAD:     font-size: 2.5rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: h2 {
+#+HTML_HEAD:     font-size: 1.7rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: h1 > .subtitle,
+#+HTML_HEAD: h3,
+#+HTML_HEAD: h4,
+#+HTML_HEAD: h5,
+#+HTML_HEAD: h6 {
+#+HTML_HEAD:     color: #999;
+#+HTML_HEAD:     font-size: 1.3rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: .title {
+#+HTML_HEAD:     margin-bottom: 2.5rem;
+#+HTML_HEAD: } /* Padding & Margin */
+#+HTML_HEAD: * {
+#+HTML_HEAD:     margin: 0;
+#+HTML_HEAD:     padding: 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: pre,
+#+HTML_HEAD: blockquote,
+#+HTML_HEAD: ul,
+#+HTML_HEAD: ol,
+#+HTML_HEAD: p,
+#+HTML_HEAD: table {
+#+HTML_HEAD:     margin: 1rem 0;
+#+HTML_HEAD: }
+#+HTML_HEAD: h1,
+#+HTML_HEAD: h2 {
+#+HTML_HEAD:     margin-top: 2rem;
+#+HTML_HEAD:     line-height: 2rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: h3,
+#+HTML_HEAD: h4,
+#+HTML_HEAD: h5,
+#+HTML_HEAD: h6 {
+#+HTML_HEAD:     margin-top: 1rem;
+#+HTML_HEAD: } /* Links  */
+#+HTML_HEAD: a,
+#+HTML_HEAD: a:visited {
+#+HTML_HEAD:     color: #01ff70;
+#+HTML_HEAD:     text-decoration: underline;
+#+HTML_HEAD: }
+#+HTML_HEAD: a:hover,
+#+HTML_HEAD: a:focus,
+#+HTML_HEAD: a:active {
+#+HTML_HEAD:     color: #2ecc40;
+#+HTML_HEAD: } /* Code */
+#+HTML_HEAD: pre {
+#+HTML_HEAD:     font-family: "Courier New";
+#+HTML_HEAD:     padding: 0.5rem;
+#+HTML_HEAD:     background-color: #333;
+#+HTML_HEAD:     padding: 0.5rem;
+#+HTML_HEAD:     border-radius: 0.2rem;
+#+HTML_HEAD:     font-size: 0.9rem;
+#+HTML_HEAD:     color: #eee;
+#+HTML_HEAD:     overflow-x: auto;
+#+HTML_HEAD: }
+#+HTML_HEAD: .org-keyword {
+#+HTML_HEAD:     color: #01ff70;
+#+HTML_HEAD: }
+#+HTML_HEAD: .org-rainbow-delimiters-depth-1 {
+#+HTML_HEAD:     color: #2ecc40;
+#+HTML_HEAD: }
+#+HTML_HEAD: .org-rainbow-delimiters-depth-2 {
+#+HTML_HEAD:     color: #01ff70;
+#+HTML_HEAD: }
+#+HTML_HEAD: /* Blockquotes */
+#+HTML_HEAD: blockquote {
+#+HTML_HEAD:     border-left: 3px solid #01ff70;
+#+HTML_HEAD:     padding-left: 1rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: li {
+#+HTML_HEAD:     list-style-position: inside;
+#+HTML_HEAD: } /* Tags */
+#+HTML_HEAD: .tag {
+#+HTML_HEAD:     margin-top: 0.5rem;
+#+HTML_HEAD:     display: block;
+#+HTML_HEAD:     color: white;
+#+HTML_HEAD:     font-size: var(--font-size-xsmall);
+#+HTML_HEAD: }
+#+HTML_HEAD: .tag > span {
+#+HTML_HEAD:     font-weight: 400;
+#+HTML_HEAD:     font-size: 0.8rem;
+#+HTML_HEAD:     background-color: #444;
+#+HTML_HEAD:     text-transform: uppercase;
+#+HTML_HEAD:     border-radius: 2px;
+#+HTML_HEAD:     width: fit-content;
+#+HTML_HEAD:     height: auto;
+#+HTML_HEAD:     padding: 1px 5px;
+#+HTML_HEAD: } /* Keywords */
+#+HTML_HEAD: .todo {
+#+HTML_HEAD:     color: #2ecc40;
+#+HTML_HEAD: }
+#+HTML_HEAD: .done {
+#+HTML_HEAD:     color: #444;
+#+HTML_HEAD: } /* Overflows */
+#+HTML_HEAD: .outline-text-2,
+#+HTML_HEAD: .outline-text-3,
+#+HTML_HEAD: .outline-text-4 {
+#+HTML_HEAD:     max-width: 100%;
+#+HTML_HEAD:     overflow-x: auto;
+#+HTML_HEAD: } /* Table */
+#+HTML_HEAD: tr:nth-child(even) {
+#+HTML_HEAD:     background-color: #333;
+#+HTML_HEAD: }
+#+HTML_HEAD: th,
+#+HTML_HEAD: td {
+#+HTML_HEAD:     padding: 0.5rem;
+#+HTML_HEAD:     text-align: center;
+#+HTML_HEAD: }
+#+HTML_HEAD: .underline {
+#+HTML_HEAD:     text-decoration: underline;
+#+HTML_HEAD: }
+#+HTML_HEAD: img {
+#+HTML_HEAD:     max-width: 100%;
+#+HTML_HEAD:     height: auto;
+#+HTML_HEAD: }
+#+HTML_HEAD: pre.example {
+#+HTML_HEAD:     color: white;
+#+HTML_HEAD:     overflow-x: hidden;
+#+HTML_HEAD:     white-space: pre-wrap;
+#+HTML_HEAD: }
+#+HTML_HEAD: .example:hover {
+#+HTML_HEAD:     color: white;
+#+HTML_HEAD: }
+#+HTML_HEAD: h3,h4,h5,h6{text-decoration: underline;}
+#+HTML_HEAD: code:not(.org-src-container) {
+#+HTML_HEAD:     background-color: white;
+#+HTML_HEAD:     padding: 0.08em 0.4em;
+#+HTML_HEAD:     color: black;
+#+HTML_HEAD:     border-radius: 6px;
+#+HTML_HEAD:     margin: 0 0.1em;
+#+HTML_HEAD:     font-size: 120%;
+#+HTML_HEAD: }
+#+HTML_HEAD: #postamble {
+#+HTML_HEAD:     font-size: 80%;
+#+HTML_HEAD:     color: gray;
+#+HTML_HEAD:     margin-top: 2rem;
+#+HTML_HEAD: }
+#+HTML_HEAD: #org-div-home-and-up a:first-child {
+#+HTML_HEAD:     display: none;
+#+HTML_HEAD: }
 #+HTML_HEAD: </style>

@@ -1,0 +1,96 @@
+--- podcast_server/favicon.c	2026-07-31 06:46:08.465568493 -0400
++++ podcast_server/media.c	2026-07-31 09:40:18.315291501 -0400
+@@ -144,7 +144,7 @@ void xml_feed_handler(const Request* req
+                     "<itunes:type>serial</itunes:type>\n");
+     pos += snprintf(
+         res->body + pos, body_capacity - pos,
+-        "<itunes:image href=\"http://localhost:6900/favicon.ico\" />\n");
++        "<itunes:image href=\"http://localhost:%d/favicon.ico\" />\n", port);
+     pos += snprintf(res->body + pos, body_capacity - pos,
+                     "<itunes:category>custom</itunes:category>\n");
+     pos += snprintf(res->body + pos, body_capacity - pos,
+@@ -167,8 +167,8 @@ void xml_feed_handler(const Request* req
+                      "<itunes:summary>%s</itunes:summary>\n", m->description);
+         pos += snprintf(res->body + pos, body_capacity - pos,
+                         "<enclosure length=\"%d\" type=\"%s\" "
+-                        "url=\"http://localhost:6900/media/%s\"/>\n",
+-                        m->byte_length, m->mime_type, m->guid);
++                        "url=\"http://localhost:%d/media/%s\"/>\n",
++                        m->byte_length, m->mime_type, port, m->guid);
+         pos += snprintf(res->body + pos, body_capacity - pos,
+                         "<guid>%s</guid>\n", m->guid);
+         pos += snprintf(res->body + pos, body_capacity - pos,
+@@ -193,6 +193,52 @@ void xml_feed_handler(const Request* req
+     res->headers++;
+ }
+ 
++void media_handler(const Request* req, Response* res, char** path_params,
++                   size_t path_params_len) {
++    assert(!strncmp("/media/", req->path, strlen("/media/")));
++    assert(!strcmp("GET", req->method));
++    assert(path_params);
++    assert(path_params_len == 1);
++
++    // find the media being requested
++    Media* m = NULL;
++    for (size_t i = 0; i < media_len; i++) {
++        if (!strcmp(media[i].guid, path_params[0])) {
++            m = media + i;
++            break;
++        }
++    }
++
++    res->protocol = strdup("HTTP/1.1");
++    if (!m) {
++        res->code               = strdup("404");
++        res->reason             = strdup("Not Found");
++        res->keys[res->headers] = strdup("Connection");
++        res->vals[res->headers] = strdup("close");
++        res->headers++;
++    } else {
++        res->code               = strdup("200");
++        res->reason             = strdup("OK");
++        res->keys[res->headers] = strdup("Content-Type");
++        res->vals[res->headers] = strdup(m->mime_type);
++        res->headers++;
++        res->keys[res->headers] = strdup("Content-Disposition");
++        int len = snprintf(NULL, 0, "inline; filename=\"%s\"", m->title);
++        res->vals[res->headers] = malloc(len + 1);
++        sprintf(res->vals[res->headers], "inline; filename=\"%s\"", m->title);
++        res->headers++;
++        res->keys[res->headers] = strdup("filename");
++        res->vals[res->headers] = strdup(m->title);
++        res->headers++;
++        res->keys[res->headers] = strdup("Connection");
++        res->vals[res->headers] = strdup("close");
++        res->headers++;
++
++        res->body    = strdup(m->path);
++        res->is_file = true;
++    }
++}
++
+ void favicon_handler(const Request* req, Response* res, char** path_params,
+                      size_t path_params_len) {
+     assert(!strcmp("/favicon.ico", req->path));
+@@ -223,7 +269,7 @@ Route routes[] = {
+     (Route){
+         .path    = "/media/{id}",
+         .method  = "GET",
+-        .handler = NULL,
++        .handler = media_handler,
+     },
+     (Route){
+         .path    = "/favicon.ico",
+@@ -462,7 +508,10 @@ int main(int argc, char* argv[]) {
+                     sendfile(clisock, fd, NULL, fsize);
+                 } else {
+                     send(clisock, "\r\n", strlen("\r\n"), 0);
+-                    send(clisock, res.body, strlen(res.body), 0);
++
++                    if (res.body) {
++                        send(clisock, res.body, strlen(res.body), 0);
++                    }
+                 }
+ 
+                 // Close off body

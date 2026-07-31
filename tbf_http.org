@@ -1,0 +1,280 @@
+#+HTML_LINK_HOME: index.html
+#+HTML_LINK_UP: index.html
+#+title: HTTP Server | Text Based Formats
+#+author: Jackson
+#+date: 7/20/26
+#+setupfile: ./retro_dark_og.theme
+#+options: toc:nil num:nil html-style:nil timestamp:nil org-footnote_section:t
+#+LANGUAGE: en-US
+
+The inaugural /Text Based Format/ article, a series where we'll be exploring commonly used text based formats which power modern computing.
+
+* Introduction
+If you've used the internet you've most certainly used [[https://en.wikipedia.org/wiki/HTTP][HTTP]] (Hypertext Transfer Protocol). The =http://= you see at the beginning of a webpage's URL specifies that this resource utilizes HTTP for communication. The secure version, [[https://en.wikipedia.org/wiki/HTTPS][HTTPS]], utilizes the same underlying protocol, but with encrypted content for security.
+
+Given the vast content of the internet you may assume that the underlying protocol has to be incredibly complex to support all the different use cases. Thankfully, as we'll see throughout this series, simple, yet well-defined protocols/formats are powerful beyond expectation.
+
+We can take a first look at an HTTP interaction by making an HTTP request, and looking at the corresponding HTTP response that is sent back.
+
+#+begin_src shell :results verbatim
+curl -v http://example.com 2>&1
+#+end_src
+
+#+RESULTS:
+#+begin_example
+,*   Trying [2606:4700:10::6814:179a]:80...
+,* Host example.com:80 was resolved.
+,* IPv6: 2606:4700:10::6814:179a, 2606:4700:10::ac42:93f3
+,* IPv4: 172.66.147.243, 104.20.23.154
+,* Established connection to example.com (2606:4700:10::6814:179a port 80) from 2601:840:4301:5bc0::47ba port 34994
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/1.x
+> GET / HTTP/1.1
+> Host: example.com
+> User-Agent: curl/8.21.0
+> Accept: */*
+> 
+,* Request completely sent off
+< HTTP/1.1 200 OK
+< Date: Mon, 20 Jul 2026 22:36:02 GMT
+< Content-Type: text/html
+< Transfer-Encoding: chunked
+< Connection: keep-alive
+< Server: cloudflare
+< Last-Modified: Mon, 20 Jul 2026 07:16:20 GMT
+< Allow: GET, HEAD
+< Accept-Ranges: bytes
+< Age: 1755
+< cf-cache-status: HIT
+< CF-RAY: a1e57143db0e4520-ATL
+< 
+{ [566 bytes data]
+100    559   0    559   0      0   8950      0                              0100    559   0    559   0      0   8939      0                              0100    559   0    559   0      0   8926      0                              0
+,* Connection #0 to host example.com:80 left intact
+<!doctype html><html lang="en"><head><title>Example Domain</title><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348}</style></head><body><div><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission. Avoid use in operations.</p><p><a href="https://iana.org/domains/example">Learn more</a></p></div></body></html>
+#+end_example
+
+There's a lot going on, but we can focus in the on the lines beginning with =>= and =<=, representing the request and response respectively.
+
+Our HTTP request is made up of 3 parts:
+
+| Name       | Example                 | Description                           |
+|------------+-------------------------+---------------------------------------|
+| Start Line | GET / HTTP/1.1          | The method, URI, and protocol         |
+| Headers    | Host: example.com       | Metadata about our request and client |
+|            | User-Agent: curl/8.21.0 |                                       |
+|            | Accept: */*             |                                       |
+| Body       | (empty in this case)    | Used to send user generated content back to the server |
+
+We can ignore the headers for now, just focusing in on the start line. We're effectively saying "Please GET the content at =/= utilizing version 1.1 of HTTP". GET is on the many methods (or verbs) supported within HTTP, another example being PUT which is often used to send (or PUT) data to the server. A URI should look familiar from many webpages, however we entirely remove the protocol (http://) and host (example.com), leaving only the final portion of the URL, (/ in this case).
+
+Once our request is sent off to the server it responds with the associated content (assuming we made a valid request).
+
+| Name       | Example                                       | Description                                        |
+|------------+-----------------------------------------------+----------------------------------------------------|
+| Start Line | HTTP/1.1 200 OK                               | A combination of protocol, status code, and reason |
+| Headers    | Data: Mon, 20 Jul 2026 22:36:02 GMT           | Same as before                                     |
+|            | ... many more ...                             |                                                    |
+| Body       | [566 bytes data] (the html page we requested) | HTML, File Data, JSON object, etc.                 |
+
+Other than the start line being inverted with respect to the protocol we see a similar shape of data returned in the response. 2 new items are the status code and reason, which are a quick summary indicating the server's result from processing our request. In this case we see 200 OK, indicating success. Other common phrases are 404 Not Found, and 503 Internal Server Error, which should be self-explanatory.
+
+Now that we know what a request and response pair look like we have a bit deeper of an understanding of the protocol. There are implementation details we'll cover as we continue, but we can now begin implementing our own HTTP server.
+
+* Coding
+For this article we'll be building a podcast server which has the ability to serve an [[https://en.wikipedia.org/wiki/RSS][RSS]] feed, audio files, and track usage statistics.
+
+Let's begin by writing a simple socket server in C to get a feel for how HTTP request processing will go.
+
+#+include: ./podcast_server/example.c src C
+
+There's quite a bit of code to get the processing going, but the good news is that very little is needed beyond this. Most socket servers follows the same 4 steps:
+
+1. Call =socket= setting up the server (or listening) socket as a file descriptor
+2. =bind= our socket to an address (and port), mapping connections to 127.0.0.1:port to our =sock= file descriptor
+3. =listen= for incoming client connections
+4. =accept= an incoming connection, routing traffic to a new socket file descriptor
+
+With this simple pattern we can easily recreate a persistent web server that can continue to server traffic by repeating step 4 for each connection. Some servers choose to handle traffic in an asynchronous or concurrent manner where many connections are processed simultaneously, but for this article we'll stick with handling a single request at a time.
+
+* Parsing Requests
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/example.c podcast_server/starting_point.c >podcast_server/diff1.diff
+#+end_src
+#+include: ./podcast_server/diff1.diff src diff
+
+Our =Request= struct holds all the essential fields that will help us decide how to handle a client request down the road. The only key design decision we're making here is a fixed length number of headers. This is just to keep the implementation simple, you could easily swap this our for a hash table or set of vectors, however the underlying logic will not change substantially.
+
+Parsing the text of a request is straight forward. We start by extracting the start line, consisting of a method, path, and protocol. Note that each "line" of an HTTP request ends with =\r\n=, therefore we need to ensure we break apart the parsing by this line ending.
+
+After parsing the start line we continue through the headers which are first extracted as an entire line, then further split by the =:= separator. Remembering that each line ends with a =\r\n=.
+
+For the full HTTP specification we'd finish by parsing the request body, however it is not needed for the server we're building, so it is left as an exercise for the reader. You should be able to simply scan through the remainder of the request until a double =\r\n= is found to indicate the end of a request.
+
+* Deciding What to do With a Request
+Now that we have the client request parsed out into a struct how do we decide what we'll send back as the response? This takes us into the procedure of "routing". Routing is simply taking a look at different parts of the request and then handing off the request to the appropriate "handler". This handler is responsible for formulating a response, that we'll then send back to the client.
+
+Our router will look at both the HTTP method and path being requested to decide how to handle the request. We'll have 3 valid routes for our server, and 1 fallback route (the 404 Not Found route) to handle any invalid requests.
+
+| Method | Route        | Description                                                      |
+| GET    | /feed.xml    | The main podcast RSS feed                                        |
+| GET    | /media/{id}  | A generic media endpoint for downloading individual audio tracks |
+| GET    | /favicon.ico | A small "profile image" for our podcast/site                |
+
+We can assert that a request matches the =GET= method, and then use string comparisons to decide which of the 3 routes to use. Any request that doesn't match will be routed to our 404 handler.
+
+Another important piece of an HTTP server is the ability to dynamic route a request. One way we can control dynamic routing is through path parameters. A path parameter may look like =/media/{id}= where =id= is specified by the client and controls what content is returned. Instead of having to create a new route for each unique =id= we can have a single generic handler which takes the =id= as a parameter. We'll add support for path parameters by first matching the fixed parts of the route, and then parsing out path parameters one we have a match.
+
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/starting_point.c podcast_server/routing.c >podcast_server/diff2.diff
+#+end_src
+#+include: ./podcast_server/diff2.diff src diff
+
+One additional improvement we can add is automatic open port scanning. When developing a socket server you may run into ports being held far longer than you would expect, leading to a frustrating dev experience. This is just a band aid solution that will scan linearly for the next open port.
+
+The code for route matching and path parameter extraction is nearly the same. In one case we just skip over the path parameter, and in the other case we allocate space for it.
+
+Without a proper handler implemented we can't do much with our parsed request, so we'll just log it to the console for now.
+
+* Building a Handler
+Our first handler will be responsible for providing the client with the RSS feed itself. Let's take a look at an example RSS feed to see what kind of information we need to store.
+
+#+begin_src
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Podcast feed</title>
+    <link>pod.mowry.xyz</link>
+    <language>en-us</language>
+    <copyright>&#169; 2026 Jackson Mowry</copyright>
+    <itunes:author>Jackson Mowry</itunes:author>
+    <description>Custom podcast feed to listening to YT videos</description>
+    <itunes:type>serial</itunes:type>
+    <itunes:image href="https://pod.mowry.xyz/favicon.ico" />
+    <itunes:category>custom</itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <item>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:title>Change World</itunes:title>
+      <description>
+          <![CDATA[Literally just testing if this works]]>
+      </description>
+      <enclosure
+        length="1026656"
+        type="audio/wav"
+        url="https://upload.wikimedia.org/wikipedia/commons/8/8c/Car_Horn.wav"
+      />
+      <guid>7bb5a9d7-2df5-41bc-8d00-4e75630c11b8</guid>
+      <pubDate>Sat, 04 Jan 2025 14:56:39 -0500</pubDate>
+      <itunes:duration>12</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
+#+end_src
+
+Hopefully most of the fields are self-explanatory, but either way we should focus in on a few.
+
+The =<enclosure>= tag is the core part of any RSS feed as it tells the client where to find the associated content, what type of media it is, and its length in bytes.
+
+A =<guid>= is a Globally Unique IDentifier, and must be unique for each episode.
+
+The =<itunes:duration>= tag lets the client know how long the media is in seconds.
+
+Finally, the =<pubDate>= tag is the date of publishing, specifically in RFC2822 format.
+
+Let's look at adding support for a handler in our server.
+
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/routing.c podcast_server/xml_handler.c >podcast_server/diff3.diff
+#+end_src
+
+#+RESULTS:
+
+#+include: ./podcast_server/diff3.diff src diff
+
+Starting at the top we've extracted =port= out of main so that it's accessible from within our handler.
+
+We added a =Media= struct definition which encapsulates all the fields necessary to serialize and serve a particular track. This includes our "test" feed which is currently a hardcoded array of media entries.
+
+=Response= was added so that our handler has a structured type to output its results to. This mirrors the =Request= type as we'd expect.
+
+The =handler= function pointer definition was updated to include the =Response*= parameter.
+
+Then finally we get to the actual =xml_feed_handler= itself. You may notice that we're doing *everything* manually, and that's ok. Hopefully it make it clear how every piece of an HTTP response is constructed. Once we've built out a few more handlers we can identify common patterns to extract into a small collection of helper functions.
+
+For the most part our handler is just writing text content into the response body in a c-style way.
+
+Lastly, we send the entire response back to the client through a sequence of =send= calls. Again, we're doing everything manually here, and in an suboptimal manner, but it does work!
+
+After we've sent the response off to the client we =free= all the memory the handler allocated.
+
+At this point we have a somewhat functional HTTP server, the only key part we're missing is keeping the server alive after sending back a response.
+
+* Keeping our Server Alive
+
+We can wrap each =accept= call in a while loop to keep the server alive after handling a single client request. This is an area where HTTP servers differ the most. If we care more about performance than simplicity we may break off handling into a separate thread for each request, or keep everything running on a single thread with an asynchronous event loop. We're going to focus on simplicity by handling a single request at a time.
+
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/xml_handler.c podcast_server/loop.c >podcast_server/diff4.diff
+#+end_src
+
+#+RESULTS:
+
+#+include: ./podcast_server/diff4.diff src diff
+
+* Adding =favicon= support
+
+The little icon present in a browser tab is referred to as a =favicon=, which is automatically requested by the browser for each site you visit. If you've been trying to request =/feed.xml= from your browser you may have noticed the server crashing, and that's because we haven't yet defined an =/favicon.ico= handler. Because images are not text data we'll have to add a bit of additional logic to handle binary files directly.
+
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/loop.c podcast_server/favicon.c >podcast_server/diff5.diff
+#+end_src
+
+#+RESULTS:
+
+#+include: ./podcast_server/diff5.diff src diff
+
+Instead of reading the file directly into the =Response= body and then sending that off to the client we can make use of =sendfile=. =sendfile= allows us to take content from one file descriptor and copy it directly to another, while remaining entirely in kernel-space as opposed to coming back into user-space. You'll hopefully now see how the last piece of sending our audio files back to the client will come together neatly with the framework we've built up.
+
+* Sending Media to the Client
+
+Currently, we hold all of our =Media= entries in an array, which we can linearly scan to find a match based on the provided path parameter ={id}=. If we don't find a match we can simply return a 404 Not Found.
+
+#+begin_src shell :eval yes :exports results
+diff -p -u podcast_server/favicon.c podcast_server/media.c >podcast_server/diff6.diff
+#+end_src
+
+#+RESULTS:
+
+#+include: ./podcast_server/diff6.diff src diff
+
+Our 404 response does not include a body, therefore we add a guard to ensure a =NULL= pointer is not accessed after the response handler.
+
+* Conclusion
+
+And with that final change we're technically done!
+
+[[file:podcast_server/sshot.png]]
+
+We can input the feed URL into a podcast fetcher such as [[https://gpodder.github.io/][gpodder]] and it will fetch the =/feed.xml= route. The list of episodes contained within the RSS feed also contains the URL where each episode can be downloaded, which the podcast player will also handle.
+
+Of course there are a long list of possible changes that we can make to improve upon what we've made, but those are less about understanding HTTP itself, and more about software engineering in general.
+
+This is meant more as quick and dirty understanding of the HTTP landscape, and less about writing the best possible server.
+
+Here is the full server:
+
+#+include: ./podcast_server/media.c src C
+
+* Next Steps
+
+This is the first article in a series on exploring text based formats. Here is my current plan for other text based formats to explore
+
+1. +HTTP Server+
+2. PPM Images
+3. JSON Parsing
+4. IRC Server
+5. (undecided) is there a text based audio format?
+6. XML Parsing

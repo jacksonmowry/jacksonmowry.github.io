@@ -1,0 +1,104 @@
+--- podcast_server/loop.c	2026-07-31 06:18:57.031455332 -0400
++++ podcast_server/favicon.c	2026-07-31 06:46:08.465568493 -0400
+@@ -1,6 +1,7 @@
+ #include <arpa/inet.h>
+ #include <assert.h>
+ #include <errno.h>
++#include <fcntl.h>
+ #include <netinet/in.h>
+ #include <signal.h>
+ #include <stdbool.h>
+@@ -9,6 +10,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/sendfile.h>
+ #include <sys/socket.h>
+ #include <sys/un.h>
+ #include <unistd.h>
+@@ -87,6 +89,7 @@ typedef struct Response {
+     char* keys[128];
+     char* vals[128];
+     char* body;
++    bool is_file;
+ } Response;
+ 
+ typedef struct Route {
+@@ -190,6 +193,27 @@ void xml_feed_handler(const Request* req
+     res->headers++;
+ }
+ 
++void favicon_handler(const Request* req, Response* res, char** path_params,
++                     size_t path_params_len) {
++    assert(!strcmp("/favicon.ico", req->path));
++    assert(!strcmp("GET", req->method));
++    assert(path_params == NULL);
++    assert(path_params_len == 0);
++
++    res->protocol           = strdup("HTTP/1.1");
++    res->code               = strdup("200");
++    res->reason             = strdup("OK");
++    res->keys[res->headers] = strdup("Content-Type");
++    res->vals[res->headers] = strdup("image/png");
++    res->headers++;
++    res->keys[res->headers] = strdup("Connection");
++    res->vals[res->headers] = strdup("close");
++    res->headers++;
++
++    res->body    = strdup("icon.png");
++    res->is_file = true;
++}
++
+ Route routes[] = {
+     (Route){
+         .path    = "/feed.xml",
+@@ -204,7 +228,7 @@ Route routes[] = {
+     (Route){
+         .path    = "/favicon.ico",
+         .method  = "GET",
+-        .handler = NULL,
++        .handler = favicon_handler,
+     },
+ };
+ size_t routes_len = countof(routes);
+@@ -410,8 +434,38 @@ int main(int argc, char* argv[]) {
+                     send(clisock, res.vals[i], strlen(res.vals[i]), 0);
+                     send(clisock, "\r\n", strlen("\r\n"), 0);
+                 }
+-                send(clisock, "\r\n", strlen("\r\n"), 0);
+-                send(clisock, res.body, strlen(res.body), 0);
++
++                if (res.is_file) {
++                    int fd = open(res.body, O_RDONLY);
++                    if (fd < 0) {
++                        perror(res.body);
++                        exit(1);
++                    }
++
++                    size_t fsize = lseek(fd, 0, SEEK_END);
++                    lseek(fd, 0, SEEK_SET);
++
++                    res.keys[res.headers] = strdup("Content-Length");
++                    int len               = snprintf(NULL, 0, "%zu", fsize);
++                    res.vals[res.headers] = malloc(len + 1);
++                    sprintf(res.vals[res.headers], "%zu", fsize);
++                    res.headers++;
++
++                    send(clisock, res.keys[res.headers - 1],
++                         strlen(res.keys[res.headers - 1]), 0);
++                    send(clisock, ": ", strlen(": "), 0);
++                    send(clisock, res.vals[res.headers - 1],
++                         strlen(res.vals[res.headers - 1]), 0);
++                    send(clisock, "\r\n", strlen("\r\n"), 0);
++                    send(clisock, "\r\n", strlen("\r\n"), 0);
++
++                    sendfile(clisock, fd, NULL, fsize);
++                } else {
++                    send(clisock, "\r\n", strlen("\r\n"), 0);
++                    send(clisock, res.body, strlen(res.body), 0);
++                }
++
++                // Close off body
+                 send(clisock, "\r\n", strlen("\r\n"), 0);
+                 send(clisock, "\r\n", strlen("\r\n"), 0);
+ 

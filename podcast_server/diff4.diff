@@ -1,0 +1,151 @@
+--- podcast_server/xml_handler.c	2026-07-23 18:16:50.268006821 -0400
++++ podcast_server/loop.c	2026-07-31 06:18:57.031455332 -0400
+@@ -365,82 +365,81 @@ int main(int argc, char* argv[]) {
+     socklen_t cli_len = sizeof(cli_in);
+     int clisock;
+ 
+-    clisock = accept(sock, (struct sockaddr*)&cli_in, &cli_len);
+-    if (clisock < 0) {
+-        perror("accept");
+-        return 1;
+-    }
++    char* recv_buffer = malloc(4096);
++    size_t recv_len   = 4096;
+ 
+-    char recv_buffer[4096] = {0};
+-    ssize_t bytes_recv     = recv(clisock, recv_buffer, sizeof(recv_buffer), 0);
+-    if (bytes_recv == 0) {
+-        puts("Client connection closed early");
+-    } else if (bytes_recv == -1) {
+-        puts("Client connection error");
+-    }
++    while (1) {
++        clisock = accept(sock, (struct sockaddr*)&cli_in, &cli_len);
++        if (clisock < 0) {
++            perror("accept");
++            return 1;
++        }
++
++        ssize_t bytes_recv = recv(clisock, recv_buffer, recv_len, 0);
++        if (bytes_recv == 0) {
++            puts("Client connection closed early");
++        } else if (bytes_recv == -1) {
++            puts("Client connection error");
++        }
++        recv_buffer[bytes_recv] = '\0';
+ 
+-    Request req = parse_request(recv_buffer);
+-    for (size_t route = 0; route < routes_len; route++) {
+-        bool match = match_route(&routes[route], &req);
+-
+-        if (match) {
+-            // Now we can parse out any path params
+-            char** path_params     = NULL;
+-            size_t num_path_params = 0;
+-
+-            parse_path_params(&routes[route], &req, &path_params,
+-                              &num_path_params);
+-
+-            Response res = {0};
+-            routes[route].handler(&req, &res, path_params, num_path_params);
+-
+-            send(clisock, res.protocol, strlen(res.protocol), 0);
+-            send(clisock, " ", strlen(" "), 0);
+-            send(clisock, res.code, strlen(res.code), 0);
+-            send(clisock, " ", strlen(" "), 0);
+-            send(clisock, res.reason, strlen(res.reason), 0);
+-            send(clisock, "\r\n", strlen("\r\n"), 0);
+-            for (size_t i = 0; i < res.headers; i++) {
+-                send(clisock, res.keys[i], strlen(res.keys[i]), 0);
+-                send(clisock, ": ", strlen(": "), 0);
+-                send(clisock, res.vals[i], strlen(res.vals[i]), 0);
++        Request req = parse_request(recv_buffer);
++        for (size_t route = 0; route < routes_len; route++) {
++            bool match = match_route(&routes[route], &req);
++
++            if (match) {
++                // Now we can parse out any path params
++                char** path_params     = NULL;
++                size_t num_path_params = 0;
++
++                parse_path_params(&routes[route], &req, &path_params,
++                                  &num_path_params);
++
++                Response res = {0};
++                routes[route].handler(&req, &res, path_params, num_path_params);
++
++                send(clisock, res.protocol, strlen(res.protocol), 0);
++                send(clisock, " ", strlen(" "), 0);
++                send(clisock, res.code, strlen(res.code), 0);
++                send(clisock, " ", strlen(" "), 0);
++                send(clisock, res.reason, strlen(res.reason), 0);
++                send(clisock, "\r\n", strlen("\r\n"), 0);
++                for (size_t i = 0; i < res.headers; i++) {
++                    send(clisock, res.keys[i], strlen(res.keys[i]), 0);
++                    send(clisock, ": ", strlen(": "), 0);
++                    send(clisock, res.vals[i], strlen(res.vals[i]), 0);
++                    send(clisock, "\r\n", strlen("\r\n"), 0);
++                }
++                send(clisock, "\r\n", strlen("\r\n"), 0);
++                send(clisock, res.body, strlen(res.body), 0);
++                send(clisock, "\r\n", strlen("\r\n"), 0);
+                 send(clisock, "\r\n", strlen("\r\n"), 0);
+-            }
+-            send(clisock, "\r\n", strlen("\r\n"), 0);
+-            send(clisock, res.body, strlen(res.body), 0);
+-            send(clisock, "\r\n", strlen("\r\n"), 0);
+-            send(clisock, "\r\n", strlen("\r\n"), 0);
+-
+-            free(res.protocol);
+-            free(res.code);
+-            free(res.reason);
+-            for (size_t i = 0; i < res.headers; i++) {
+-                free(res.keys[i]);
+-                free(res.vals[i]);
+-            }
+-            free(res.body);
+ 
+-            for (size_t i = 0; i < num_path_params; i++) {
+-                free(path_params[i]);
+-            }
+-            free(path_params);
++                free(res.protocol);
++                free(res.code);
++                free(res.reason);
++                for (size_t i = 0; i < res.headers; i++) {
++                    free(res.keys[i]);
++                    free(res.vals[i]);
++                }
++                free(res.body);
++
++                for (size_t i = 0; i < num_path_params; i++) {
++                    free(path_params[i]);
++                }
++                free(path_params);
+ 
+-            break;
++                break;
++            }
+         }
+-    }
+ 
+-    const char* data_out = "HTTP/1.1 OK 200";
+-    ssize_t actual       = send(clisock, data_out, strlen(data_out), 0);
+-
+-    if (actual == -1) {
+-        perror("send");
+-    }
+-
+-    if (shutdown(clisock, SHUT_RDWR) < 0) {
+-        perror("shutdow&");
++        if (shutdown(clisock, SHUT_RDWR) < 0) {
++            perror("shutdown");
++        }
++        close(clisock);
+     }
+-    close(clisock);
+ 
++    free(recv_buffer);
+     shutdown(sock, SHUT_RDWR);
+     close(sock);
+ 

@@ -1,0 +1,238 @@
+--- podcast_server/routing.c	2026-07-23 15:51:45.520515418 -0400
++++ podcast_server/xml_handler.c	2026-07-23 18:16:50.268006821 -0400
+@@ -14,6 +14,7 @@
+ #include <unistd.h>
+ 
+ int sock = -1;
++int port = 8082;
+ 
+ void cleanup(int sig) {
+     if (sock >= 0) {
+@@ -22,6 +23,31 @@ void cleanup(int sig) {
+     }
+ }
+ 
++typedef struct Media {
++    int id;
++    const char* title;
++    const char* description;
++    const char* path;
++    int byte_length;
++    const char* mime_type;
++    const char* guid;
++    const char* publish_date;
++    int length_seconds;
++} Media;
++
++Media media[]    = {(Media){
++    .id             = 0,
++    .title          = "test title",
++    .description    = "test description",
++    .path           = "/home/jackson/Downloads/violin_3.wav",
++    .byte_length    = 1775254,
++    .mime_type      = "audio/wav",
++    .guid           = "02f4e29f-8222-4ef9-92f4-1a5e4026704f",
++    .publish_date   = "Thu, 23 Jul 2026 17:41:40 -0400",
++    .length_seconds = 12,
++}};
++size_t media_len = countof(media);
++
+ typedef struct Request {
+     const char* method;
+     const char* path;
+@@ -53,17 +79,122 @@ Request parse_request(char* recv_buf) {
+     return req;
+ }
+ 
++typedef struct Response {
++    char* protocol;
++    char* code;
++    char* reason;
++    size_t headers;
++    char* keys[128];
++    char* vals[128];
++    char* body;
++} Response;
++
+ typedef struct Route {
+     const char* path;
+     const char* method;
+-    void (*handler)(const Request, char** path_params, size_t path_params_len);
++    void (*handler)(const Request* req, Response* res, char** path_params,
++                    size_t path_params_len);
+ } Route;
+ 
++void xml_feed_handler(const Request* req, Response* res, char** path_params,
++                      size_t path_params_len) {
++    assert(!strcmp("/feed.xml", req->path));
++    assert(!strcmp("GET", req->method));
++    assert(path_params == NULL);
++    assert(path_params_len == 0);
++
++    res->protocol           = strdup("HTTP/1.1");
++    res->code               = strdup("200");
++    res->reason             = strdup("OK");
++    res->keys[res->headers] = strdup("Content-Type");
++    res->vals[res->headers] = strdup("application/xml");
++    res->headers++;
++    res->keys[res->headers] = strdup("Connection");
++    res->vals[res->headers] = strdup("close");
++    res->headers++;
++
++    res->body            = calloc(4096, 4);
++    size_t body_capacity = 4096 * 4;
++
++    int pos = snprintf(res->body, body_capacity,
++                       "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
++    pos += snprintf(
++        res->body + pos, body_capacity - pos,
++        "<rss version=\"2.0\" "
++        "xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\" "
++        "xmlns:content=\"http://purl.org/rss/1.0/modules/content/\">\n");
++    pos += snprintf(res->body + pos, body_capacity - pos, "<channel>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<title>Custom Podcast Feed</title>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<link>http://localhost:%d</link>\n", port);
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<language>en-us</language>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<copyright>&#169; 2025 You</copyright>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<itunes:author>You</itunes:author>\n");
++    pos += snprintf(
++        res->body + pos, body_capacity - pos,
++        "<description>Custom Podcast Server Implementation</description>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<itunes:type>serial</itunes:type>\n");
++    pos += snprintf(
++        res->body + pos, body_capacity - pos,
++        "<itunes:image href=\"http://localhost:6900/favicon.ico\" />\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<itunes:category>custom</itunes:category>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos,
++                    "<itunes:explicit>false</itunes:explicit>\n");
++
++    for (size_t i = 0; i < media_len; i++) {
++        Media* m = &media[i];
++        pos += snprintf(res->body + pos, body_capacity - pos, "<item>\n");
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<itunes:episodeType>full</itunes:episodeType>\n");
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<itunes:title>%s</itunes:title>\n", m->title);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<title>%s</title>\n", m->title);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<description><![CDATA[%s]]></description>\n",
++                        m->description);
++        pos +=
++            snprintf(res->body + pos, body_capacity - pos,
++                     "<itunes:summary>%s</itunes:summary>\n", m->description);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<enclosure length=\"%d\" type=\"%s\" "
++                        "url=\"http://localhost:6900/media/%s\"/>\n",
++                        m->byte_length, m->mime_type, m->guid);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<guid>%s</guid>\n", m->guid);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<pubDate>%s</pubDate>\n", m->publish_date);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<itunes:duration>%d</itunes:duration>\n",
++                        m->length_seconds);
++        pos += snprintf(res->body + pos, body_capacity - pos,
++                        "<itunes:explicit>false</itunes:explicit>\n");
++        pos += snprintf(res->body + pos, body_capacity - pos, "</item>\n");
++    }
++
++    pos += snprintf(res->body + pos, body_capacity - pos, "</channel>\n");
++    pos += snprintf(res->body + pos, body_capacity - pos, "</rss>\n");
++
++    assert((size_t)pos < body_capacity);
++    res->body[pos] = '\0';
++
++    res->keys[res->headers] = strdup("Content-Length");
++    res->vals[res->headers] = malloc(16);
++    sprintf(res->vals[res->headers], "%zu", strlen(res->body));
++    res->headers++;
++}
++
+ Route routes[] = {
+     (Route){
+         .path    = "/feed.xml",
+         .method  = "GET",
+-        .handler = NULL,
++        .handler = xml_feed_handler,
+     },
+     (Route){
+         .path    = "/media/{id}",
+@@ -204,7 +335,6 @@ int main(int argc, char* argv[]) {
+         return 1;
+     }
+ 
+-    const int port         = 8082;
+     struct sockaddr_in sin = (struct sockaddr_in){
+         .sin_family      = AF_INET,
+         .sin_port        = htons(port),
+@@ -223,6 +353,7 @@ int main(int argc, char* argv[]) {
+             perror("bind");
+             return 1;
+         } else {
++            port = port + i;
+             break;
+         }
+     }
+@@ -250,7 +381,6 @@ int main(int argc, char* argv[]) {
+ 
+     Request req = parse_request(recv_buffer);
+     for (size_t route = 0; route < routes_len; route++) {
+-        printf("Attempting to match %s and %s\n", routes[route].path, req.path);
+         bool match = match_route(&routes[route], &req);
+ 
+         if (match) {
+@@ -261,18 +391,38 @@ int main(int argc, char* argv[]) {
+             parse_path_params(&routes[route], &req, &path_params,
+                               &num_path_params);
+ 
+-            // This is where we'll call the handler once it's implemented
+-            // For now we'll just log the request
+-            printf("%s %s %s\n", req.method, req.path, req.protocol);
+-            for (size_t i = 0; i < req.headers; i++) {
+-                printf("%s: %s\n", req.keys[i], req.vals[i]);
++            Response res = {0};
++            routes[route].handler(&req, &res, path_params, num_path_params);
++
++            send(clisock, res.protocol, strlen(res.protocol), 0);
++            send(clisock, " ", strlen(" "), 0);
++            send(clisock, res.code, strlen(res.code), 0);
++            send(clisock, " ", strlen(" "), 0);
++            send(clisock, res.reason, strlen(res.reason), 0);
++            send(clisock, "\r\n", strlen("\r\n"), 0);
++            for (size_t i = 0; i < res.headers; i++) {
++                send(clisock, res.keys[i], strlen(res.keys[i]), 0);
++                send(clisock, ": ", strlen(": "), 0);
++                send(clisock, res.vals[i], strlen(res.vals[i]), 0);
++                send(clisock, "\r\n", strlen("\r\n"), 0);
+             }
+-            for (size_t i = 0; i < num_path_params; i++) {
+-                printf("path_params[%zu]: %s\n", i, path_params[i]);
++            send(clisock, "\r\n", strlen("\r\n"), 0);
++            send(clisock, res.body, strlen(res.body), 0);
++            send(clisock, "\r\n", strlen("\r\n"), 0);
++            send(clisock, "\r\n", strlen("\r\n"), 0);
++
++            free(res.protocol);
++            free(res.code);
++            free(res.reason);
++            for (size_t i = 0; i < res.headers; i++) {
++                free(res.keys[i]);
++                free(res.vals[i]);
++            }
++            free(res.body);
+ 
++            for (size_t i = 0; i < num_path_params; i++) {
+                 free(path_params[i]);
+             }
+-
+             free(path_params);
+ 
+             break;

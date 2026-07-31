@@ -24,6 +24,8 @@ Bryson Gullett, *Jackson Mowry*, James S. Plank, Luke Whatley, Charles Rizzo, an
 [[https://neuromorphic.eecs.utk.edu/publications/2025-07-29-generating-spiking-neural-network-code-libraries-for-embedded-systems][Framework Embedder Paper]]
 
 * Articles
+** HTTP Server | Text Based Formats
+[[file:tbf_http.org][HTTP Server | Text Based Formats]]
 ** Interfaces in C
 [[file:interfaces.org][Interfaces in C]]
 ** Going Phone-/less/

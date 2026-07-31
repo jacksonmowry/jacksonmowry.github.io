@@ -1,0 +1,56 @@
+--- podcast_server/example.c	2026-07-23 10:13:51.545482622 -0400
++++ podcast_server/starting_point.c	2026-07-23 13:04:29.509669027 -0400
+@@ -1,4 +1,5 @@
+ #include <arpa/inet.h>
++#include <assert.h>
+ #include <netinet/in.h>
+ #include <signal.h>
+ #include <stdio.h>
+@@ -16,6 +17,37 @@ void cleanup(int sig) {
+     }
+ }
+ 
++typedef struct Request {
++    const char* method;
++    const char* path;
++    const char* protocol;
++    size_t headers;
++    const char* keys[128];
++    const char* vals[128];
++} Request;
++
++Request parse_request(char* recv_buf) {
++    Request req = {0};
++
++    req.method   = strtok(recv_buf, " ");
++    req.path     = strtok(NULL, " ");
++    req.protocol = strtok(NULL, " \r\n");
++
++    char* ptr = strtok(NULL, "\r\n");
++    do {
++        char* saveptr;
++        char* key = strtok_r(ptr, ":", &saveptr);
++        char* val = strtok_r(NULL, " \r\n", &saveptr);
++
++        req.keys[req.headers] = key;
++        req.vals[req.headers] = val;
++        req.headers++;
++        assert(req.headers < 128);
++    } while ((ptr = strtok(NULL, "\r\n")));
++
++    return req;
++}
++
+ int main(int argc, char* argv[]) {
+     signal(SIGINT, cleanup);
+ 
+@@ -57,8 +89,7 @@ int main(int argc, char* argv[]) {
+         puts("Client connection error");
+     }
+ 
+-    printf("Client sent the following request:\n");
+-    puts(recv_buffer);
++    Request req = parse_request(recv_buffer);
+ 
+     const char* data_out = "HTTP/1.1 OK 200";
+     ssize_t actual       = send(clisock, data_out, strlen(data_out), 0);

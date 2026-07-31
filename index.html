@@ -3,26 +3,200 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-07-21 Tue 07:27 -->
+<!-- 2026-07-31 Fri 10:00 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Jackson Mowry</title>
 <meta name="author" content="Jackson" />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
-/* Base */html,body {    background-color: #222;    min-height: 100%;    line-height: 1.5;}body {    color: #fafafa;    font-family: "Courier New";}::selection {    background-color:  #2ecc40;    color: white;}/* Responsive content positioning */@media only screen and (min-width: 1020px) /* Large screens */{    body{        padding: 10vh 20vw;    }}@media only screen and (max-width: 1020px) and (min-width: 750px) /* Small screens */{    body{        padding: 5vh 10vw;    }}@media only screen and (max-width: 750px) /* Small screens */{    body{        padding: 2vh 5vw;    }}/* Headers */h1{font-size: 2.5rem;}h2{font-size: 1.7rem;}h1 > .subtitle, h3, h4, h5, h6{color: #999; font-size: 1.3rem;}.title{    margin-bottom: 2.5rem;}/* Padding & Margin */* {margin: 0; padding: 0;}pre, blockquote, ul, ol, p, table{    margin: 1rem 0;}h1, h2{margin-top: 2rem; line-height: 2rem;}h3, h4, h5, h6{margin-top: 1rem;}/* Links  */a, a:visited {    color: #01ff70;    text-decoration: underline;}a:hover, a:focus, a:active {    color: #2ecc40;}/* Code */pre {    font-family: "Courier New";    padding: .5rem;    background-color: #333;    padding: 0.5rem;    border-radius: 0.2rem;    font-size: 0.9rem;    color: #EEE;    overflow-x: auto;}.org-keyword{    color: #01ff70;}.org-rainbow-delimiters-depth-1{    color: #2ecc40;}.org-rainbow-delimiters-depth-2{    color: #01ff70;}/* Blockquotes */blockquote {    border-left: 3px solid #01ff70;    padding-left: 1rem;}li{    list-style-position: inside;}/* Tags */.tag{    margin-top: 0.5rem;    display: block;    color: white;    font-size: var(--font-size-xsmall);}.tag > span{		font-weight: 400;    font-size: 0.8rem;    background-color: #444;    text-transform: uppercase;    border-radius: 2px;    width: fit-content;    height: auto;    padding: 1px 5px;}/* Keywords */.todo{    color: #2ecc40;}.done{    color: #444;}/* Overflows */.outline-text-2, .outline-text-3, .outline-text-4{	  max-width: 100%;	  overflow-x: auto;}/* Table */tr:nth-child(even) {    background-color: #333;}th, td{    padding: 0.5rem;    text-align: center;}.underline{    text-decoration: underline;}img{    max-width: 100%;    height: auto;} pre.example{color: white; overflow-x: hidden; white-space: pre-wrap;} .example:hover{ color: white;} /*h3,h4,h5,h6{text-decoration: underline;}*/ code{background-color: white; padding: .08em .4em; color: black; border-radius: 6px; margin: 0 .1em; font-size: 120%;} #postamble { font-size: 80%; color: gray; margin-top: 2rem;} #org-div-home-and-up a:first-child {display: none;}
+/* Base */
+html,
+body {
+background-color: #222;
+min-height: 100%;
+line-height: 1.5;
+}
+body {
+color: #fafafa;
+font-family: "Courier New";
+}
+::selection {
+background-color: #2ecc40;
+color: white;
+} /* Responsive content positioning */
+@media only screen and (min-width: 1020px) /* Large screens */ {
+body {
+padding: 10vh 20vw;
+}
+}
+@media only screen and (max-width: 1020px) and (min-width: 750px) /* Small screens */ {
+body {
+padding: 5vh 10vw;
+}
+}
+@media only screen and (max-width: 750px) /* Small screens */ {
+body {
+padding: 2vh 5vw;
+}
+} /* Headers */
+h1 {
+font-size: 2.5rem;
+}
+h2 {
+font-size: 1.7rem;
+}
+h1 > .subtitle,
+h3,
+h4,
+h5,
+h6 {
+color: #999;
+font-size: 1.3rem;
+}
+.title {
+margin-bottom: 2.5rem;
+} /* Padding & Margin */
+* {
+margin: 0;
+padding: 0;
+}
+pre,
+blockquote,
+ul,
+ol,
+p,
+table {
+margin: 1rem 0;
+}
+h1,
+h2 {
+margin-top: 2rem;
+line-height: 2rem;
+}
+h3,
+h4,
+h5,
+h6 {
+margin-top: 1rem;
+} /* Links  */
+a,
+a:visited {
+color: #01ff70;
+text-decoration: underline;
+}
+a:hover,
+a:focus,
+a:active {
+color: #2ecc40;
+} /* Code */
+pre {
+font-family: "Courier New";
+padding: 0.5rem;
+background-color: #333;
+padding: 0.5rem;
+border-radius: 0.2rem;
+font-size: 0.9rem;
+color: #eee;
+overflow-x: auto;
+}
+.org-keyword {
+color: #01ff70;
+}
+.org-rainbow-delimiters-depth-1 {
+color: #2ecc40;
+}
+.org-rainbow-delimiters-depth-2 {
+color: #01ff70;
+}
+/* Blockquotes */
+blockquote {
+border-left: 3px solid #01ff70;
+padding-left: 1rem;
+}
+li {
+list-style-position: inside;
+} /* Tags */
+.tag {
+margin-top: 0.5rem;
+display: block;
+color: white;
+font-size: var(--font-size-xsmall);
+}
+.tag > span {
+font-weight: 400;
+font-size: 0.8rem;
+background-color: #444;
+text-transform: uppercase;
+border-radius: 2px;
+width: fit-content;
+height: auto;
+padding: 1px 5px;
+} /* Keywords */
+.todo {
+color: #2ecc40;
+}
+.done {
+color: #444;
+} /* Overflows */
+.outline-text-2,
+.outline-text-3,
+.outline-text-4 {
+max-width: 100%;
+overflow-x: auto;
+} /* Table */
+tr:nth-child(even) {
+background-color: #333;
+}
+th,
+td {
+padding: 0.5rem;
+text-align: center;
+}
+.underline {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+pre.example {
+color: white;
+overflow-x: hidden;
+white-space: pre-wrap;
+}
+.example:hover {
+color: white;
+}
+h3,h4,h5,h6{text-decoration: underline;}
+code:not(.org-src-container) {
+background-color: white;
+padding: 0.08em 0.4em;
+color: black;
+border-radius: 6px;
+margin: 0 0.1em;
+font-size: 120%;
+}
+#postamble {
+font-size: 80%;
+color: gray;
+margin-top: 2rem;
+}
+#org-div-home-and-up a:first-child {
+display: none;
+}
 </style>
 </head>
 <body>
 <div id="content" class="content">
 <h1 class="title">Jackson Mowry</h1>
-<div id="outline-container-org34a5339" class="outline-2">
-<h2 id="org34a5339">Papers</h2>
-<div class="outline-text-2" id="text-org34a5339">
+<div id="outline-container-org4cc824e" class="outline-2">
+<h2 id="org4cc824e">Papers</h2>
+<div class="outline-text-2" id="text-org4cc824e">
 </div>
-<div id="outline-container-orgca34578" class="outline-3">
-<h3 id="orgca34578">CRISP: A JIT Compiled Neuromorphic Simulator (2026)</h3>
-<div class="outline-text-3" id="text-orgca34578">
+<div id="outline-container-org5cc9cd3" class="outline-3">
+<h3 id="org5cc9cd3">CRISP: A JIT Compiled Neuromorphic Simulator (2026)</h3>
+<div class="outline-text-3" id="text-org5cc9cd3">
 <p>
 <b>Jackson Mowry</b> and James S. Plank
 </p>
@@ -32,9 +206,9 @@
 </p>
 </div>
 </div>
-<div id="outline-container-org4e345fa" class="outline-3">
-<h3 id="org4e345fa">A Neuromorphic Pipeline from Training to Hardware Deployment Using SLAYER (2026)</h3>
-<div class="outline-text-3" id="text-org4e345fa">
+<div id="outline-container-org2ce72ad" class="outline-3">
+<h3 id="org2ce72ad">A Neuromorphic Pipeline from Training to Hardware Deployment Using SLAYER (2026)</h3>
+<div class="outline-text-3" id="text-org2ce72ad">
 <p>
 Karan Patel, Luke Whatley, Bryson Gullett, <b>Jackson Mowry</b>, Sree Nirmillo Biswash Tushar, Sk Hasibul Alam, Charles Rizzo, Garrett Rose, Aaron Young, James S. Plank, and Catherine Schuman
 </p>
@@ -44,9 +218,9 @@ Karan Patel, Luke Whatley, Bryson Gullett, <b>Jackson Mowry</b>, Sree Nirmillo B
 </p>
 </div>
 </div>
-<div id="outline-container-org83d5a2e" class="outline-3">
-<h3 id="org83d5a2e">VRISP: A Vectorized Open-Source Simulator for Efficient Neuromorphic Computing (2025)</h3>
-<div class="outline-text-3" id="text-org83d5a2e">
+<div id="outline-container-orge566bd7" class="outline-3">
+<h3 id="orge566bd7">VRISP: A Vectorized Open-Source Simulator for Efficient Neuromorphic Computing (2025)</h3>
+<div class="outline-text-3" id="text-orge566bd7">
 <p>
 <b>Jackson Mowry</b> and James S. Plank
 </p>
@@ -56,9 +230,9 @@ Karan Patel, Luke Whatley, Bryson Gullett, <b>Jackson Mowry</b>, Sree Nirmillo B
 </p>
 </div>
 </div>
-<div id="outline-container-org80284c8" class="outline-3">
-<h3 id="org80284c8">Generating Spiking Neural Network Code Libraries for Embedded Systems (2025)</h3>
-<div class="outline-text-3" id="text-org80284c8">
+<div id="outline-container-orgd1e4499" class="outline-3">
+<h3 id="orgd1e4499">Generating Spiking Neural Network Code Libraries for Embedded Systems (2025)</h3>
+<div class="outline-text-3" id="text-orgd1e4499">
 <p>
 Bryson Gullett, <b>Jackson Mowry</b>, James S. Plank, Luke Whatley, Charles Rizzo, and Catherine. D. Schuman
 </p>
@@ -69,109 +243,117 @@ Bryson Gullett, <b>Jackson Mowry</b>, James S. Plank, Luke Whatley, Charles Rizz
 </div>
 </div>
 </div>
-<div id="outline-container-org89e62a5" class="outline-2">
-<h2 id="org89e62a5">Articles</h2>
-<div class="outline-text-2" id="text-org89e62a5">
+<div id="outline-container-orgc44d8b9" class="outline-2">
+<h2 id="orgc44d8b9">Articles</h2>
+<div class="outline-text-2" id="text-orgc44d8b9">
 </div>
-<div id="outline-container-orgad2a68e" class="outline-3">
-<h3 id="orgad2a68e">Interfaces in C</h3>
-<div class="outline-text-3" id="text-orgad2a68e">
+<div id="outline-container-org38776e7" class="outline-3">
+<h3 id="org38776e7">HTTP Server | Text Based Formats</h3>
+<div class="outline-text-3" id="text-org38776e7">
+<p>
+<a href="tbf_http.html">HTTP Server | Text Based Formats</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org3d0ee23" class="outline-3">
+<h3 id="org3d0ee23">Interfaces in C</h3>
+<div class="outline-text-3" id="text-org3d0ee23">
 <p>
 <a href="interfaces.html">Interfaces in C</a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgf8bb01c" class="outline-3">
-<h3 id="orgf8bb01c">Going Phone-<i>less</i></h3>
-<div class="outline-text-3" id="text-orgf8bb01c">
+<div id="outline-container-orgd26de45" class="outline-3">
+<h3 id="orgd26de45">Going Phone-<i>less</i></h3>
+<div class="outline-text-3" id="text-orgd26de45">
 <p>
 <a href="phone-less.html">Going Phone-<i>less</i></a>
 </p>
 </div>
 </div>
-<div id="outline-container-org16ab85e" class="outline-3">
-<h3 id="org16ab85e">Effectively Simulating a Neuromorphic System</h3>
-<div class="outline-text-3" id="text-org16ab85e">
+<div id="outline-container-orgb873f7c" class="outline-3">
+<h3 id="orgb873f7c">Effectively Simulating a Neuromorphic System</h3>
+<div class="outline-text-3" id="text-orgb873f7c">
 <p>
 <a href="effective_neuromorphic_sim.html">Effective Neuromorphic Simulation</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org051c070" class="outline-3">
-<h3 id="org051c070">Neuromorphic Computing</h3>
-<div class="outline-text-3" id="text-org051c070">
+<div id="outline-container-org9b556df" class="outline-3">
+<h3 id="org9b556df">Neuromorphic Computing</h3>
+<div class="outline-text-3" id="text-org9b556df">
 <p>
 <a href="neuromorphic.html">Neuromorphic Computing</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org904f60e" class="outline-3">
-<h3 id="org904f60e">1 Billion Row Challenge</h3>
-<div class="outline-text-3" id="text-org904f60e">
+<div id="outline-container-orgd6e6dc4" class="outline-3">
+<h3 id="orgd6e6dc4">1 Billion Row Challenge</h3>
+<div class="outline-text-3" id="text-orgd6e6dc4">
 <p>
 <a href="1BR.html">1 Billion Rows</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org7abea78" class="outline-3">
-<h3 id="org7abea78">Fast File Search (multithreaded grep)</h3>
-<div class="outline-text-3" id="text-org7abea78">
+<div id="outline-container-orgd5d91ef" class="outline-3">
+<h3 id="orgd5d91ef">Fast File Search (multithreaded grep)</h3>
+<div class="outline-text-3" id="text-orgd5d91ef">
 <p>
 <a href="fast_file_search.html">Fast File Search</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org05614b0" class="outline-3">
-<h3 id="org05614b0">Template Engine in C Using Generated Macros</h3>
-<div class="outline-text-3" id="text-org05614b0">
+<div id="outline-container-orgeddb58e" class="outline-3">
+<h3 id="orgeddb58e">Template Engine in C Using Generated Macros</h3>
+<div class="outline-text-3" id="text-orgeddb58e">
 <p>
 <a href="template_macros.html">Template Engine w/ Macros</a>
 </p>
 </div>
 </div>
-<div id="outline-container-orgccc0057" class="outline-3">
-<h3 id="orgccc0057">Template Engine in C Using Generated Functions</h3>
-<div class="outline-text-3" id="text-orgccc0057">
+<div id="outline-container-org5bc123b" class="outline-3">
+<h3 id="org5bc123b">Template Engine in C Using Generated Functions</h3>
+<div class="outline-text-3" id="text-org5bc123b">
 <p>
 <a href="text_templating.html">Template Engine</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org8cd33b8" class="outline-3">
-<h3 id="org8cd33b8">Generics in C</h3>
-<div class="outline-text-3" id="text-org8cd33b8">
+<div id="outline-container-orgf29cd91" class="outline-3">
+<h3 id="orgf29cd91">Generics in C</h3>
+<div class="outline-text-3" id="text-orgf29cd91">
 <p>
 <a href="c_generics.html">C Generics</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org50de7b6" class="outline-3">
-<h3 id="org50de7b6">Exploring the RISC-V ABI on Linux</h3>
-<div class="outline-text-3" id="text-org50de7b6">
+<div id="outline-container-org1c3fa83" class="outline-3">
+<h3 id="org1c3fa83">Exploring the RISC-V ABI on Linux</h3>
+<div class="outline-text-3" id="text-org1c3fa83">
 <p>
 <a href="riscv.html">RISC-V Linux ABI</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org43eeddb" class="outline-3">
-<h3 id="org43eeddb">Write a Memory Allocator in C</h3>
-<div class="outline-text-3" id="text-org43eeddb">
+<div id="outline-container-org07087ad" class="outline-3">
+<h3 id="org07087ad">Write a Memory Allocator in C</h3>
+<div class="outline-text-3" id="text-org07087ad">
 <p>
 <a href="memory_allocator.html">Memory Allocator</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org720ec4d" class="outline-3">
-<h3 id="org720ec4d">Build a Hashmap in C</h3>
-<div class="outline-text-3" id="text-org720ec4d">
+<div id="outline-container-org173cb99" class="outline-3">
+<h3 id="org173cb99">Build a Hashmap in C</h3>
+<div class="outline-text-3" id="text-org173cb99">
 <p>
 <a href="hashmap.html">Hashmap</a>
 </p>
 </div>
 </div>
-<div id="outline-container-org5806f00" class="outline-3">
-<h3 id="org5806f00">Build a Shell in C</h3>
-<div class="outline-text-3" id="text-org5806f00">
+<div id="outline-container-orge863bfd" class="outline-3">
+<h3 id="orge863bfd">Build a Shell in C</h3>
+<div class="outline-text-3" id="text-orge863bfd">
 <p>
 <a href="shell.html">Shell</a>
 </p>
@@ -181,7 +363,7 @@ Bryson Gullett, <b>Jackson Mowry</b>, James S. Plank, Luke Whatley, Charles Rizz
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Jackson</p>
-<p class="date">Created: 2026-07-21 Tue 07:27</p>
+<p class="date">Created: 2026-07-31 Fri 10:00</p>
 </div>
 </body>
 </html>
