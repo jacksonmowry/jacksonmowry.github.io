@@ -1,7 +1,7 @@
 #+title: Jackson Mowry
 #+author: Jackson
 #+OPTIONS: toc:nil num:nil html-style:nil
-#+SETUPFILE: retro_dark.theme
+#+SETUPFILE: retro_dark_og.theme
 * Papers
 ** CRISP: A JIT Compiled Neuromorphic Simulator (2026)
 *Jackson Mowry* and James S. Plank
