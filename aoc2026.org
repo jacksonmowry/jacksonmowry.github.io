@@ -23,3 +23,21 @@ For good measure I added a unit test which just asserts we can pass the 2 provid
 So far, the =fold= (or =reduce=) pattern is my favorite technique for solving puzzles like these. They allow me to avoid creating local variables, and from the few 2020 puzzles I went back to solves over the past week, the pattern can be applied to most problems.
 
 #+include: aoc2026/day1/src/main.rs src rust
+
+** Bash
+Just because we can...
+#+begin_src shell :results verbatim :exports both
+sort aoc2026/day1/part1.input | # Produces a sorted list of the input IDs
+    uniq --count |              # Produces tuples of count, ID
+    sort -n |                   # Sort tuples by count
+    tr -s ' ' |                 # `uniq` pads the front with many spaces, compress into 1 space
+    cut -d' ' -f3 |             # Line is (space, count, ID), grab the third element (ID)
+    {
+        mapfile -t n;           # Collect IDs into a bash array
+        echo part1: $((n[-3] * n[-2] * n[-1])); echo part2: $((n[0] * n[1] * n[2])); # Product of back 3 and front 3
+    }
+#+end_src
+
+#+RESULTS:
+: part1: 186276
+: part2: 193050

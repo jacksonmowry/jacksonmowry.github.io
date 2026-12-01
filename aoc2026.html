@@ -206,9 +206,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgd48a684" class="outline-2">
-<h2 id="orgd48a684">Day 1</h2>
-<div class="outline-text-2" id="text-orgd48a684">
+<div id="outline-container-orgfe69720" class="outline-2">
+<h2 id="orgfe69720">Day 1</h2>
+<div class="outline-text-2" id="text-orgfe69720">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -318,6 +318,31 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 <code>    }</code>
 <code>}</code>
 </code></pre>
+</div>
+</div>
+<div id="outline-container-org020ca9b" class="outline-3">
+<h3 id="org020ca9b">Bash</h3>
+<div class="outline-text-3" id="text-org020ca9b">
+<p>
+Just because we can&hellip;
+</p>
+<div class="org-src-container">
+<pre class="src src-shell"><code><code>sort aoc2026/day1/part1.input | <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Produces a sorted list of the input IDs</code>
+<code></span>    uniq --count |              <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Produces tuples of count, ID</code>
+<code></span>    sort -n |                   <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Sort tuples by count</code>
+<code></span>    tr -s <span style="color: #98be65;">' '</span> |                 <span style="color: #5B6268;"># </span><span style="color: #5B6268;">`uniq` pads the front with many spaces, compress into 1 space</code>
+<code></span>    cut -d<span style="color: #98be65;">' '</span> -f3 |             <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Line is (space, count, ID), grab the third element (ID)</code>
+<code></span>    {</code>
+<code>        <span style="color: #c678dd;">mapfile</span> -t n;           <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Collect IDs into a bash array</code>
+<code></span>        <span style="color: #ECBE7B;">echo</span> part1: $(<span style="color: #51afef; font-weight: bold;">(n[-3] * n[-2] * n[-1]</span>)); <span style="color: #ECBE7B;">echo</span> part2: $(<span style="color: #51afef; font-weight: bold;">(n[0] * n[1] * n[2]</span>)); <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Product of back 3 and front 3</code>
+<code></span>    }</code>
+</code></pre>
+</div>
+
+<pre class="example">
+part1: 186276
+part2: 193050
+</pre>
 </div>
 </div>
 </div>
