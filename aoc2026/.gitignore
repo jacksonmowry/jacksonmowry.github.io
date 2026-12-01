@@ -1,0 +1,7 @@
+# Ignore all hidden files/dirs at any depth (e.g. .part1.input puzzle inputs)
+.*
+# ...but keep .gitignore files themselves tracked
+!.gitignore
+
+# Cargo build output
+target/
