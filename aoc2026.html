@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advent of Code 2026</title>
+<meta name="author" content="Jackson" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+/* Base */
+html,
+body {
+background-color: #222;
+min-height: 100%;
+line-height: 1.5;
+}
+body {
+color: #fafafa;
+font-family: "Courier New";
+}
+::selection {
+background-color: #2ecc40;
+color: white;
+} /* Responsive content positioning */
+@media only screen and (min-width: 1020px) /* Large screens */ {
+body {
+padding: 10vh 25vw;
+}
+}
+@media only screen and (max-width: 1020px) and (min-width: 750px) /* Small screens */ {
+body {
+padding: 5vh 10vw;
+}
+}
+@media only screen and (max-width: 750px) /* Small screens */ {
+body {
+padding: 2vh 5vw;
+}
+} /* Headers */
+h1 {
+font-size: 2.5rem;
+}
+h2 {
+font-size: 1.7rem;
+}
+h1 > .subtitle,
+h3,
+h4,
+h5,
+h6 {
+color: #999;
+font-size: 1.3rem;
+}
+.title {
+margin-bottom: 2.5rem;
+} /* Padding & Margin */
+* {
+margin: 0;
+padding: 0;
+}
+pre,
+blockquote,
+ul,
+ol,
+p,
+table {
+margin: 1rem 0;
+}
+h1,
+h2 {
+margin-top: 2rem;
+line-height: 2rem;
+}
+h3,
+h4,
+h5,
+h6 {
+margin-top: 1rem;
+} /* Links  */
+a,
+a:visited {
+color: #01ff70;
+text-decoration: underline;
+}
+a:hover,
+a:focus,
+a:active {
+color: #2ecc40;
+} /* Code */
+pre {
+font-family: "Courier New";
+padding: 0.5rem;
+background-color: #333;
+padding: 0.5rem;
+border-radius: 0.2rem;
+font-size: 0.9rem;
+color: #eee;
+overflow-x: auto;
+}
+.org-keyword {
+color: #01ff70;
+}
+.org-rainbow-delimiters-depth-1 {
+color: #2ecc40;
+}
+.org-rainbow-delimiters-depth-2 {
+color: #01ff70;
+} /* Blockquotes */
+blockquote {
+border-left: 3px solid #01ff70;
+padding-left: 1rem;
+}
+li {
+list-style-position: inside;
+} /* Tags */
+.tag {
+margin-top: 0.5rem;
+display: block;
+color: white;
+font-size: var(--font-size-xsmall);
+}
+.tag > span {
+font-weight: 400;
+font-size: 0.8rem;
+background-color: #444;
+text-transform: uppercase;
+border-radius: 2px;
+width: fit-content;
+height: auto;
+padding: 1px 5px;
+} /* Keywords */
+.todo {
+color: #2ecc40;
+}
+.done {
+color: #444;
+} /* Overflows */
+.outline-text-2,
+.outline-text-3,
+.outline-text-4 {
+max-width: 100%;
+overflow-x: auto;
+} /* Table */
+tr:nth-child(even) {
+background-color: #333;
+}
+th,
+td {
+padding: 0.5rem;
+text-align: center;
+}
+.underline {
+text-decoration: underline;
+}
+img {
+max-width: 100%;
+height: auto;
+}
+pre.example {
+color: white;
+overflow-x: hidden;
+white-space: pre-wrap;
+}
+.example:hover {
+color: white;
+}
+#postamble {
+font-size: 80%;
+color: gray;
+margin-top: 2rem;
+}
+#org-div-home-and-up a:first-child {
+display: none;
+}
+code {
+background-color: white;
+padding: 0.08em 0.4em;
+color: black;
+border-radius: 6px;
+margin: 0 0.1em;
+font-size: 120%;
+}
+.org-src-container code {
+all: unset
+}
+p {
+text-align: justify;
+}
+</style>
+<script
+type="module"
+blocking="render"
+src="https://cdn.jsdelivr.net/npm/justif@0.5.1/dist/auto.js"
+integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX3R" crossorigin="anonymous"
+></script>
+</head>
+<body>
+<div id="org-div-home-and-up">
+ <a accesskey="h" href="index.html"> UP </a>
+ |
+ <a accesskey="H" href="index.html"> HOME </a>
+</div><div id="content" class="content">
+<h1 class="title">Advent of Code 2026</h1>
+<p>
+This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
+</p>
+<div id="outline-container-orgd48a684" class="outline-2">
+<h2 id="orgd48a684">Day 1</h2>
+<div class="outline-text-2" id="text-orgd48a684">
+<p>
+For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
+</p>
+
+<p>
+My initial solution for day 1 was a simple fold over the data collecting counts in a <code>HashMap</code>, sorting based on counts, then taking the product of the front 3 and back 3 elements. Adding in 2 crates (<code>itertools</code> and <code>tap</code>) allowed me to remove some of the imperative code and reduce everything to a single functional chain as seen below.
+</p>
+
+<p>
+<code>itertools</code> provides <code>counts</code> which replaces my manual frequency count <code>fold</code> loop. Once we have frequency counts we have a few options. My initial solution would have just collected these into a vector, sorted, and taken the front/back slices. However, this requires collecting and then taking the slices. We can instead avoid collecting (thus keeping memory usage "constant") and take a single iteration over the data keeping track of the least/most frequent 3 ids. There are a number of ways to accomplish this, but simplest imo is to use 2 heaps, and min-heap and a max-heap. We fill each heap (making sure to enforce the ordering) and pop excess element. Thankfully we don't actually care about the individual ordering of elements, so a heap is good enough.
+</p>
+
+<p>
+Once we have our 2 heaps we can either bind these to local variables, convert them to iterators, and take their product. Or we can include the helpful <code>tap</code> crate, which provides a <code>pipe</code> method to directly consume the <code>(front, back)</code> tuple. This allows us to represent the entire <code>solve</code> function as a single chain of method calls.
+</p>
+
+<p>
+For good measure I added a unit test which just asserts we can pass the 2 provided examples.
+</p>
+
+<p>
+So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite technique for solving puzzles like these. They allow me to avoid creating local variables, and from the few 2020 puzzles I went back to solves over the past week, the pattern can be applied to most problems.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">std</span>::{<span style="color: #a9a1e1;">cmp</span>::<span style="color: #ECBE7B;">Reverse</span>, <span style="color: #a9a1e1;">collections</span>::<span style="color: #ECBE7B;">BinaryHeap</span>};</code>
+<code></code>
+<code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">itertools</span>::<span style="color: #ECBE7B;">Itertools</span>;</code>
+<code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">tap</span>::<span style="color: #ECBE7B;">Pipe</span>;</code>
+<code></code>
+<code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #51afef; font-weight: bold;">include_str!</span>(<span style="color: #98be65;">"../part1.input"</span>);</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {</code>
+<code>    <span style="color: #51afef;">let</span> (p1, p2) = solve(<span style="color: #ECBE7B;">INPUT</span>);</code>
+<code></code>
+<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part1: </span><span style="color: #98be65; font-style: italic;">{p1}</span><span style="color: #98be65;">"</span>);</code>
+<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part2: </span><span style="color: #98be65; font-style: italic;">{p2}</span><span style="color: #98be65;">"</span>);</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">solve</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; (<span style="color: #ECBE7B;">u64</span>, <span style="color: #ECBE7B;">u64</span>) {</code>
+<code>    input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|x| x.parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap())</code>
+<code>        .counts()</code>
+<code>        .into_iter()</code>
+<code>        .fold(</code>
+<code>            (<span style="color: #ECBE7B;">BinaryHeap</span>::new(), <span style="color: #ECBE7B;">BinaryHeap</span>::new()),</code>
+<code>            |<span style="color: #51afef;">mut</span> acc, (value, count)| {</code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">.0 is 3 smallest</code>
+<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">.1 is 3 largest</code>
+<code></span>                acc.0.push((count, value));</code>
+<code>                acc.1.push(<span style="color: #ECBE7B;">Reverse</span>((count, value)));</code>
+<code></code>
+<code>                <span style="color: #51afef;">if</span> acc.0.len() &gt; 3 {</code>
+<code>                    acc.0.pop();</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #51afef;">if</span> acc.1.len() &gt; 3 {</code>
+<code>                    acc.1.pop();</code>
+<code>                }</code>
+<code></code>
+<code>                acc</code>
+<code>            },</code>
+<code>        )</code>
+<code>        .pipe(|(front, back)| {</code>
+<code>            (</code>
+<code>                back.iter().map(|<span style="color: #ECBE7B;">Reverse</span>((_, value))| value).product(),</code>
+<code>                front.iter().map(|(_, x)| x).product(),</code>
+<code>            )</code>
+<code>        })</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
+<code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
+<code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">EXAMPLE_INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"57</code>
+<code>57</code>
+<code>55</code>
+<code>57</code>
+<code>76</code>
+<code>78</code>
+<code>57</code>
+<code>45</code>
+<code>43</code>
+<code>78</code>
+<code>43</code>
+<code>76</code>
+<code>43</code>
+<code>78</code>
+<code>57</code>
+<code>45</code>
+<code>57</code>
+<code>76</code>
+<code>43</code>
+<code>43</code>
+<code>76</code>
+<code>"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">examples</span>() {</code>
+<code>        <span style="color: #51afef;">let</span> (part1, part2) = solve(<span style="color: #ECBE7B;">EXAMPLE_INPUT</span>);</code>
+<code></code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1, 186276);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2, 193050);</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Date: 12/1/2026</p>
+<p class="author">Author: Jackson</p>
+</div>
+</body>
+</html>

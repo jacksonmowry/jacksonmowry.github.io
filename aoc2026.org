@@ -1,0 +1,25 @@
+#+HTML_LINK_HOME: index.html
+#+HTML_LINK_UP: index.html
+#+title: Advent of Code 2026
+#+author: Jackson
+#+date: 12/1/2026
+#+setupfile: ./retro_dark_og.theme
+#+options: toc:nil num:nil html-style:nil timestamp:nil org-footnote_section:t
+#+LANGUAGE: en-US
+
+This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
+
+* Day 1
+For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
+
+My initial solution for day 1 was a simple fold over the data collecting counts in a =HashMap=, sorting based on counts, then taking the product of the front 3 and back 3 elements. Adding in 2 crates (=itertools= and =tap=) allowed me to remove some of the imperative code and reduce everything to a single functional chain as seen below.
+
+=itertools= provides =counts= which replaces my manual frequency count =fold= loop. Once we have frequency counts we have a few options. My initial solution would have just collected these into a vector, sorted, and taken the front/back slices. However, this requires collecting and then taking the slices. We can instead avoid collecting (thus keeping memory usage "constant") and take a single iteration over the data keeping track of the least/most frequent 3 ids. There are a number of ways to accomplish this, but simplest imo is to use 2 heaps, and min-heap and a max-heap. We fill each heap (making sure to enforce the ordering) and pop excess element. Thankfully we don't actually care about the individual ordering of elements, so a heap is good enough.
+
+Once we have our 2 heaps we can either bind these to local variables, convert them to iterators, and take their product. Or we can include the helpful =tap= crate, which provides a =pipe= method to directly consume the =(front, back)= tuple. This allows us to represent the entire =solve= function as a single chain of method calls.
+
+For good measure I added a unit test which just asserts we can pass the 2 provided examples.
+
+So far, the =fold= (or =reduce=) pattern is my favorite technique for solving puzzles like these. They allow me to avoid creating local variables, and from the few 2020 puzzles I went back to solves over the past week, the pattern can be applied to most problems.
+
+#+include: aoc2026/day1/src/main.rs src rust
