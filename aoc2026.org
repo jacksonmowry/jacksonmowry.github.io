@@ -51,4 +51,14 @@ The final solution first converts the input string into a sequence of numbers. T
 
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to =itertools= =.counts()= method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions and we repeat until the original length. The final step is to pass that path off to the distance function and we're done.
 
+** Rethink
+My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from =itertools=.
+
+A path like =rrrrrryyyoo= can be computed as:
+- distance from r->r 6 times
+- distance from r->y 1 time + distance from y->y 2 times
+- distance from y->o 1 time + distance from o->o 1 time
+
+With that simplifiction we'll perform at most 6 steps over the input. This is the algorithm implemented in the =part2= function, with my original path builder left for reference as =rearrange_bytes= and =search=.
+
 #+include: aoc2026/day2/src/main.rs src rust

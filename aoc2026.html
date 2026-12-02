@@ -206,9 +206,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgf82336c" class="outline-2">
-<h2 id="orgf82336c">Day 1</h2>
-<div class="outline-text-2" id="text-orgf82336c">
+<div id="outline-container-org428dc7c" class="outline-2">
+<h2 id="org428dc7c">Day 1</h2>
+<div class="outline-text-2" id="text-org428dc7c">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -320,9 +320,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-orgd917803" class="outline-3">
-<h3 id="orgd917803">Bash</h3>
-<div class="outline-text-3" id="text-orgd917803">
+<div id="outline-container-orgd1c09d0" class="outline-3">
+<h3 id="orgd1c09d0">Bash</h3>
+<div class="outline-text-3" id="text-orgd1c09d0">
 <p>
 Just because we can&hellip;
 </p>
@@ -346,9 +346,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-org4bc6363" class="outline-2">
-<h2 id="org4bc6363">Day 2</h2>
-<div class="outline-text-2" id="text-org4bc6363">
+<div id="outline-container-orgf9fb572" class="outline-2">
+<h2 id="orgf9fb572">Day 2</h2>
+<div class="outline-text-2" id="text-orgf9fb572">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -364,17 +364,37 @@ The final solution first converts the input string into a sequence of numbers. T
 <p>
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions and we repeat until the original length. The final step is to pass that path off to the distance function and we're done.
 </p>
+</div>
+<div id="outline-container-org18946df" class="outline-3">
+<h3 id="org18946df">Rethink</h3>
+<div class="outline-text-3" id="text-org18946df">
+<p>
+My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from <code>itertools</code>.
+</p>
+
+<p>
+A path like <code>rrrrrryyyoo</code> can be computed as:
+</p>
+<ul class="org-ul">
+<li>distance from r-&gt;r 6 times</li>
+<li>distance from r-&gt;y 1 time + distance from y-&gt;y 2 times</li>
+<li>distance from y-&gt;o 1 time + distance from o-&gt;o 1 time</li>
+</ul>
+
+<p>
+With that simplifiction we'll perform at most 6 steps over the input. This is the algorithm implemented in the <code>part2</code> function, with my original path builder left for reference as <code>rearrange_bytes</code> and <code>search</code>.
+</p>
 
 <div class="org-src-container">
 <pre class="src src-rust"><code><code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">std</span>::{<span style="color: #a9a1e1;">borrow</span>::<span style="color: #ECBE7B;">Borrow</span>, <span style="color: #a9a1e1;">collections</span>::<span style="color: #ECBE7B;">HashMap</span>};</code>
 <code></code>
 <code><span style="color: #51afef;">use</span> <span style="color: #a9a1e1;">itertools</span>::<span style="color: #ECBE7B;">Itertools</span>;</code>
 <code></code>
-<code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #51afef; font-weight: bold;">include_str!</span>(<span style="color: #98be65;">"../.part1.input"</span>);</code>
+<code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #51afef; font-weight: bold;">include_str!</span>(<span style="color: #98be65;">"../part1.input"</span>);</code>
 <code></code>
 <code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {</code>
 <code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part1: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, distance(str_to_bytes(<span style="color: #ECBE7B;">INPUT</span>)));</code>
-<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part2: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, distance(rearrange_bytes(str_to_bytes(<span style="color: #ECBE7B;">INPUT</span>))));</code>
+<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part2: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, part2(str_to_bytes(<span style="color: #ECBE7B;">INPUT</span>)));</code>
 <code>}</code>
 <code></code>
 <code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">FORWARD</span>: [<span style="color: #ECBE7B;">u16</span>; 6] = [6, 1, 2, 3, 4, 5];</code>
@@ -395,6 +415,50 @@ Part 2 just rearranges the input and then passes it off to the same distance fun
 <code>            )</code>
 <code>        })</code>
 <code>        .0</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">str_to_bytes</span>(</code>
+<code>    <span style="color: #dcaeea;">string</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>,</code>
+<code>) -&gt; <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Iterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Borrow</span>&lt;<span style="color: #ECBE7B;">u16</span>&gt; + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">cmp</span>::<span style="color: #ECBE7B;">Eq</span> + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">hash</span>::<span style="color: #ECBE7B;">Hash</span>&gt; {</code>
+<code>    string.trim().chars().map(|c| <span style="color: #51afef;">match</span> c {</code>
+<code>        <span style="color: #98be65;">'r'</span> =&gt; 0,</code>
+<code>        <span style="color: #98be65;">'o'</span> =&gt; 1,</code>
+<code>        <span style="color: #98be65;">'y'</span> =&gt; 2,</code>
+<code>        <span style="color: #98be65;">'g'</span> =&gt; 3,</code>
+<code>        <span style="color: #98be65;">'b'</span> =&gt; 4,</code>
+<code>        <span style="color: #98be65;">'v'</span> =&gt; 5,</code>
+<code>        _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>    })</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Iterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Borrow</span>&lt;<span style="color: #ECBE7B;">u16</span>&gt; + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">cmp</span>::<span style="color: #ECBE7B;">Eq</span> + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">hash</span>::<span style="color: #ECBE7B;">Hash</span>&gt;) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">program</span> = input.counts().into_iter().collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;_, _&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">cur</span> = 0;</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">distance</span> = 0;</code>
+<code>    <span style="color: #51afef;">loop</span> {</code>
+<code>        <span style="color: #51afef;">if</span> program.is_empty() {</code>
+<code>            <span style="color: #51afef;">break</span>;</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">base</span> = ((<span style="color: #ECBE7B;">FURTHEST</span>.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span> - cur <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>) % <span style="color: #ECBE7B;">FURTHEST</span>.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>) <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>;</code>
+<code>        <span style="color: #51afef;">for</span> (idx, desired) <span style="color: #51afef;">in</span> (0..6)</code>
+<code>            .map(|x| <span style="color: #ECBE7B;">FURTHEST</span>[(base + x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>) % <span style="color: #ECBE7B;">FURTHEST</span>.len()])</code>
+<code>            .enumerate()</code>
+<code>        {</code>
+<code>            <span style="color: #51afef;">if</span> program.contains_key(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>desired) {</code>
+<code>                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">count</span> = *program.get(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>desired).unwrap();</code>
+<code>                distance += (<span style="color: #ECBE7B;">FURTHEST</span>.len() - idx) + <span style="color: #ECBE7B;">FURTHEST</span>.len() * (count - 1);</code>
+<code>                program.remove(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>desired);</code>
+<code></code>
+<code>                cur = desired;</code>
+<code></code>
+<code>                <span style="color: #51afef;">break</span>;</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    distance</code>
 <code>}</code>
 <code></code>
 <code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">search</span>(</code>
@@ -444,20 +508,6 @@ Part 2 just rearranges the input and then passes it off to the same distance fun
 <code>    new_program.into_iter().map(|x| x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">u16</span>)</code>
 <code>}</code>
 <code></code>
-<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">str_to_bytes</span>(</code>
-<code>    <span style="color: #dcaeea;">string</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>,</code>
-<code>) -&gt; <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Iterator</span>&lt;<span style="color: #ECBE7B;">Item</span> = <span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Borrow</span>&lt;<span style="color: #ECBE7B;">u16</span>&gt; + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">cmp</span>::<span style="color: #ECBE7B;">Eq</span> + <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">hash</span>::<span style="color: #ECBE7B;">Hash</span>&gt; {</code>
-<code>    string.trim().chars().map(|c| <span style="color: #51afef;">match</span> c {</code>
-<code>        <span style="color: #98be65;">'r'</span> =&gt; 0,</code>
-<code>        <span style="color: #98be65;">'o'</span> =&gt; 1,</code>
-<code>        <span style="color: #98be65;">'y'</span> =&gt; 2,</code>
-<code>        <span style="color: #98be65;">'g'</span> =&gt; 3,</code>
-<code>        <span style="color: #98be65;">'b'</span> =&gt; 4,</code>
-<code>        <span style="color: #98be65;">'v'</span> =&gt; 5,</code>
-<code>        _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
-<code>    })</code>
-<code>}</code>
-<code></code>
 <code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
 <code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
 <code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
@@ -472,8 +522,37 @@ Part 2 just rearranges the input and then passes it off to the same distance fun
 <code>            103</code>
 <code>        );</code>
 <code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2_const</span>() {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>)), 32);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>)), 33);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>)), 55);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>)), 103);</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2_two_ways</span>() {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
+<code>            part2(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>)),</code>
+<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>))).into()</code>
+<code>        );</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
+<code>            part2(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>)),</code>
+<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>))).into()</code>
+<code>        );</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
+<code>            part2(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>)),</code>
+<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>))).into()</code>
+<code>        );</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
+<code>            part2(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>)),</code>
+<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>))).into()</code>
+<code>        );</code>
+<code>    }</code>
 <code>}</code>
 </code></pre>
+</div>
 </div>
 </div>
 </div>
