@@ -41,3 +41,14 @@ sort aoc2026/day1/part1.input | # Produces a sorted list of the input IDs
 #+RESULTS:
 : part1: 186276
 : part2: 193050
+
+* Day 2
+For day 2 we are given a sequence of letters (selected from =roygbv=) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
+
+For some reason this problem really did not click with my brain initially. I solved the problem using a mess of nested match statements essentially hardcoding which decisions to make at each position. I knew there was probably a better way to solve it while I was doing it, but my initial solve was optimizing for time to completion, not good code. After getting both stars I went through and rewrote the code so it's a little less gross, though I still feel like I'm missing an obvious simplification somewhere. I'll check out the AoC subreddit after writing this to hopefully find what I'm missing.
+
+The final solution first converts the input string into a sequence of numbers. The paths we're walking are always in the order =roygbv=, so if we're at =r= and want to go to =g= we must walk forward, resulting in us taking 3 steps. Converting the letters to numbers allow for constant time lookup of the distance to the next node. From there, calculating the path distance is just simple =fold= operation starting at =r= with distance of zero, and then for each element adding the distance to the next node while keeping track of the node we're on.
+
+Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to =itertools= =.counts()= method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions and we repeat until the original length. The final step is to pass that path off to the distance function and we're done.
+
+#+include: aoc2026/day2/src/main.rs src rust
