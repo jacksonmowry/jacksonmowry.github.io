@@ -62,3 +62,8 @@ A path like =rrrrrryyyoo= can be computed as:
 With that simplifiction we'll perform at most 6 steps over the input. This is the algorithm implemented in the =part2= function, with my original path builder left for reference as =rearrange_bytes= and =search=.
 
 #+include: aoc2026/day2/src/main.rs src rust
+
+** Bash
+Again, becasue why not
+
+#+include: aoc2026/day2/script.bash src bash

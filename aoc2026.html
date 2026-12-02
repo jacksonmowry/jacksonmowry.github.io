@@ -206,9 +206,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-org428dc7c" class="outline-2">
-<h2 id="org428dc7c">Day 1</h2>
-<div class="outline-text-2" id="text-org428dc7c">
+<div id="outline-container-orgbf2aac8" class="outline-2">
+<h2 id="orgbf2aac8">Day 1</h2>
+<div class="outline-text-2" id="text-orgbf2aac8">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -320,9 +320,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-orgd1c09d0" class="outline-3">
-<h3 id="orgd1c09d0">Bash</h3>
-<div class="outline-text-3" id="text-orgd1c09d0">
+<div id="outline-container-orge96f1a1" class="outline-3">
+<h3 id="orge96f1a1">Bash</h3>
+<div class="outline-text-3" id="text-orge96f1a1">
 <p>
 Just because we can&hellip;
 </p>
@@ -346,9 +346,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9fb572" class="outline-2">
-<h2 id="orgf9fb572">Day 2</h2>
-<div class="outline-text-2" id="text-orgf9fb572">
+<div id="outline-container-org27fbfec" class="outline-2">
+<h2 id="org27fbfec">Day 2</h2>
+<div class="outline-text-2" id="text-org27fbfec">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -365,9 +365,9 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions and we repeat until the original length. The final step is to pass that path off to the distance function and we're done.
 </p>
 </div>
-<div id="outline-container-org18946df" class="outline-3">
-<h3 id="org18946df">Rethink</h3>
-<div class="outline-text-3" id="text-org18946df">
+<div id="outline-container-org43d2e51" class="outline-3">
+<h3 id="org43d2e51">Rethink</h3>
+<div class="outline-text-3" id="text-org43d2e51">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from <code>itertools</code>.
 </p>
@@ -551,6 +551,72 @@ With that simplifiction we'll perform at most 6 steps over the input. This is th
 <code>        );</code>
 <code>    }</code>
 <code>}</code>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orga0aac32" class="outline-3">
+<h3 id="orga0aac32">Bash</h3>
+<div class="outline-text-3" id="text-orga0aac32">
+<p>
+Again, becasue why not
+</p>
+
+<div class="org-src-container">
+<pre class="src src-bash"><code><code><span style="color: #5B6268;">#</span><span style="color: #5B6268;">!/usr/bin/</span><span style="color: #51afef;">env</span><span style="color: #5B6268;"> bash</code>
+<code></span></code>
+<code><span style="color: #5B6268;"># </span><span style="color: #5B6268;">Calcuate the sum of distances between each adjacent pair</code>
+<code></span>sed <span style="color: #98be65;">'s/^/r/'</span> part1.input | <span style="color: #5B6268;"># </span><span style="color: #5B6268;">We need to prepend an `r` so that start position is explicit</code>
+<code></span>    tr <span style="color: #98be65;">'roygbv'</span> <span style="color: #98be65;">'012345'</span> |    <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Numbers are easier for the math that follows</code>
+<code></span>    fold -w1 |                <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Splits one char per line</code>
+<code></span>    {</code>
+<code>        <span style="color: #c678dd;">mapfile</span> -t n <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Convert lines to array</code>
+<code></span>        <span style="color: #dcaeea;">dist</span>=0</code>
+<code>        <span style="color: #51afef;">for</span> ((i = 0; i &lt; ${#<span style="color: #dcaeea;">n</span>[@]} - 1; i++)); <span style="color: #51afef;">do</span> <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Loop over everything but the last element</code>
+<code></span>            <span style="color: #51afef;">if</span> ((n[i] == n[i + 1])); <span style="color: #51afef;">then</span>           <span style="color: #5B6268;"># </span><span style="color: #5B6268;">If we have r-&gt;r or o-&gt;o etc. the distance is 6</code>
+<code></span>                <span style="color: #dcaeea;">dist</span>=$(<span style="color: #51afef; font-weight: bold;">(dist + 6</span>))</code>
+<code>            <span style="color: #51afef;">elif</span> ((n[i] &gt; n[i + 1])); <span style="color: #51afef;">then</span>          <span style="color: #5B6268;"># </span><span style="color: #5B6268;">We need to wrap around in the pattern</code>
+<code></span>                <span style="color: #dcaeea;">dist</span>=$(<span style="color: #51afef; font-weight: bold;">(dist + (n[i + 1] + 6 - n[i]</span>))) <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Add 6 to the lesser index to fix the math</code>
+<code></span>            <span style="color: #51afef;">else</span></code>
+<code>                <span style="color: #dcaeea;">dist</span>=$(<span style="color: #51afef; font-weight: bold;">(dist + (n[i + 1] - n[i]</span>))) <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Simple case, step forward without wrapping</code>
+<code></span>            <span style="color: #51afef;">fi</span></code>
+<code>        <span style="color: #51afef;">done</span></code>
+<code></code>
+<code>        <span style="color: #ECBE7B;">echo</span> <span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{dist}</span><span style="color: #98be65;">"</span></code>
+<code>    }</code>
+<code></code>
+<code><span style="color: #5B6268;"># </span><span style="color: #5B6268;">Part 2 follows the same algorithm we implemented in Rust</code>
+<code></span><span style="color: #ECBE7B;">cat</span> part1.input |</code>
+<code>    tr <span style="color: #98be65;">'roygbv'</span> <span style="color: #98be65;">'012345'</span> |</code>
+<code>    fold -w1 |</code>
+<code>    {</code>
+<code>        <span style="color: #c678dd;">mapfile</span> -t n</code>
+<code>        <span style="color: #c678dd;">declare</span> -A counts</code>
+<code>        <span style="color: #51afef;">for</span> node<span style="color: #51afef;"> in</span> <span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{n[@]}</span><span style="color: #98be65;">"</span>; <span style="color: #51afef;">do</span> <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Create a frequency map</code>
+<code></span>            ((++counts[<span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{node}</span><span style="color: #98be65;">"</span>]))</code>
+<code>        <span style="color: #51afef;">done</span></code>
+<code></code>
+<code>        <span style="color: #dcaeea;">dist</span>=0</code>
+<code>        <span style="color: #dcaeea;">cur</span>=0</code>
+<code></code>
+<code>        <span style="color: #51afef;">while</span> ((${#<span style="color: #dcaeea;">counts</span>[@]} &gt; 0)); <span style="color: #51afef;">do</span> <span style="color: #5B6268;"># </span><span style="color: #5B6268;">While counts has &gt;= 1 element</code>
+<code></span>            <span style="color: #51afef;">for</span> idx<span style="color: #51afef;"> in</span> {6..1}; <span style="color: #51afef;">do</span>          <span style="color: #5B6268;"># </span><span style="color: #5B6268;">We want the further thing away, therefore start at 6</code>
+<code></span>                <span style="color: #dcaeea;">desired</span>=$(<span style="color: #51afef; font-weight: bold;">((cur + idx</span>) % 6))  <span style="color: #5B6268;"># </span><span style="color: #5B6268;">If the map contains the element we want</code>
+<code></span></code>
+<code>                <span style="color: #dcaeea;">count</span>=<span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{counts[${desired}</span><span style="color: #98be65;">]}"</span> <span style="color: #5B6268;"># </span><span style="color: #5B6268;">See if we have any of this element to pull</code>
+<code></span>                <span style="color: #51afef;">if</span> ((count &gt; 0)); <span style="color: #51afef;">then</span>        <span style="color: #5B6268;"># </span><span style="color: #5B6268;">If we do...</code>
+<code></span>                    <span style="color: #5B6268;"># </span><span style="color: #5B6268;">The distance is now 1 step at the length between cur-&gt;desired and (count-1) of desired-&gt;desired (6)</code>
+<code></span>                    <span style="color: #dcaeea;">dist</span>=$(<span style="color: #51afef; font-weight: bold;">(dist + ((idx</span>) + 6 * (count - 1))))</code>
+<code></code>
+<code>                    <span style="color: #c678dd;">unset</span> <span style="color: #98be65;">'counts["${desired}"]'</span> <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Remove the entry from the map</code>
+<code></span>                    <span style="color: #dcaeea;">cur</span>=<span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{desired}</span><span style="color: #98be65;">"</span>             <span style="color: #5B6268;"># </span><span style="color: #5B6268;">Update our current position</code>
+<code></span>                    <span style="color: #51afef;">break</span></code>
+<code>                <span style="color: #51afef;">fi</span></code>
+<code>            <span style="color: #51afef;">done</span></code>
+<code>        <span style="color: #51afef;">done</span></code>
+<code></code>
+<code>        <span style="color: #ECBE7B;">echo</span> <span style="color: #98be65;">"</span><span style="color: #a9a1e1;">$</span><span style="color: #dcaeea;">{dist}</span><span style="color: #98be65;">"</span></code>
+<code>    }</code>
 </code></pre>
 </div>
 </div>
