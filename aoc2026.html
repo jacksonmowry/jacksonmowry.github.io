@@ -206,9 +206,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgbf2aac8" class="outline-2">
-<h2 id="orgbf2aac8">Day 1</h2>
-<div class="outline-text-2" id="text-orgbf2aac8">
+<div id="outline-container-org02c1ab2" class="outline-2">
+<h2 id="org02c1ab2">Day 1</h2>
+<div class="outline-text-2" id="text-org02c1ab2">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -320,9 +320,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-orge96f1a1" class="outline-3">
-<h3 id="orge96f1a1">Bash</h3>
-<div class="outline-text-3" id="text-orge96f1a1">
+<div id="outline-container-org0a7ef5f" class="outline-3">
+<h3 id="org0a7ef5f">Bash</h3>
+<div class="outline-text-3" id="text-org0a7ef5f">
 <p>
 Just because we can&hellip;
 </p>
@@ -346,9 +346,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-org27fbfec" class="outline-2">
-<h2 id="org27fbfec">Day 2</h2>
-<div class="outline-text-2" id="text-org27fbfec">
+<div id="outline-container-org0d98cb0" class="outline-2">
+<h2 id="org0d98cb0">Day 2</h2>
+<div class="outline-text-2" id="text-org0d98cb0">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -362,12 +362,12 @@ The final solution first converts the input string into a sequence of numbers. T
 </p>
 
 <p>
-Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions and we repeat until the original length. The final step is to pass that path off to the distance function and we're done.
+Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-org43d2e51" class="outline-3">
-<h3 id="org43d2e51">Rethink</h3>
-<div class="outline-text-3" id="text-org43d2e51">
+<div id="outline-container-org2aa25cd" class="outline-3">
+<h3 id="org2aa25cd">Rethink</h3>
+<div class="outline-text-3" id="text-org2aa25cd">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from <code>itertools</code>.
 </p>
@@ -555,9 +555,9 @@ With that simplifiction we'll perform at most 6 steps over the input. This is th
 </div>
 </div>
 </div>
-<div id="outline-container-orga0aac32" class="outline-3">
-<h3 id="orga0aac32">Bash</h3>
-<div class="outline-text-3" id="text-orga0aac32">
+<div id="outline-container-orgf1e2eef" class="outline-3">
+<h3 id="orgf1e2eef">Bash</h3>
+<div class="outline-text-3" id="text-orgf1e2eef">
 <p>
 Again, becasue why not
 </p>
@@ -619,6 +619,226 @@ Again, becasue why not
 <code>    }</code>
 </code></pre>
 </div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb044b98" class="outline-2">
+<h2 id="orgb044b98">Day 3</h2>
+<div class="outline-text-2" id="text-orgb044b98">
+<p>
+For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
+</p>
+
+<p>
+The first part requires converting the input to some sort of 2D array, then visting each cell and checking if a square can lie there. I chose to treat the cell we're visting as the top left corner of the square and searching from there. At each cell we test varying side lengths from 1 up to the maximum length given by the map. Each time the 4 corners of our square land on a <code>#</code> cell we have a valid square.
+</p>
+
+<p>
+The second part of the problem requires visualizing on an ascii grid of characters. This is a bit difficult to see represented directly in text as each ascii char is generally twice as tall as it is wide. Either way, we still need to the count the rotation 0 squares, along with all other rotations. If we again look at each cell as if it is the top left of the square then we know we only need to look at integer rotation values from 0 up to <code>side_length-1</code>. If we rotated by side length we'd effectively end up looking at the top right corner of the square instead, so we can stop just short of that.
+</p>
+
+<p>
+I have two approaches to calculating the coordinates for each corner. The first is calculating each corner as an offset from the top left, the second is a clockwise winding around the square. Both are equally unintuitive due to the fact that rotating a square on integer coordinates substantially changes its area, especially at the small sizes used in the examples. For example: rotating a square of side length 3 by 1 results in its area dropping from 9 to 5, even though our side length is defined as 3, a rotation of 1 produces effective side lengths of <code>sqrt(5)</code> or approximately 2.23. I made 2 desmos demos to show both the corner coordinate calculations and the area changes: offsets from top left <a href="https://www.desmos.com/calculator/uqndcnvidi">https://www.desmos.com/calculator/uqndcnvidi</a>, CW winding <a href="https://www.desmos.com/calculator/0qdc4ka8n4">https://www.desmos.com/calculator/0qdc4ka8n4</a>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #51afef; font-weight: bold;">include_str!</span>(<span style="color: #98be65;">"../.part1.input"</span>);</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {</code>
+<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part1: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, part1(<span style="color: #ECBE7B;">INPUT</span>));</code>
+<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part2: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, part2(<span style="color: #ECBE7B;">INPUT</span>));</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|line| {</code>
+<code>            line.as_bytes()</code>
+<code>                .iter()</code>
+<code>                .map(|c| *c == b<span style="color: #98be65;">'#'</span>)</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>        })</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">rows</span> = map.len();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cols</span> = map[0].len();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">count</span> = 0<span style="color: #ECBE7B;">usize</span>;</code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">A square cannot start in the last row or column</code>
+<code></span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">y1</span> <span style="color: #51afef;">in</span> 0..rows - 1 {</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">x1</span> <span style="color: #51afef;">in</span> 0..cols - 1 {</code>
+<code>            <span style="color: #51afef;">if</span> !map[y1][x1] {</code>
+<code>                <span style="color: #51afef;">continue</span>;</code>
+<code>            }</code>
+<code></code>
+<code>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">An unbounded range is fine here b/c as soon as either</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">row or col goes out of bounds we know that side length is done</code>
+<code></span>            <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">side_len</span> <span style="color: #51afef;">in</span> 1.. {</code>
+<code>                <span style="color: #51afef;">if</span> x1 + side_len &gt;= cols || y1 + side_len &gt;= rows {</code>
+<code>                    <span style="color: #51afef;">break</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #51afef;">if</span> map[y1][x1 + side_len]</code>
+<code>                    &amp;&amp; map[y1 + side_len][x1]</code>
+<code>                    &amp;&amp; map[y1 + side_len][x1 + side_len]</code>
+<code>                {</code>
+<code>                    count += 1;</code>
+<code>                }</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    count</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|line| {</code>
+<code>            line.as_bytes()</code>
+<code>                .iter()</code>
+<code>                .map(|c| *c == b<span style="color: #98be65;">'#'</span>)</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>        })</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">rows</span> = map.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>;</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cols</span> = map[0].len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">count</span> = 0<span style="color: #ECBE7B;">usize</span>;</code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">A square cannot start in the last row or column</code>
+<code></span>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">y1</span> <span style="color: #51afef;">in</span> 0..rows - 1 {</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">x1</span> <span style="color: #51afef;">in</span> 0..cols - 1 {</code>
+<code>            <span style="color: #51afef;">if</span> !map[y1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>][x1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>] {</code>
+<code>                <span style="color: #51afef;">continue</span>;</code>
+<code>            }</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">max_side_len</span> = cols.max(rows);</code>
+<code>            <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">side_len</span> <span style="color: #51afef;">in</span> 1<span style="color: #ECBE7B;">isize</span>..=max_side_len {</code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Rotation by side_len itself would be 90degrees, which would just put us at differ corner of the square</code>
+<code></span>                <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">rotation</span> <span style="color: #51afef;">in</span> 0..=side_len - 1 {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">View: https://www.desmos.com/calculator/xv3jiwqwpo for a visual</code>
+<code></span>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">or https://www.desmos.com/calculator/7atzidr5wu for the CW winding approach</code>
+<code></span>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">top_right</span> = (y1 + rotation, x1 + side_len - rotation);</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">bot_left</span> = (y1 + side_len - rotation, x1 - rotation);</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">bot_right</span> = (y1 + side_len, x1 + side_len - rotation - rotation);</code>
+<code></code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Is every coordinate in bounds, we already checked the top left above</code>
+<code></span>                    <span style="color: #51afef;">if</span> top_right.0 &gt;= cols</code>
+<code>                        || top_right.1 &gt;= rows</code>
+<code>                        || top_right.0 &lt; 0</code>
+<code>                        || top_right.1 &lt; 0</code>
+<code>                        || bot_left.0 &gt;= cols</code>
+<code>                        || bot_left.1 &gt;= rows</code>
+<code>                        || bot_left.0 &lt; 0</code>
+<code>                        || bot_left.1 &lt; 0</code>
+<code>                        || bot_right.0 &gt;= cols</code>
+<code>                        || bot_right.1 &gt;= rows</code>
+<code>                        || bot_right.0 &lt; 0</code>
+<code>                        || bot_right.1 &lt; 0</code>
+<code>                    {</code>
+<code>                        <span style="color: #51afef;">continue</span>;</code>
+<code>                    }</code>
+<code></code>
+<code>                    <span style="color: #51afef;">if</span> map[top_right.0 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>][top_right.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>]</code>
+<code>                        &amp;&amp; map[bot_left.0 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>][bot_left.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>]</code>
+<code>                        &amp;&amp; map[bot_right.0 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>][bot_right.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>]</code>
+<code>                    {</code>
+<code>                        count += 1;</code>
+<code>                    }</code>
+<code>                }</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    count</code>
+<code>}</code>
+<code></code>
+<code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
+<code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
+<code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#.###</code>
+<code>.##.#</code>
+<code>##.##</code>
+<code>.#.#.</code>
+<code>.##.#"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1_SIMPLE</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#...#</code>
+<code>.....</code>
+<code>.....</code>
+<code>.....</code>
+<code>#...#"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1_ROT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>.#...</code>
+<code>....#</code>
+<code>.....</code>
+<code>#....</code>
+<code>...#."</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT2</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#...#..</code>
+<code>.......</code>
+<code>..#...#</code>
+<code>.......</code>
+<code>#...#..</code>
+<code>.......</code>
+<code>..#...#"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT5</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#.#.#</code>
+<code>.....</code>
+<code>#.#.#</code>
+<code>.....</code>
+<code>#.#.#"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT6_SIMPLE</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#..#..#</code>
+<code>.......</code>
+<code>.......</code>
+<code>#..#..#</code>
+<code>.......</code>
+<code>.......</code>
+<code>#..#..#"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT6</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>..#....</code>
+<code>....#..</code>
+<code>.#....#</code>
+<code>...#...</code>
+<code>#....#.</code>
+<code>..#....</code>
+<code>....#.."</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT30</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
+<code>#####</code>
+<code>#####</code>
+<code>#####</code>
+<code>#####</code>
+<code>#####"</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">simple</span>() {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT1</span>), 1);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT2</span>), 2);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT5</span>), 5);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT30</span>), 30);</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">rotation</span>() {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT1_SIMPLE</span>), 1);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT1_ROT</span>), 1);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT6_SIMPLE</span>), 6);</code>
+<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT6</span>), 6);</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
 </div>
 </div>
 </div>
