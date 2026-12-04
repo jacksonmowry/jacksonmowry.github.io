@@ -195,6 +195,38 @@ blocking="render"
 src="https://cdn.jsdelivr.net/npm/justif@0.5.1/dist/auto.js"
 integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX3R" crossorigin="anonymous"
 ></script>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
 <div id="org-div-home-and-up">
@@ -206,9 +238,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-org02c1ab2" class="outline-2">
-<h2 id="org02c1ab2">Day 1</h2>
-<div class="outline-text-2" id="text-org02c1ab2">
+<div id="outline-container-orgceb8f43" class="outline-2">
+<h2 id="orgceb8f43">Day 1</h2>
+<div class="outline-text-2" id="text-orgceb8f43">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -281,48 +313,12 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 <code>            )</code>
 <code>        })</code>
 <code>}</code>
-<code></code>
-<code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
-<code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
-<code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
-<code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">EXAMPLE_INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"57</code>
-<code>57</code>
-<code>55</code>
-<code>57</code>
-<code>76</code>
-<code>78</code>
-<code>57</code>
-<code>45</code>
-<code>43</code>
-<code>78</code>
-<code>43</code>
-<code>76</code>
-<code>43</code>
-<code>78</code>
-<code>57</code>
-<code>45</code>
-<code>57</code>
-<code>76</code>
-<code>43</code>
-<code>43</code>
-<code>76</code>
-<code>"</span>;</code>
-<code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">examples</span>() {</code>
-<code>        <span style="color: #51afef;">let</span> (part1, part2) = solve(<span style="color: #ECBE7B;">EXAMPLE_INPUT</span>);</code>
-<code></code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1, 186276);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2, 193050);</code>
-<code>    }</code>
-<code>}</code>
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org0a7ef5f" class="outline-3">
-<h3 id="org0a7ef5f">Bash</h3>
-<div class="outline-text-3" id="text-org0a7ef5f">
+<div id="outline-container-orgf00da7e" class="outline-3">
+<h3 id="orgf00da7e">Bash</h3>
+<div class="outline-text-3" id="text-orgf00da7e">
 <p>
 Just because we can&hellip;
 </p>
@@ -346,9 +342,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-org0d98cb0" class="outline-2">
-<h2 id="org0d98cb0">Day 2</h2>
-<div class="outline-text-2" id="text-org0d98cb0">
+<div id="outline-container-orgb772fe2" class="outline-2">
+<h2 id="orgb772fe2">Day 2</h2>
+<div class="outline-text-2" id="text-orgb772fe2">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -365,11 +361,11 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-org2aa25cd" class="outline-3">
-<h3 id="org2aa25cd">Rethink</h3>
-<div class="outline-text-3" id="text-org2aa25cd">
+<div id="outline-container-orgebf19f3" class="outline-3">
+<h3 id="orgebf19f3">Rethink</h3>
+<div class="outline-text-3" id="text-orgebf19f3">
 <p>
-My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from <code>itertools</code>.
+My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from <code>itertools</code>.
 </p>
 
 <p>
@@ -382,7 +378,7 @@ A path like <code>rrrrrryyyoo</code> can be computed as:
 </ul>
 
 <p>
-With that simplifiction we'll perform at most 6 steps over the input. This is the algorithm implemented in the <code>part2</code> function, with my original path builder left for reference as <code>rearrange_bytes</code> and <code>search</code>.
+With that simplification we'll perform at most 6 steps over the input. This is the algorithm implemented in the <code>part2</code> function, with my original path builder left for reference as <code>rearrange_bytes</code> and <code>search</code>.
 </p>
 
 <div class="org-src-container">
@@ -507,59 +503,15 @@ With that simplifiction we'll perform at most 6 steps over the input. This is th
 <code></code>
 <code>    new_program.into_iter().map(|x| x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">u16</span>)</code>
 <code>}</code>
-<code></code>
-<code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
-<code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
-<code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
-<code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2_bytes</span>() {</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>))), 32);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>))), 33);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>))), 55);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
-<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>))),</code>
-<code>            103</code>
-<code>        );</code>
-<code>    }</code>
-<code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2_const</span>() {</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>)), 32);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>)), 33);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>)), 55);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>)), 103);</code>
-<code>    }</code>
-<code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2_two_ways</span>() {</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
-<code>            part2(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>)),</code>
-<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"rybryb"</span>))).into()</code>
-<code>        );</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
-<code>            part2(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>)),</code>
-<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"vrvbvg"</span>))).into()</code>
-<code>        );</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
-<code>            part2(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>)),</code>
-<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"groovyyoyo"</span>))).into()</code>
-<code>        );</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(</code>
-<code>            part2(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>)),</code>
-<code>            distance(rearrange_bytes(str_to_bytes(<span style="color: #98be65;">"roygbvroygbvroygbv"</span>))).into()</code>
-<code>        );</code>
-<code>    }</code>
-<code>}</code>
 </code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf1e2eef" class="outline-3">
-<h3 id="orgf1e2eef">Bash</h3>
-<div class="outline-text-3" id="text-orgf1e2eef">
+<div id="outline-container-org3d3deae" class="outline-3">
+<h3 id="org3d3deae">Bash</h3>
+<div class="outline-text-3" id="text-org3d3deae">
 <p>
-Again, becasue why not
+Again, because why not
 </p>
 
 <div class="org-src-container">
@@ -622,15 +574,15 @@ Again, becasue why not
 </div>
 </div>
 </div>
-<div id="outline-container-orgb044b98" class="outline-2">
-<h2 id="orgb044b98">Day 3</h2>
-<div class="outline-text-2" id="text-orgb044b98">
+<div id="outline-container-org035d5b7" class="outline-2">
+<h2 id="org035d5b7">Day 3</h2>
+<div class="outline-text-2" id="text-org035d5b7">
 <p>
 For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 </p>
 
 <p>
-The first part requires converting the input to some sort of 2D array, then visting each cell and checking if a square can lie there. I chose to treat the cell we're visting as the top left corner of the square and searching from there. At each cell we test varying side lengths from 1 up to the maximum length given by the map. Each time the 4 corners of our square land on a <code>#</code> cell we have a valid square.
+The first part requires converting the input to some sort of 2D array, then visiting each cell and checking if a square can lie there. I chose to treat the cell we're visiting as the top left corner of the square and searching from there. At each cell we test varying side lengths from 1 up to the maximum length given by the map. Each time the 4 corners of our square land on a <code>#</code> cell we have a valid square.
 </p>
 
 <p>
@@ -642,14 +594,7 @@ I have two approaches to calculating the coordinates for each corner. The first 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><code><code><span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #51afef; font-weight: bold;">include_str!</span>(<span style="color: #98be65;">"../.part1.input"</span>);</code>
-<code></code>
-<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">main</span>() {</code>
-<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part1: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, part1(<span style="color: #ECBE7B;">INPUT</span>));</code>
-<code>    <span style="color: #c678dd;">println!</span>(<span style="color: #98be65;">"part2: </span><span style="color: #98be65; font-style: italic;">{}</span><span style="color: #98be65;">"</span>, part2(<span style="color: #ECBE7B;">INPUT</span>));</code>
-<code>}</code>
-<code></code>
-<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
 <code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = input</code>
 <code>        .trim()</code>
 <code>        .lines()</code>
@@ -691,8 +636,10 @@ I have two approaches to calculating the coordinates for each corner. The first 
 <code></code>
 <code>    count</code>
 <code>}</code>
-<code></code>
-<code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+</code></pre>
+</div>
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
 <code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = input</code>
 <code>        .trim()</code>
 <code>        .lines()</code>
@@ -755,91 +702,82 @@ I have two approaches to calculating the coordinates for each corner. The first 
 <code></code>
 <code>    count</code>
 <code>}</code>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org565816e" class="outline-2">
+<h2 id="org565816e">Day 4</h2>
+<div class="outline-text-2" id="text-org565816e">
+<p>
+Back to <code>roygvb</code> for today! We're given list of "barcodes" made up of characters, with potential <code>?</code> characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with <code>?</code> characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
+</p>
+
+<p>
+When I read the problem literally I led myself down the complicated path of trying to fit and exact sequence of characters across the whole barcode. I even went as far as to make my solver return both the length of the sub-string, and the sub-string itself. This quickly led to me attempting to brute force generate all possible sub-strings and checking them against the input.
+</p>
+
+<p>
+If you read the problem more carefully you'll see that we don't actually care what the individual characters are, or even where the sequence starts. What we do care about are collisions between unmatched colors. Effectively, if you want to propose that the barcode could be represented by a sub-string of length \(N\), where its original length is \(L\), then you must prove that taking slices of length \(N\) from the original string and stacking them on top of each other produces no collisions of colors in the columns.
+</p>
+
+
+<div id="org94c913f" class="figure">
+<p><img src="aoc2026_day4_diagram.png" alt="aoc2026_day4_diagram.png" />
+</p>
+</div>
+
+<p>
+Above we're looking at a few of the example inputs, with the flat view on the left, \(N-1\) in the middle, and finally \(N\) on the right. Another small point, you know the sequence must be at least \(C\) characters, where \(C\) is the number of unique characters in the input.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">minimum_instructions</span>(<span style="color: #dcaeea;">line</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">line</span> = line.as_bytes();</code>
 <code></code>
-<code><span style="color: #51afef; font-weight: bold;">#[cfg(test)]</span></code>
-<code><span style="color: #51afef;">mod</span> <span style="color: #a9a1e1;">tests</span> {</code>
-<code>    <span style="color: #51afef;">use</span> <span style="color: #51afef;">super</span>::*;</code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">length</span> <span style="color: #51afef;">in</span> 1..line.len() {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">valid</span> = <span style="color: #51afef;">true</span>;</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">vec</span> = <span style="color: #51afef; font-weight: bold;">vec!</span>[<span style="color: #ECBE7B;">None</span>; length];</code>
 <code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#.###</code>
-<code>.##.#</code>
-<code>##.##</code>
-<code>.#.#.</code>
-<code>.##.#"</span>;</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">i</span> <span style="color: #51afef;">in</span> 0..line.len() {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">elem</span> = vec.get_mut(i % length).unwrap();</code>
+<code>            <span style="color: #51afef;">match</span> elem {</code>
+<code>                <span style="color: #ECBE7B;">Some</span>(x) =&gt; {</code>
+<code>                    <span style="color: #51afef;">if</span> *x == b<span style="color: #98be65;">'?'</span> {</code>
+<code>                        <span style="color: #51afef;">if</span> line[i] != b<span style="color: #98be65;">'?'</span> {</code>
+<code>                            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">insert this char instead of the ?</code>
+<code></span>                            vec[i % length] = <span style="color: #ECBE7B;">Some</span>(line[i]);</code>
+<code>                        }</code>
 <code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1_SIMPLE</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#...#</code>
-<code>.....</code>
-<code>.....</code>
-<code>.....</code>
-<code>#...#"</span>;</code>
+<code>                        <span style="color: #51afef;">continue</span>;</code>
+<code>                    }</code>
 <code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT1_ROT</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>.#...</code>
-<code>....#</code>
-<code>.....</code>
-<code>#....</code>
-<code>...#."</span>;</code>
+<code>                    <span style="color: #51afef;">if</span> line[i] == b<span style="color: #98be65;">'?'</span> {</code>
+<code>                        <span style="color: #51afef;">continue</span>;</code>
+<code>                    }</code>
 <code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT2</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#...#..</code>
-<code>.......</code>
-<code>..#...#</code>
-<code>.......</code>
-<code>#...#..</code>
-<code>.......</code>
-<code>..#...#"</span>;</code>
+<code>                    <span style="color: #51afef;">if</span> *x != line[i] {</code>
+<code>                        valid = <span style="color: #51afef;">false</span>;</code>
+<code>                        <span style="color: #51afef;">break</span>;</code>
+<code>                    }</code>
+<code>                }</code>
+<code>                <span style="color: #ECBE7B;">None</span> =&gt; *elem = <span style="color: #ECBE7B;">Some</span>(line[i]),</code>
+<code>            }</code>
+<code>        }</code>
 <code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT5</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#.#.#</code>
-<code>.....</code>
-<code>#.#.#</code>
-<code>.....</code>
-<code>#.#.#"</span>;</code>
-<code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT6_SIMPLE</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#..#..#</code>
-<code>.......</code>
-<code>.......</code>
-<code>#..#..#</code>
-<code>.......</code>
-<code>.......</code>
-<code>#..#..#"</span>;</code>
-<code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT6</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>..#....</code>
-<code>....#..</code>
-<code>.#....#</code>
-<code>...#...</code>
-<code>#....#.</code>
-<code>..#....</code>
-<code>....#.."</span>;</code>
-<code></code>
-<code>    <span style="color: #51afef;">const</span> <span style="color: #dcaeea;">INPUT30</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span> = <span style="color: #98be65;">"</code>
-<code>#####</code>
-<code>#####</code>
-<code>#####</code>
-<code>#####</code>
-<code>#####"</span>;</code>
-<code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">simple</span>() {</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT1</span>), 1);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT2</span>), 2);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT5</span>), 5);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part1(<span style="color: #ECBE7B;">INPUT30</span>), 30);</code>
+<code>        <span style="color: #51afef;">if</span> valid {</code>
+<code>            <span style="color: #51afef;">return</span> length;</code>
+<code>        }</code>
 <code>    }</code>
 <code></code>
-<code>    <span style="color: #51afef; font-weight: bold;">#[test]</span></code>
-<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">rotation</span>() {</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT1_SIMPLE</span>), 1);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT1_ROT</span>), 1);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT6_SIMPLE</span>), 6);</code>
-<code>        <span style="color: #51afef; font-weight: bold;">assert_eq!</span>(part2(<span style="color: #ECBE7B;">INPUT6</span>), 6);</code>
-<code>    }</code>
+<code>    <span style="color: #51afef;">return</span> line.len();</code>
 <code>}</code>
 </code></pre>
 </div>
+
+<p>
+For part 1 we simply call <code>minimum_instructions</code> in a loop, and sum the counts we're returned. Part 2 just asks us to remove any newline from the input, turning a list of barcodes into a single long barcode. Thankfully, none of the machinery above needs to change, we simply just pass it longer string.
+</p>
 </div>
 </div>
 </div>

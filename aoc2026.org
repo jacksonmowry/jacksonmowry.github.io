@@ -22,7 +22,7 @@ For good measure I added a unit test which just asserts we can pass the 2 provid
 
 So far, the =fold= (or =reduce=) pattern is my favorite technique for solving puzzles like these. They allow me to avoid creating local variables, and from the few 2020 puzzles I went back to solves over the past week, the pattern can be applied to most problems.
 
-#+include: aoc2026/day1/src/main.rs src rust
+#+RUST_INCLUDE: "aoc2026/day1/src/main.rs" * :no-tests t
 
 ** Bash
 Just because we can...
@@ -52,29 +52,45 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to =itertools= =.counts()= method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 
 ** Rethink
-My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can insted rely soley on the counts returned from =itertools=.
+My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from =itertools=.
 
 A path like =rrrrrryyyoo= can be computed as:
 - distance from r->r 6 times
 - distance from r->y 1 time + distance from y->y 2 times
 - distance from y->o 1 time + distance from o->o 1 time
 
-With that simplifiction we'll perform at most 6 steps over the input. This is the algorithm implemented in the =part2= function, with my original path builder left for reference as =rearrange_bytes= and =search=.
+With that simplification we'll perform at most 6 steps over the input. This is the algorithm implemented in the =part2= function, with my original path builder left for reference as =rearrange_bytes= and =search=.
 
-#+include: aoc2026/day2/src/main.rs src rust
+#+RUST_INCLUDE: "aoc2026/day2/src/main.rs" * :no-tests t
 
 ** Bash
-Again, becasue why not
+Again, because why not
 
 #+include: aoc2026/day2/script.bash src bash
 
 * Day 3
 For day 3 we are given a map with cells either holding =.= or =#= characters. =#= represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 
-The first part requires converting the input to some sort of 2D array, then visting each cell and checking if a square can lie there. I chose to treat the cell we're visting as the top left corner of the square and searching from there. At each cell we test varying side lengths from 1 up to the maximum length given by the map. Each time the 4 corners of our square land on a =#= cell we have a valid square.
+The first part requires converting the input to some sort of 2D array, then visiting each cell and checking if a square can lie there. I chose to treat the cell we're visiting as the top left corner of the square and searching from there. At each cell we test varying side lengths from 1 up to the maximum length given by the map. Each time the 4 corners of our square land on a =#= cell we have a valid square.
 
 The second part of the problem requires visualizing on an ascii grid of characters. This is a bit difficult to see represented directly in text as each ascii char is generally twice as tall as it is wide. Either way, we still need to the count the rotation 0 squares, along with all other rotations. If we again look at each cell as if it is the top left of the square then we know we only need to look at integer rotation values from 0 up to =side_length-1=. If we rotated by side length we'd effectively end up looking at the top right corner of the square instead, so we can stop just short of that.
 
 I have two approaches to calculating the coordinates for each corner. The first is calculating each corner as an offset from the top left, the second is a clockwise winding around the square. Both are equally unintuitive due to the fact that rotating a square on integer coordinates substantially changes its area, especially at the small sizes used in the examples. For example: rotating a square of side length 3 by 1 results in its area dropping from 9 to 5, even though our side length is defined as 3, a rotation of 1 produces effective side lengths of =sqrt(5)= or approximately 2.23. I made 2 desmos demos to show both the corner coordinate calculations and the area changes: offsets from top left https://www.desmos.com/calculator/uqndcnvidi, CW winding https://www.desmos.com/calculator/0qdc4ka8n4.
 
-#+include: aoc2026/day3/src/main.rs src rust
+#+RUST_INCLUDE: "aoc2026/day3/src/main.rs" part1
+#+RUST_INCLUDE: "aoc2026/day3/src/main.rs" part2
+
+* Day 4
+Back to =roygvb= for today! We're given list of "barcodes" made up of characters, with potential =?= characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with =?= characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
+
+When I read the problem literally I led myself down the complicated path of trying to fit and exact sequence of characters across the whole barcode. I even went as far as to make my solver return both the length of the sub-string, and the sub-string itself. This quickly led to me attempting to brute force generate all possible sub-strings and checking them against the input.
+
+If you read the problem more carefully you'll see that we don't actually care what the individual characters are, or even where the sequence starts. What we do care about are collisions between unmatched colors. Effectively, if you want to propose that the barcode could be represented by a sub-string of length $N$, where its original length is $L$, then you must prove that taking slices of length $N$ from the original string and stacking them on top of each other produces no collisions of colors in the columns.
+
+[[file:aoc2026_day4_diagram.png]]
+
+Above we're looking at a few of the example inputs, with the flat view on the left, $N-1$ in the middle, and finally $N$ on the right. Another small point, you know the sequence must be at least $C$ characters, where $C$ is the number of unique characters in the input.
+
+#+RUST_INCLUDE: "aoc2026/day4/src/main.rs" minimum_instructions
+
+For part 1 we simply call =minimum_instructions= in a loop, and sum the counts we're returned. Part 2 just asks us to remove any newline from the input, turning a list of barcodes into a single long barcode. Thankfully, none of the machinery above needs to change, we simply just pass it longer string.

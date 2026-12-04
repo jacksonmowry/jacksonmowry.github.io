@@ -1,0 +1,1 @@
+/home/jackson/jacksonmowry.github.io/aoc2020/day10/target/debug/day10: /home/jackson/jacksonmowry.github.io/aoc2020/day10/part1.input /home/jackson/jacksonmowry.github.io/aoc2020/day10/part2.input /home/jackson/jacksonmowry.github.io/aoc2020/day10/src/main.rs

@@ -1,8 +1,11 @@
+use itertools::Itertools;
+
 const INPUT: &str = include_str!("../.part1.input");
 
 fn main() {
-    println!("part1: {}", part1(INPUT));
-    println!("part2: {}", part2(INPUT));
+    // println!("part1: {}", part1(INPUT));
+    // println!("part2: {}", part2(INPUT));
+    println!("{:?}", solve(INPUT));
 }
 
 fn part1(input: &str) -> usize {
@@ -112,6 +115,41 @@ fn part2(input: &str) -> usize {
     count
 }
 
+fn solve(input: &str) -> (usize, usize) {
+    let map = input
+        .trim()
+        .lines()
+        .enumerate()
+        .flat_map(|(row, line)| {
+            line.bytes()
+                .enumerate()
+                .filter(|(_col, c)| *c == b'#')
+                .map(move |(col, _)| (row as isize, col as isize))
+        })
+        .collect::<Vec<_>>();
+
+    let mut part1 = 0usize;
+    let mut part2 = 0usize;
+    for [a, b] in map.iter().array_combinations::<2>() {
+        if b.1 <= a.1 || b.0 < a.0 {
+            continue;
+        }
+
+        let dy = b.0 - a.0;
+        let dx = b.1 - a.1;
+
+        let bot_left = (a.0 + dx, a.1 - dy);
+        let bot_right = (b.0 + dx, b.1 - dy);
+
+        if map.binary_search(&bot_left).is_ok() && map.binary_search(&bot_right).is_ok() {
+            part1 += (dy == 0) as usize;
+            part2 += 1;
+        }
+    }
+
+    (part1, part2)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -192,5 +230,32 @@ mod tests {
         assert_eq!(part2(INPUT1_ROT), 1);
         assert_eq!(part2(INPUT6_SIMPLE), 6);
         assert_eq!(part2(INPUT6), 6);
+    }
+
+    #[test]
+    fn solve_fast() {
+        let (part1, _) = solve(INPUT1);
+        assert_eq!(part1, 1);
+
+        let (part1, _) = solve(INPUT2);
+        assert_eq!(part1, 2);
+
+        let (part1, _) = solve(INPUT5);
+        assert_eq!(part1, 5);
+
+        let (part1, _) = solve(INPUT30);
+        assert_eq!(part1, 30);
+
+        let (_, part2) = solve(INPUT1_SIMPLE);
+        assert_eq!(part2, 1);
+
+        let (_, part2) = solve(INPUT1_ROT);
+        assert_eq!(part2, 1);
+
+        let (_, part2) = solve(INPUT6_SIMPLE);
+        assert_eq!(part2, 6);
+
+        let (_, part2) = solve(INPUT6);
+        assert_eq!(part2, 6);
     }
 }
