@@ -238,9 +238,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgceb8f43" class="outline-2">
-<h2 id="orgceb8f43">Day 1</h2>
-<div class="outline-text-2" id="text-orgceb8f43">
+<div id="outline-container-orgf6f0a2d" class="outline-2">
+<h2 id="orgf6f0a2d">Day 1</h2>
+<div class="outline-text-2" id="text-orgf6f0a2d">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -316,9 +316,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-orgf00da7e" class="outline-3">
-<h3 id="orgf00da7e">Bash</h3>
-<div class="outline-text-3" id="text-orgf00da7e">
+<div id="outline-container-org1ffeff6" class="outline-3">
+<h3 id="org1ffeff6">Bash</h3>
+<div class="outline-text-3" id="text-org1ffeff6">
 <p>
 Just because we can&hellip;
 </p>
@@ -342,9 +342,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-orgb772fe2" class="outline-2">
-<h2 id="orgb772fe2">Day 2</h2>
-<div class="outline-text-2" id="text-orgb772fe2">
+<div id="outline-container-orgcd820b5" class="outline-2">
+<h2 id="orgcd820b5">Day 2</h2>
+<div class="outline-text-2" id="text-orgcd820b5">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -361,9 +361,9 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-orgebf19f3" class="outline-3">
-<h3 id="orgebf19f3">Rethink</h3>
-<div class="outline-text-3" id="text-orgebf19f3">
+<div id="outline-container-org28c55d7" class="outline-3">
+<h3 id="org28c55d7">Rethink</h3>
+<div class="outline-text-3" id="text-org28c55d7">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from <code>itertools</code>.
 </p>
@@ -507,9 +507,9 @@ With that simplification we'll perform at most 6 steps over the input. This is t
 </div>
 </div>
 </div>
-<div id="outline-container-org3d3deae" class="outline-3">
-<h3 id="org3d3deae">Bash</h3>
-<div class="outline-text-3" id="text-org3d3deae">
+<div id="outline-container-orgdf18838" class="outline-3">
+<h3 id="orgdf18838">Bash</h3>
+<div class="outline-text-3" id="text-orgdf18838">
 <p>
 Again, because why not
 </p>
@@ -574,9 +574,9 @@ Again, because why not
 </div>
 </div>
 </div>
-<div id="outline-container-org035d5b7" class="outline-2">
-<h2 id="org035d5b7">Day 3</h2>
-<div class="outline-text-2" id="text-org035d5b7">
+<div id="outline-container-orgb2f0484" class="outline-2">
+<h2 id="orgb2f0484">Day 3</h2>
+<div class="outline-text-2" id="text-orgb2f0484">
 <p>
 For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 </p>
@@ -706,9 +706,9 @@ I have two approaches to calculating the coordinates for each corner. The first 
 </div>
 </div>
 </div>
-<div id="outline-container-org565816e" class="outline-2">
-<h2 id="org565816e">Day 4</h2>
-<div class="outline-text-2" id="text-org565816e">
+<div id="outline-container-orgcaa56bf" class="outline-2">
+<h2 id="orgcaa56bf">Day 4</h2>
+<div class="outline-text-2" id="text-orgcaa56bf">
 <p>
 Back to <code>roygvb</code> for today! We're given list of "barcodes" made up of characters, with potential <code>?</code> characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with <code>?</code> characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
 </p>
@@ -722,7 +722,7 @@ If you read the problem more carefully you'll see that we don't actually care wh
 </p>
 
 
-<div id="org94c913f" class="figure">
+<div id="org200d898" class="figure">
 <p><img src="aoc2026_day4_diagram.png" alt="aoc2026_day4_diagram.png" />
 </p>
 </div>
@@ -777,6 +777,165 @@ Above we're looking at a few of the example inputs, with the flat view on the le
 
 <p>
 For part 1 we simply call <code>minimum_instructions</code> in a loop, and sum the counts we're returned. Part 2 just asks us to remove any newline from the input, turning a list of barcodes into a single long barcode. Thankfully, none of the machinery above needs to change, we simply just pass it longer string.
+</p>
+</div>
+</div>
+<div id="outline-container-org6928bb7" class="outline-2">
+<h2 id="org6928bb7">Day 5</h2>
+<div class="outline-text-2" id="text-org6928bb7">
+<p>
+For day 5 we are asked to compute all possible microwave times that can be input using either: at most 3 button presses, or as many button presses as we'd like, assuming we don't overflow the 4 digit display.
+</p>
+
+<p>
+My approach for part 1 was as follows: parse the input string into an enum representing each possible button type:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef; font-weight: bold;">#[derive(Debug, Clone)]</span></code>
+<code><span style="color: #51afef;">enum</span> <span style="color: #ECBE7B;">Button</span> {</code>
+<code>    <span style="color: #ECBE7B;">Num</span>(<span style="color: #ECBE7B;">u64</span>),</code>
+<code>    <span style="color: #ECBE7B;">MulNum</span>(<span style="color: #ECBE7B;">u64</span>),</code>
+<code>    <span style="color: #ECBE7B;">DivNum</span>(<span style="color: #ECBE7B;">u64</span>),</code>
+<code>    <span style="color: #ECBE7B;">Replace</span>(<span style="color: #ECBE7B;">char</span>, <span style="color: #ECBE7B;">String</span>),</code>
+<code>    <span style="color: #ECBE7B;">Octal</span>,</code>
+<code>    <span style="color: #ECBE7B;">Backspace</span>,</code>
+<code>}</code>
+</code></pre>
+</div>
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">From</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>&gt; <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">Button</span> {</code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">from</span>(<span style="color: #dcaeea;">value</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">Self</span> {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">inner</span> = value.trim_start_matches(<span style="color: #98be65;">'['</span>).trim_end_matches(<span style="color: #98be65;">']'</span>);</code>
+<code></code>
+<code>        <span style="color: #51afef;">if</span> inner == <span style="color: #98be65;">"bksp"</span> {</code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Backspace</span>;</code>
+<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> inner == <span style="color: #98be65;">"oct"</span> {</code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Octal</span>;</code>
+<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> inner.contains(<span style="color: #98be65;">"-&gt;"</span>) {</code>
+<code>            <span style="color: #51afef;">let</span> (from, to) = inner.split_once(<span style="color: #98be65;">"-&gt;"</span>).unwrap();</code>
+<code></code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Replace</span>(from.chars().next().unwrap(), to.to_string());</code>
+<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> inner.starts_with(<span style="color: #98be65;">'/'</span>) {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">num</span> = inner.trim_start_matches(<span style="color: #98be65;">'/'</span>);</code>
+<code></code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">DivNum</span>(num.parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap());</code>
+<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> inner.starts_with(<span style="color: #98be65;">'*'</span>) {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">num</span> = inner.trim_start_matches(<span style="color: #98be65;">'*'</span>);</code>
+<code></code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">MulNum</span>(num.parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap());</code>
+<code>        } <span style="color: #51afef;">else</span> {</code>
+<code>            <span style="color: #51afef;">return</span> <span style="color: #ECBE7B;">Self</span>::<span style="color: #ECBE7B;">Num</span>(inner.parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap());</code>
+<code>        }</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Then, before computing the values we can reach in at most 3 button presses I wanted to filter to permutations for only those with valid starts. For this problem multiplying or dividing a blank (zero) display does nothing, therefore there's no reason to search sequences beginning with any button that does not work on 0. So we add a method to filter on which buttons can start a sequence:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">can_start</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>) -&gt; <span style="color: #ECBE7B;">bool</span> {</code>
+<code>    <span style="color: #51afef;">match</span> <span style="color: #51afef;">self</span> {</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Num</span>(_) | <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Replace</span>(_, _) =&gt; <span style="color: #51afef;">true</span>,</code>
+<code>        _ =&gt; <span style="color: #51afef;">false</span>,</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Now it's time to build out the sequences. Using <code>itertools</code> <code>multi_cartesian_product</code> we can get all permutations of length \(N\) with replacement. So we generate these for lengths <code>1..3</code> giving us at most 3 button presses. We then filter the sequences for those with a valid start, and then calculate the value they can reach. This is just fold over the sequence starting at 0 and using the <code>next</code> function to apply each button:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">next</span>(<span style="color: #dcaeea;">acc</span>: <span style="color: #ECBE7B;">u64</span>, <span style="color: #dcaeea;">button</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Button</span>) -&gt; <span style="color: #ECBE7B;">u64</span> {</code>
+<code>    <span style="color: #51afef;">match</span> button {</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Num</span>(n) =&gt; {</code>
+<code>            <span style="color: #51afef;">if</span> acc == 0 {</code>
+<code>                *n</code>
+<code>            } <span style="color: #51afef;">else</span> {</code>
+<code>                acc * 10 + n</code>
+<code>            }</code>
+<code>        }</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">MulNum</span>(n) =&gt; acc * n,</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">DivNum</span>(n) =&gt; acc / n,</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Replace</span>(f, t) =&gt; {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">s</span> = <span style="color: #c678dd;">format!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{acc}</span><span style="color: #98be65;">"</span>);</code>
+<code>            s.replace(*f, t).parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap()</code>
+<code>        }</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Octal</span> =&gt; {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">s</span> = <span style="color: #c678dd;">format!</span>(<span style="color: #98be65;">"</span><span style="color: #98be65; font-style: italic;">{acc:o}</span><span style="color: #98be65;">"</span>);</code>
+<code>            s.parse::&lt;<span style="color: #ECBE7B;">u64</span>&gt;().unwrap()</code>
+<code>        }</code>
+<code>        <span style="color: #ECBE7B;">Button</span>::<span style="color: #ECBE7B;">Backspace</span> =&gt; acc / 10,</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Lastly, we use <code>unique</code> to only grab unique times we can input, and then return the sum.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">u64</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">buttons</span> = input</code>
+<code>        .trim()</code>
+<code>        .split(<span style="color: #98be65;">" "</span>)</code>
+<code>        .map(|x| <span style="color: #ECBE7B;">Button</span>::from(x))</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    (1..=3)</code>
+<code>        .flat_map(|len| (0..len).map(|_| buttons.iter()).multi_cartesian_product())</code>
+<code>        .filter(|x| x[0].can_start())</code>
+<code>        .map(|x| x.iter().fold(0<span style="color: #ECBE7B;">u64</span>, |acc, e| next(acc, e)))</code>
+<code>        .unique()</code>
+<code>        .sum()</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Sadly, this approach won't even begin to work for part 2, as the limit of at most 3 button presses is now lifted. Instead, we need to compute all possible values (less than of equal to 9999) that can be input using any number of button presses. If you try to take the approach from part 1 and use it for part 2 you'll quickly run into a wall.
+</p>
+
+<p>
+Instead, we can use recursion to effectively create a tree of inputs that can be much more efficiently walked.
+</p>
+
+<p>
+Our tree begins with a blank input (so 0) and we perform a simple DFS over the tree, where each node has a child node for each button in our puzzle input. Thankfully, we don't have to construct this tree, or even keep track of our path as we're walking. We only care about the final number at the leaf nodes, not the path we took to get there, and if we hit a number we've already seen we know we can stop because we've already explored that nodes possible children.
+</p>
+
+<p>
+That takes care of one base case for our recursion, the other is that we can end our search as soon as we see a value over 9999. The puzzle thankfully doesn't force us to saturate the value (for example <code>8192 * 2</code> does not become 9999, the <code>* 2</code> is simply ignored). So we know we do not need to continue progressing down that path because the parent node will end up discovering that same value.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">u64</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">buttons</span> = input</code>
+<code>        .trim()</code>
+<code>        .split(<span style="color: #98be65;">" "</span>)</code>
+<code>        .map(|x| <span style="color: #ECBE7B;">Button</span>::from(x))</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">set</span> = <span style="color: #ECBE7B;">HashSet</span>::&lt;<span style="color: #ECBE7B;">u64</span>&gt;::new();</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">b</span> <span style="color: #51afef;">in</span> buttons.iter() {</code>
+<code>        <span style="color: #51afef;">if</span> b.can_start() {</code>
+<code>            rec(0, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>buttons, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> set);</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    set.iter().sum()</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+And with that, day 5 is complete. You could fairly easily adapt part 2's solution for part 1 to unify the code path, and I think that would be quite nice. The other improvement I'd want to make (just don't have time ha!) would be to avoid using <code>format!</code> to do replacements and octal conversions, but the solve is quick enough without those improvements.
 </p>
 </div>
 </div>

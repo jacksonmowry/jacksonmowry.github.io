@@ -94,3 +94,35 @@ Above we're looking at a few of the example inputs, with the flat view on the le
 #+RUST_INCLUDE: "aoc2026/day4/src/main.rs" minimum_instructions
 
 For part 1 we simply call =minimum_instructions= in a loop, and sum the counts we're returned. Part 2 just asks us to remove any newline from the input, turning a list of barcodes into a single long barcode. Thankfully, none of the machinery above needs to change, we simply just pass it longer string.
+
+* Day 5
+For day 5 we are asked to compute all possible microwave times that can be input using either: at most 3 button presses, or as many button presses as we'd like, assuming we don't overflow the 4 digit display.
+
+My approach for part 1 was as follows: parse the input string into an enum representing each possible button type:
+
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" "enum Button"
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" "impl From<&str> for Button"
+
+Then, before computing the values we can reach in at most 3 button presses I wanted to filter to permutations for only those with valid starts. For this problem multiplying or dividing a blank (zero) display does nothing, therefore there's no reason to search sequences beginning with any button that does not work on 0. So we add a method to filter on which buttons can start a sequence:
+
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" Button::can_start
+
+Now it's time to build out the sequences. Using =itertools= =multi_cartesian_product= we can get all permutations of length $N$ with replacement. So we generate these for lengths =1..3= giving us at most 3 button presses. We then filter the sequences for those with a valid start, and then calculate the value they can reach. This is just fold over the sequence starting at 0 and using the =next= function to apply each button:
+
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" next
+
+Lastly, we use =unique= to only grab unique times we can input, and then return the sum.
+
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" part1
+
+Sadly, this approach won't even begin to work for part 2, as the limit of at most 3 button presses is now lifted. Instead, we need to compute all possible values (less than of equal to 9999) that can be input using any number of button presses. If you try to take the approach from part 1 and use it for part 2 you'll quickly run into a wall.
+
+Instead, we can use recursion to effectively create a tree of inputs that can be much more efficiently walked.
+
+Our tree begins with a blank input (so 0) and we perform a simple DFS over the tree, where each node has a child node for each button in our puzzle input. Thankfully, we don't have to construct this tree, or even keep track of our path as we're walking. We only care about the final number at the leaf nodes, not the path we took to get there, and if we hit a number we've already seen we know we can stop because we've already explored that nodes possible children.
+
+That takes care of one base case for our recursion, the other is that we can end our search as soon as we see a value over 9999. The puzzle thankfully doesn't force us to saturate the value (for example =8192 * 2= does not become 9999, the =* 2= is simply ignored). So we know we do not need to continue progressing down that path because the parent node will end up discovering that same value.
+
+#+RUST_INCLUDE: "aoc2026/day5/src/main.rs" part2
+
+And with that, day 5 is complete. You could fairly easily adapt part 2's solution for part 1 to unify the code path, and I think that would be quite nice. The other improvement I'd want to make (just don't have time ha!) would be to avoid using =format!= to do replacements and octal conversions, but the solve is quick enough without those improvements.
