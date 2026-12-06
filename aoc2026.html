@@ -238,9 +238,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgf6f0a2d" class="outline-2">
-<h2 id="orgf6f0a2d">Day 1</h2>
-<div class="outline-text-2" id="text-orgf6f0a2d">
+<div id="outline-container-orgc94bb2f" class="outline-2">
+<h2 id="orgc94bb2f">Day 1</h2>
+<div class="outline-text-2" id="text-orgc94bb2f">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -316,9 +316,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org1ffeff6" class="outline-3">
-<h3 id="org1ffeff6">Bash</h3>
-<div class="outline-text-3" id="text-org1ffeff6">
+<div id="outline-container-org0d852b9" class="outline-3">
+<h3 id="org0d852b9">Bash</h3>
+<div class="outline-text-3" id="text-org0d852b9">
 <p>
 Just because we can&hellip;
 </p>
@@ -342,9 +342,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-orgcd820b5" class="outline-2">
-<h2 id="orgcd820b5">Day 2</h2>
-<div class="outline-text-2" id="text-orgcd820b5">
+<div id="outline-container-orga9add27" class="outline-2">
+<h2 id="orga9add27">Day 2</h2>
+<div class="outline-text-2" id="text-orga9add27">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -361,9 +361,9 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-org28c55d7" class="outline-3">
-<h3 id="org28c55d7">Rethink</h3>
-<div class="outline-text-3" id="text-org28c55d7">
+<div id="outline-container-org18c5ab3" class="outline-3">
+<h3 id="org18c5ab3">Rethink</h3>
+<div class="outline-text-3" id="text-org18c5ab3">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from <code>itertools</code>.
 </p>
@@ -507,9 +507,9 @@ With that simplification we'll perform at most 6 steps over the input. This is t
 </div>
 </div>
 </div>
-<div id="outline-container-orgdf18838" class="outline-3">
-<h3 id="orgdf18838">Bash</h3>
-<div class="outline-text-3" id="text-orgdf18838">
+<div id="outline-container-org2f3bbd9" class="outline-3">
+<h3 id="org2f3bbd9">Bash</h3>
+<div class="outline-text-3" id="text-org2f3bbd9">
 <p>
 Again, because why not
 </p>
@@ -574,9 +574,9 @@ Again, because why not
 </div>
 </div>
 </div>
-<div id="outline-container-orgb2f0484" class="outline-2">
-<h2 id="orgb2f0484">Day 3</h2>
-<div class="outline-text-2" id="text-orgb2f0484">
+<div id="outline-container-orgbb4162b" class="outline-2">
+<h2 id="orgbb4162b">Day 3</h2>
+<div class="outline-text-2" id="text-orgbb4162b">
 <p>
 For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 </p>
@@ -706,9 +706,9 @@ I have two approaches to calculating the coordinates for each corner. The first 
 </div>
 </div>
 </div>
-<div id="outline-container-orgcaa56bf" class="outline-2">
-<h2 id="orgcaa56bf">Day 4</h2>
-<div class="outline-text-2" id="text-orgcaa56bf">
+<div id="outline-container-org7883863" class="outline-2">
+<h2 id="org7883863">Day 4</h2>
+<div class="outline-text-2" id="text-org7883863">
 <p>
 Back to <code>roygvb</code> for today! We're given list of "barcodes" made up of characters, with potential <code>?</code> characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with <code>?</code> characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
 </p>
@@ -722,7 +722,7 @@ If you read the problem more carefully you'll see that we don't actually care wh
 </p>
 
 
-<div id="org200d898" class="figure">
+<div id="orgf545130" class="figure">
 <p><img src="aoc2026_day4_diagram.png" alt="aoc2026_day4_diagram.png" />
 </p>
 </div>
@@ -780,9 +780,9 @@ For part 1 we simply call <code>minimum_instructions</code> in a loop, and sum t
 </p>
 </div>
 </div>
-<div id="outline-container-org6928bb7" class="outline-2">
-<h2 id="org6928bb7">Day 5</h2>
-<div class="outline-text-2" id="text-org6928bb7">
+<div id="outline-container-org2a08a71" class="outline-2">
+<h2 id="org2a08a71">Day 5</h2>
+<div class="outline-text-2" id="text-org2a08a71">
 <p>
 For day 5 we are asked to compute all possible microwave times that can be input using either: at most 3 button presses, or as many button presses as we'd like, assuming we don't overflow the 4 digit display.
 </p>
@@ -936,6 +936,239 @@ That takes care of one base case for our recursion, the other is that we can end
 
 <p>
 And with that, day 5 is complete. You could fairly easily adapt part 2's solution for part 1 to unify the code path, and I think that would be quite nice. The other improvement I'd want to make (just don't have time ha!) would be to avoid using <code>format!</code> to do replacements and octal conversions, but the solve is quick enough without those improvements.
+</p>
+</div>
+</div>
+<div id="outline-container-org596bb7c" class="outline-2">
+<h2 id="org596bb7c">Day 6</h2>
+<div class="outline-text-2" id="text-org596bb7c">
+<p>
+A grid problem for day 6. For the first part we construct a graph of nodes given a sparsely populated list of nodes and a potential subset of their edges. This bit me the first time around as I was trying to move too quickly and ended up missing that the edge list could be incomplete. Having solved that, our first task was the find the node at the exact center of the graph.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">build_graph</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Node</span>&gt; {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">graph</span> = <span style="color: #ECBE7B;">HashMap</span>::&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Node</span>&gt;::new();</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">line</span> <span style="color: #51afef;">in</span> input.trim().lines() {</code>
+<code>        <span style="color: #51afef;">let</span> (id, rest) = line.split_once(<span style="color: #98be65;">'-'</span>).unwrap();</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">id</span> = id.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap();</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">rest</span> = rest</code>
+<code>            .split(<span style="color: #98be65;">','</span>)</code>
+<code>            .map(|x| x.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap())</code>
+<code>            .collect::&lt;<span style="color: #ECBE7B;">HashSet</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> <span style="color: #51afef;">in</span> rest.iter() {</code>
+<code>            <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(x) = graph.get_mut(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>c) {</code>
+<code>                x.connections.insert(id);</code>
+<code>            } <span style="color: #51afef;">else</span> {</code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Turns out the LHS of the input does not contain all nodes</code>
+<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">This bit me at first, so we need to insert new nodes for</code>
+<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">our connections if they don't yet exist</code>
+<code></span>                graph.insert(</code>
+<code>                    *c,</code>
+<code>                    <span style="color: #ECBE7B;">Node</span> {</code>
+<code>                        <span style="color: #dcaeea;">connections</span>: <span style="color: #ECBE7B;">HashSet</span>::from([id]),</code>
+<code>                        <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
+<code>                    },</code>
+<code>                );</code>
+<code>            }</code>
+<code>        }</code>
+<code></code>
+<code>        graph.insert(</code>
+<code>            id,</code>
+<code>            <span style="color: #ECBE7B;">Node</span> {</code>
+<code>                <span style="color: #dcaeea;">connections</span>: rest,</code>
+<code>                <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
+<code>            },</code>
+<code>        );</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">id</span> <span style="color: #51afef;">in</span> graph.clone().keys() {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">node_connections</span> = graph.get(id).unwrap().connections.clone();</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">connected_id</span> <span style="color: #51afef;">in</span> node_connections {</code>
+<code>            graph</code>
+<code>                .get_mut(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>connected_id)</code>
+<code>                .unwrap()</code>
+<code>                .connections</code>
+<code>                .insert(*id);</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    graph</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Nodes in this graph can only lie on integer coordinates, and are connected NSEW, not diagonally. So we can treat this as an iterative removal of graph nodes, where nodes with &lt; 4 edges are removed. Nodes along the border will have between 2-3 edges, if they're on the corners or along an edge. We repeat this process until we have a single node left, and this node's id is the answer for part 1.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">graph</span> = build_graph(input);</code>
+<code></code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Find all nodes with `connections.len()` == 4</code>
+<code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Then we create a new graph for all nodes where that is true</code>
+<code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Repeat until we have 1 node</code>
+<code></span>    <span style="color: #51afef;">loop</span> {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">subgraph</span> = graph</code>
+<code>            .iter()</code>
+<code>            .filter(|x| x.1.connections.len() == 4)</code>
+<code>            .collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;_, _&gt;&gt;();</code>
+<code></code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">new_graph</span> = <span style="color: #ECBE7B;">HashMap</span>::&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Node</span>&gt;::new();</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">node</span> <span style="color: #51afef;">in</span> subgraph.iter() {</code>
+<code>            new_graph.insert(</code>
+<code>                **node.0,</code>
+<code>                <span style="color: #ECBE7B;">Node</span> {</code>
+<code>                    <span style="color: #dcaeea;">connections</span>: node</code>
+<code>                        .1</code>
+<code>                        .connections</code>
+<code>                        .iter()</code>
+<code>                        .filter(|x| subgraph.contains_key(x))</code>
+<code>                        .map(|x| *x)</code>
+<code>                        .collect(),</code>
+<code>                    <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
+<code>                },</code>
+<code>            );</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">if</span> new_graph.len() == 1 {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">x</span> = new_graph.iter().next().unwrap();</code>
+<code></code>
+<code>            <span style="color: #51afef;">return</span> *x.0;</code>
+<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> new_graph.len() == 0 {</code>
+<code>            <span style="color: #51afef; font-weight: bold;">unreachable!</span>();</code>
+<code>        }</code>
+<code></code>
+<code>        graph = new_graph;</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+For part 2 we are given the integer coordinate locations of nodes 1, 2, and 3, and then need to compute the location of node 2026. At first this seemed like a simple triangulation problem, with distances from our target node to the known nodes computed via BFS. However, with integer coordinates and only being able to move NSEW we end up computing the Manhattan distance between nodes, giving us diamonds as opposed to actual circles. We can still solve the problem with the diamond shapes, but the input was likely specifically crafted to prevent the easy case where the 3 "circle" overlap on only one point.
+</p>
+
+<p>
+Instead, we'll need to derive a few more "known" points to aid in our triangulation. Thankfully, we know which nodes are corners as they'll only have 2 edges. The first step is to compute the distance between corners, which just uses BFS to search from one corner to another. After that we have the straight line distance between each corner.
+</p>
+
+<p>
+Next, we find the distance from each corner to the 3 known points. We then perform the triangulation process from above on each corner giving us a list of possible coordinate points for each corner. Then we combine the output of the previous step with this one to tell us which pairs of possible corner coordinate points satisfy the known distances between corner points. For this puzzle we happened to have a square which simplified things, but I believe my code would just as easily handle a rectangle.
+</p>
+
+<p>
+One we find the 4 corner points that satisfy with corner distance constraints we're ready to solve the problem.
+</p>
+
+<p>
+We start by computing the BFS Manhattan distance from our unknown point to each of the 7 known points. This gives us 7 lists of possible points which match the calculated distance from our unknown point to the known point in question. Placing all of these points in a set then allows for a simple <code>reduce</code> operation over the 7 sets which should hopefully yield single point which is the solution for part 2.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>, <span style="color: #dcaeea;">constraints</span>: [(<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>); 3], <span style="color: #dcaeea;">find</span>: <span style="color: #ECBE7B;">usize</span>) -&gt; (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>) {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">graph</span> = build_graph(input);</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">corners</span> = graph</code>
+<code>        .iter()</code>
+<code>        .filter(|x| x.1.connections.len() == 2)</code>
+<code>        .map(|x| *x.0)</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">corner_possible_locations</span> = corners</code>
+<code>        .iter()</code>
+<code>        .map(|corner_id| {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">posb</span> = distances_from(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef; font-weight: bold;">vec!</span>[1, 2, 3], *corner_id);</code>
+<code></code>
+<code>            (</code>
+<code>                *corner_id,</code>
+<code>                constraints</code>
+<code>                    .iter()</code>
+<code>                    .zip(posb)</code>
+<code>                    .map(|x| circle(*x.0, x.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>))</code>
+<code>                    .reduce(|acc, x| <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>acc &amp; <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x)</code>
+<code>                    .unwrap()</code>
+<code>                    .into_iter()</code>
+<code>                    .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;(),</code>
+<code>            )</code>
+<code>        })</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>)&gt;&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> (w, h) = {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">distances</span> = [</code>
+<code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[1]),</code>
+<code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[2]),</code>
+<code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[3]),</code>
+<code>        ]</code>
+<code>        .into_iter()</code>
+<code>        .sorted()</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>        (distances[0], distances[1])</code>
+<code>    };</code>
+<code></code>
+<code>    corners</code>
+<code>        .iter()</code>
+<code>        .permutations(2)</code>
+<code>        .map(|x| {</code>
+<code>            (</code>
+<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[x[0]],</code>
+<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[x[1]],</code>
+<code>                *x[0],</code>
+<code>            )</code>
+<code>        })</code>
+<code>        .map(|x| {</code>
+<code>            (</code>
+<code>                x.2,</code>
+<code>                x.0.iter()</code>
+<code>                    .filter(|y| {</code>
+<code>                        x.1.iter().any(|z| {</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dist</span> = manhattan_dist(**y, *z);</code>
+<code>                            (dist == w || dist == h) &amp;&amp; (y.0 == z.0 || y.1 == z.1)</code>
+<code>                        })</code>
+<code>                    })</code>
+<code>                    .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;(),</code>
+<code>            )</code>
+<code>        })</code>
+<code>        .filter(|x| x.1.len() == 1)</code>
+<code>        .map(|x| (x.0, **x.1.first().unwrap()))</code>
+<code>        .unique_by(|x| x.1)</code>
+<code>        .into_iter()</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>))&gt;&gt;()</code>
+<code>        .into_iter()</code>
+<code>        .chain([1<span style="color: #ECBE7B;">usize</span>, 2, 3].into_iter().zip(constraints))</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>        .pipe(|x| {</code>
+<code>            x.iter()</code>
+<code>                .map(|y| y.1)</code>
+<code>                .zip(distances_from(</code>
+<code>                    <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph,</code>
+<code>                    <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x.iter().map(|y| y.0).collect(),</code>
+<code>                    find,</code>
+<code>                ))</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>        })</code>
+<code>        .iter()</code>
+<code>        .map(|x| circle(x.0, x.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>))</code>
+<code>        .reduce(|acc, s| <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>acc &amp; <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>s)</code>
+<code>        .unwrap()</code>
+<code>        .into_iter()</code>
+<code>        .next()</code>
+<code>        .unwrap()</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+I ended up going overboard with ~45 line method chain to compute that last part because I thought it was fun, however it makes it a bit harder to read ha!
+</p>
+
+<p>
+From my brief look at the subreddit it appears that my solution for part 1 was fairly common, and my solution for part 2 was far less common. It turns out that you can just compute a simple set of transforms from the known/unknown points and apply that to get your answer. Probably a lot more elegant than what I did, but this was the first thing that came to mind.
 </p>
 </div>
 </div>
