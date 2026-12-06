@@ -126,3 +126,28 @@ That takes care of one base case for our recursion, the other is that we can end
 #+RUST_INCLUDE: "aoc2026/day5/src/main.rs" part2
 
 And with that, day 5 is complete. You could fairly easily adapt part 2's solution for part 1 to unify the code path, and I think that would be quite nice. The other improvement I'd want to make (just don't have time ha!) would be to avoid using =format!= to do replacements and octal conversions, but the solve is quick enough without those improvements.
+
+* Day 6
+A grid problem for day 6. For the first part we construct a graph of nodes given a sparsely populated list of nodes and a potential subset of their edges. This bit me the first time around as I was trying to move too quickly and ended up missing that the edge list could be incomplete. Having solved that, our first task was the find the node at the exact center of the graph.
+
+#+RUST_INCLUDE: "aoc2026/day6/src/main.rs" build_graph
+
+Nodes in this graph can only lie on integer coordinates, and are connected NSEW, not diagonally. So we can treat this as an iterative removal of graph nodes, where nodes with < 4 edges are removed. Nodes along the border will have between 2-3 edges, if they're on the corners or along an edge. We repeat this process until we have a single node left, and this node's id is the answer for part 1.
+
+#+RUST_INCLUDE: "aoc2026/day6/src/main.rs" part1
+
+For part 2 we are given the integer coordinate locations of nodes 1, 2, and 3, and then need to compute the location of node 2026. At first this seemed like a simple triangulation problem, with distances from our target node to the known nodes computed via BFS. However, with integer coordinates and only being able to move NSEW we end up computing the Manhattan distance between nodes, giving us diamonds as opposed to actual circles. We can still solve the problem with the diamond shapes, but the input was likely specifically crafted to prevent the easy case where the 3 "circle" overlap on only one point.
+
+Instead, we'll need to derive a few more "known" points to aid in our triangulation. Thankfully, we know which nodes are corners as they'll only have 2 edges. The first step is to compute the distance between corners, which just uses BFS to search from one corner to another. After that we have the straight line distance between each corner.
+
+Next, we find the distance from each corner to the 3 known points. We then perform the triangulation process from above on each corner giving us a list of possible coordinate points for each corner. Then we combine the output of the previous step with this one to tell us which pairs of possible corner coordinate points satisfy the known distances between corner points. For this puzzle we happened to have a square which simplified things, but I believe my code would just as easily handle a rectangle.
+
+One we find the 4 corner points that satisfy with corner distance constraints we're ready to solve the problem.
+
+We start by computing the BFS Manhattan distance from our unknown point to each of the 7 known points. This gives us 7 lists of possible points which match the calculated distance from our unknown point to the known point in question. Placing all of these points in a set then allows for a simple =reduce= operation over the 7 sets which should hopefully yield single point which is the solution for part 2.
+
+#+RUST_INCLUDE: "aoc2026/day6/src/main.rs" part2
+
+I ended up going overboard with ~45 line method chain to compute that last part because I thought it was fun, however it makes it a bit harder to read ha!
+
+From my brief look at the subreddit it appears that my solution for part 1 was fairly common, and my solution for part 2 was far less common. It turns out that you can just compute a simple set of transforms from the known/unknown points and apply that to get your answer. Probably a lot more elegant than what I did, but this was the first thing that came to mind.
