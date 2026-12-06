@@ -1,7 +1,6 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 
-use itertools::Itertools;
-use tap::Pipe;
+use itertools::{iproduct, Itertools};
 
 const INPUT: &str = include_str!("../.part1.input");
 
@@ -26,38 +25,23 @@ fn part1(input: &str) -> usize {
     // Then we create a new graph for all nodes where that is true
     // Repeat until we have 1 node
     loop {
-        let subgraph = graph
+        let dead: HashSet<usize> = graph
             .iter()
-            .filter(|x| x.1.connections.len() == 4)
-            .collect::<HashMap<_, _>>();
+            .filter(|(_, n)| n.connections.len() != 4)
+            .map(|(&id, _)| id)
+            .collect();
 
-        let mut new_graph = HashMap::<usize, Node>::new();
+        graph.retain(|id, _| !dead.contains(id));
 
-        for node in subgraph.iter() {
-            new_graph.insert(
-                **node.0,
-                Node {
-                    connections: node
-                        .1
-                        .connections
-                        .iter()
-                        .filter(|x| subgraph.contains_key(x))
-                        .map(|x| *x)
-                        .collect(),
-                    distance: usize::MAX,
-                },
-            );
+        for n in graph.values_mut() {
+            n.connections.retain(|x| !dead.contains(x));
         }
 
-        if new_graph.len() == 1 {
-            let x = new_graph.iter().next().unwrap();
-
-            return *x.0;
-        } else if new_graph.len() == 0 {
-            unreachable!();
+        match graph.len() {
+            1 => return *graph.keys().next().unwrap(),
+            0 => unreachable!(),
+            _ => {}
         }
-
-        graph = new_graph;
     }
 }
 
@@ -73,7 +57,7 @@ fn part2(input: &str, constraints: [(isize, isize); 3], find: usize) -> (isize, 
     let corner_possible_locations = corners
         .iter()
         .map(|corner_id| {
-            let posb = distances_from(&mut graph, &vec![1, 2, 3], *corner_id);
+            let posb = distances_from(&mut graph, [1, 2, 3], *corner_id);
 
             (
                 *corner_id,
@@ -82,68 +66,53 @@ fn part2(input: &str, constraints: [(isize, isize); 3], find: usize) -> (isize, 
                     .zip(posb)
                     .map(|x| circle(*x.0, x.1 as isize))
                     .reduce(|acc, x| &acc & &x)
-                    .unwrap()
-                    .into_iter()
-                    .collect::<Vec<_>>(),
+                    .unwrap(),
             )
         })
-        .collect::<HashMap<usize, Vec<(isize, isize)>>>();
+        .collect::<HashMap<usize, HashSet<(isize, isize)>>>();
 
     let (w, h) = {
-        let distances = [
+        let mut distances = [
             distances_from_single(&mut graph, corners[0], corners[1]),
             distances_from_single(&mut graph, corners[0], corners[2]),
             distances_from_single(&mut graph, corners[0], corners[3]),
-        ]
-        .into_iter()
-        .sorted()
-        .collect::<Vec<_>>();
+        ];
+        distances.sort_unstable();
 
         (distances[0], distances[1])
     };
 
-    corners
-        .iter()
-        .permutations(2)
-        .map(|x| {
+    let node_id_and_coord: Vec<(usize, (isize, isize))> = iproduct!(&corners, &corners)
+        .filter(|(a, b)| a != b)
+        .map(|(a, b)| {
             (
-                &corner_possible_locations[x[0]],
-                &corner_possible_locations[x[1]],
-                *x[0],
+                &corner_possible_locations[a],
+                &corner_possible_locations[b],
+                *a,
             )
         })
-        .map(|x| {
-            (
-                x.2,
-                x.0.iter()
-                    .filter(|y| {
-                        x.1.iter().any(|z| {
-                            let dist = manhattan_dist(**y, *z);
-                            (dist == w || dist == h) && (y.0 == z.0 || y.1 == z.1)
-                        })
+        .filter_map(|(a, b, id)| {
+            a.iter()
+                .filter(|&&y| {
+                    b.iter().any(|&z| {
+                        let dist = manhattan_dist(y, z);
+                        (dist == w || dist == h) && (y.0 == z.0 || y.1 == z.1)
                     })
-                    .collect::<Vec<_>>(),
-            )
+                })
+                .exactly_one()
+                .ok()
+                .map(|&p| (id, p))
         })
-        .filter(|x| x.1.len() == 1)
-        .map(|x| (x.0, **x.1.first().unwrap()))
         .unique_by(|x| x.1)
-        .into_iter()
-        .collect::<Vec<(usize, (isize, isize))>>()
-        .into_iter()
-        .chain([1usize, 2, 3].into_iter().zip(constraints))
-        .collect::<Vec<_>>()
-        .pipe(|x| {
-            x.iter()
-                .map(|y| y.1)
-                .zip(distances_from(
-                    &mut graph,
-                    &x.iter().map(|y| y.0).collect(),
-                    find,
-                ))
-                .collect::<Vec<_>>()
-        })
+        .chain([1, 2, 3].into_iter().zip(constraints))
+        .collect();
+
+    let dists = distances_from(&mut graph, node_id_and_coord.iter().map(|x| x.0), find);
+
+    node_id_and_coord
         .iter()
+        .map(|x| x.1)
+        .zip(dists)
         .map(|x| circle(x.0, x.1 as isize))
         .reduce(|acc, s| &acc & &s)
         .unwrap()
@@ -152,7 +121,11 @@ fn part2(input: &str, constraints: [(isize, isize); 3], find: usize) -> (isize, 
         .unwrap()
 }
 
-fn distances_from(graph: &mut HashMap<usize, Node>, known: &Vec<usize>, from: usize) -> Vec<usize> {
+fn distances_from(
+    graph: &mut HashMap<usize, Node>,
+    known: impl IntoIterator<Item = usize>,
+    from: usize,
+) -> Vec<usize> {
     let mut q = VecDeque::<usize>::from([from]);
     for (_k, v) in graph.iter_mut() {
         v.distance = usize::MAX;
@@ -174,7 +147,7 @@ fn distances_from(graph: &mut HashMap<usize, Node>, known: &Vec<usize>, from: us
     }
 
     known
-        .iter()
+        .into_iter()
         .map(|x| {
             let n = graph.get(&x).unwrap();
             n.distance
@@ -211,11 +184,9 @@ fn circle(p: (isize, isize), dist: isize) -> HashSet<(isize, isize)> {
         .flat_map(|x| {
             let dy = (dist).abs_diff(x.abs()) as isize;
             [-dy, dy]
-                .iter()
-                .map(|&y| (x + p.0 as isize, y + p.1 as isize))
-                .collect::<Vec<_>>()
+                .into_iter()
+                .map(move |y| (x + p.0 as isize, y + p.1 as isize))
         })
-        .unique()
         .collect()
 }
 
@@ -229,45 +200,25 @@ fn build_graph(input: &str) -> HashMap<usize, Node> {
     for line in input.trim().lines() {
         let (id, rest) = line.split_once('-').unwrap();
         let id = id.parse::<usize>().unwrap();
-        let rest = rest
-            .split(',')
-            .map(|x| x.parse::<usize>().unwrap())
-            .collect::<HashSet<_>>();
+        for c in rest.split(',') {
+            let c = c.parse::<usize>().unwrap();
 
-        for c in rest.iter() {
-            if let Some(x) = graph.get_mut(&c) {
-                x.connections.insert(id);
-            } else {
-                // Turns out the LHS of the input does not contain all nodes
-                // This bit me at first, so we need to insert new nodes for
-                // our connections if they don't yet exist
-                graph.insert(
-                    *c,
-                    Node {
-                        connections: HashSet::from([id]),
-                        distance: usize::MAX,
-                    },
-                );
-            }
-        }
-
-        graph.insert(
-            id,
-            Node {
-                connections: rest,
-                distance: usize::MAX,
-            },
-        );
-    }
-
-    for id in graph.clone().keys() {
-        let node_connections = graph.get(id).unwrap().connections.clone();
-        for connected_id in node_connections {
             graph
-                .get_mut(&connected_id)
-                .unwrap()
+                .entry(id)
+                .or_insert(Node {
+                    connections: HashSet::new(),
+                    distance: usize::MAX,
+                })
                 .connections
-                .insert(*id);
+                .insert(c);
+            graph
+                .entry(c)
+                .or_insert(Node {
+                    connections: HashSet::new(),
+                    distance: usize::MAX,
+                })
+                .connections
+                .insert(id);
         }
     }
 
