@@ -151,3 +151,20 @@ We start by computing the BFS Manhattan distance from our unknown point to each 
 I ended up going overboard with ~45 line method chain to compute that last part because I thought it was fun, however it makes it a bit harder to read ha!
 
 From my brief look at the subreddit it appears that my solution for part 1 was fairly common, and my solution for part 2 was far less common. It turns out that you can just compute a simple set of transforms from the known/unknown points and apply that to get your answer. Probably a lot more elegant than what I did, but this was the first thing that came to mind.
+
+* Day 7
+Honestly, this was quite a messy solve for me. Today we're given a list of nodes, where each node either has a fixed position, a relative position, or a pair of other nodes which it lies exactly between. For part 1 we simply need to find the location of the node "SHOVEL", which we can solved through a simple recursive function starting a "SHOVEL" and satisfies all of its relative/between constrains until we know its exactly position.
+
+#+RUST_INCLUDE: "aoc2026/day7/src/main.rs" rec
+
+For part 2 *all* we need to do is find the coordinates of the node "X", which in my mind was going to be as easy as calling the same recursive function as part 1, just with the target replaced by "X". This quickly blew up in a panic, and a little grepping around the file caused me to realize that "X" never appears as a node on the LHS of our input. The input lines are split into a node name, and then some rule. For part 2 I'm sure the input was carefully crafted such that "X" would never appear on the LHS, meaning we now have to come up with another way to find it. A bit more grepping around the file and I realized that even nodes which are adjacent to "X" cannot be solved for.
+
+So, I broke out my big hammer and expressed the entire problem as a relaxation simulation. Relaxation is a concept where we have a graph of nodes and edges, where each edge has some sort of ideal "weight". The goal of relaxation is to find a state where each nodes position most closely minimizes the weight delta on each edge.
+
+For this puzzle the nodes are the string names, where some nodes have fixed positions, meaning they ignore all edges, and other nodes have a list of constraints, such as "Node X is +2,-3 from Node Y". Most of the problem is now just setting up the relaxation graph, which requires taking a rule like the one above and adding it as a constraint for both Node X and Node Y (with Y's constraint position negated, i.e -2,+3).
+
+We begin by placing all nodes with a known position at their correct location, and every other node can be placed anywhere (I chose (0,0)). Each time through the graph we check how "strained" a nodes current position is by calculating how far, and in what direction, it would need to move to have perfectly satisfied its constraints. Then we move the node by that delta, record how far it was moved, and go to the next node. After looping through all nodes we take the average of all moves, and if it's below some epsilon (=~1e-7=) we call it good enough and report the position of "X".
+
+#+RUST_INCLUDE: "aoc2026/day7/src/main.rs" iterative_relaxation
+
+I'm likely going to come back and rewrite this as I know with 100% certainty I did not solve this in the optimal way.
