@@ -168,3 +168,17 @@ We begin by placing all nodes with a known position at their correct location, a
 #+RUST_INCLUDE: "aoc2026/day7/src/main.rs" iterative_relaxation
 
 I'm likely going to come back and rewrite this as I know with 100% certainty I did not solve this in the optimal way.
+
+* Day 8
+
+What a fun puzzle! For the first part we're given a seed string, and rules for building it out to an arbitrary length. We repeat these rules until we have enough characters to form the password string, which is just a substring of some length, at some offset. Relatively simple string manipulation, and the answer is small enough that we can directly compute it.
+
+#+RUST_INCLUDE: "aoc2026/day8/src/main.rs" part1
+
+Part 2 is the obvious (if you've done AoC before that is) extension, where we have the exact same problem, only this time our answer substring doesn't begin until some offset after the 100,000,000,000,000th character. So we can not longer directly compute the solution in memory.
+
+Instead we're intended to discover that pattern that maps some index i to its source index j. Because of the string growth rules this isn't super straight forward, but we need 2 quantities: which block we're in, and what our relative offset within that block is. Once we have those 2 quantities we can find our source index. However, this only takes us back "1" step, which would still require having loads of characters in memory. So we take our 1 step back, check if we land in the inital seed string, and if we don't, we perform the same backwards step. Once we land in the seed region we know that's the answer character at that position.
+
+The hardest part about his problem is probably just identifying the pattern, it helps to draw the string out on paper, but there are some gotchas with small inputs. At inputs <~20 characters there are many false mappings from i->j that produce the correct answer on the small scale, so you have to be careful to use a long enough example string to fully exercise your mapping.
+
+#+RUST_INCLUDE: "aoc2026/day8/src/main.rs" part2

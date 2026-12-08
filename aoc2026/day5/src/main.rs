@@ -92,13 +92,13 @@ fn part1(input: &str) -> u64 {
         .sum()
 }
 
-fn part2(input: &str) -> u64 {
+fn part2(input: &str) -> usize {
     let buttons = input
         .trim()
         .split(" ")
         .map(|x| Button::from(x))
         .collect::<Vec<_>>();
-    let mut set = HashSet::<u64>::new();
+    let mut set = vec![false; 10000];
 
     for b in buttons.iter() {
         if b.can_start() {
@@ -106,19 +106,19 @@ fn part2(input: &str) -> u64 {
         }
     }
 
-    set.iter().sum()
+    set.iter().enumerate().map(|(idx, b)| idx).sum()
 }
 
-fn rec(acc: u64, buttons: &Vec<Button>, set: &mut HashSet<u64>) {
+fn rec(acc: u64, buttons: &Vec<Button>, set: &mut Vec<bool>) {
     if acc > 9999 {
         return;
     }
 
-    if set.contains(&acc) {
+    if set[acc as usize] {
         return;
     }
 
-    set.insert(acc);
+    set[acc as usize] = true;
 
     for b in buttons {
         let next_acc = next(acc, b);

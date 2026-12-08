@@ -238,9 +238,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-orgc94bb2f" class="outline-2">
-<h2 id="orgc94bb2f">Day 1</h2>
-<div class="outline-text-2" id="text-orgc94bb2f">
+<div id="outline-container-org260e77d" class="outline-2">
+<h2 id="org260e77d">Day 1</h2>
+<div class="outline-text-2" id="text-org260e77d">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -316,9 +316,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org0d852b9" class="outline-3">
-<h3 id="org0d852b9">Bash</h3>
-<div class="outline-text-3" id="text-org0d852b9">
+<div id="outline-container-org5a5f0c3" class="outline-3">
+<h3 id="org5a5f0c3">Bash</h3>
+<div class="outline-text-3" id="text-org5a5f0c3">
 <p>
 Just because we can&hellip;
 </p>
@@ -342,9 +342,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-orga9add27" class="outline-2">
-<h2 id="orga9add27">Day 2</h2>
-<div class="outline-text-2" id="text-orga9add27">
+<div id="outline-container-org12e7eae" class="outline-2">
+<h2 id="org12e7eae">Day 2</h2>
+<div class="outline-text-2" id="text-org12e7eae">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -361,9 +361,9 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-org18c5ab3" class="outline-3">
-<h3 id="org18c5ab3">Rethink</h3>
-<div class="outline-text-3" id="text-org18c5ab3">
+<div id="outline-container-org891a853" class="outline-3">
+<h3 id="org891a853">Rethink</h3>
+<div class="outline-text-3" id="text-org891a853">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from <code>itertools</code>.
 </p>
@@ -507,9 +507,9 @@ With that simplification we'll perform at most 6 steps over the input. This is t
 </div>
 </div>
 </div>
-<div id="outline-container-org2f3bbd9" class="outline-3">
-<h3 id="org2f3bbd9">Bash</h3>
-<div class="outline-text-3" id="text-org2f3bbd9">
+<div id="outline-container-orgbbfbeed" class="outline-3">
+<h3 id="orgbbfbeed">Bash</h3>
+<div class="outline-text-3" id="text-orgbbfbeed">
 <p>
 Again, because why not
 </p>
@@ -574,9 +574,9 @@ Again, because why not
 </div>
 </div>
 </div>
-<div id="outline-container-orgbb4162b" class="outline-2">
-<h2 id="orgbb4162b">Day 3</h2>
-<div class="outline-text-2" id="text-orgbb4162b">
+<div id="outline-container-org549843a" class="outline-2">
+<h2 id="org549843a">Day 3</h2>
+<div class="outline-text-2" id="text-org549843a">
 <p>
 For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 </p>
@@ -706,9 +706,9 @@ I have two approaches to calculating the coordinates for each corner. The first 
 </div>
 </div>
 </div>
-<div id="outline-container-org7883863" class="outline-2">
-<h2 id="org7883863">Day 4</h2>
-<div class="outline-text-2" id="text-org7883863">
+<div id="outline-container-org3e89df6" class="outline-2">
+<h2 id="org3e89df6">Day 4</h2>
+<div class="outline-text-2" id="text-org3e89df6">
 <p>
 Back to <code>roygvb</code> for today! We're given list of "barcodes" made up of characters, with potential <code>?</code> characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with <code>?</code> characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
 </p>
@@ -722,7 +722,7 @@ If you read the problem more carefully you'll see that we don't actually care wh
 </p>
 
 
-<div id="orgf545130" class="figure">
+<div id="orgf8e8a5d" class="figure">
 <p><img src="aoc2026_day4_diagram.png" alt="aoc2026_day4_diagram.png" />
 </p>
 </div>
@@ -780,9 +780,9 @@ For part 1 we simply call <code>minimum_instructions</code> in a loop, and sum t
 </p>
 </div>
 </div>
-<div id="outline-container-org2a08a71" class="outline-2">
-<h2 id="org2a08a71">Day 5</h2>
-<div class="outline-text-2" id="text-org2a08a71">
+<div id="outline-container-org6df0145" class="outline-2">
+<h2 id="org6df0145">Day 5</h2>
+<div class="outline-text-2" id="text-org6df0145">
 <p>
 For day 5 we are asked to compute all possible microwave times that can be input using either: at most 3 button presses, or as many button presses as we'd like, assuming we don't overflow the 4 digit display.
 </p>
@@ -915,13 +915,13 @@ That takes care of one base case for our recursion, the other is that we can end
 </p>
 
 <div class="org-src-container">
-<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">u64</span> {</code>
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
 <code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">buttons</span> = input</code>
 <code>        .trim()</code>
 <code>        .split(<span style="color: #98be65;">" "</span>)</code>
 <code>        .map(|x| <span style="color: #ECBE7B;">Button</span>::from(x))</code>
 <code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
-<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">set</span> = <span style="color: #ECBE7B;">HashSet</span>::&lt;<span style="color: #ECBE7B;">u64</span>&gt;::new();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">set</span> = <span style="color: #51afef; font-weight: bold;">vec!</span>[<span style="color: #51afef;">false</span>; 10000];</code>
 <code></code>
 <code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">b</span> <span style="color: #51afef;">in</span> buttons.iter() {</code>
 <code>        <span style="color: #51afef;">if</span> b.can_start() {</code>
@@ -929,7 +929,7 @@ That takes care of one base case for our recursion, the other is that we can end
 <code>        }</code>
 <code>    }</code>
 <code></code>
-<code>    set.iter().sum()</code>
+<code>    set.iter().enumerate().map(|(idx, b)| idx).sum()</code>
 <code>}</code>
 </code></pre>
 </div>
@@ -939,9 +939,9 @@ And with that, day 5 is complete. You could fairly easily adapt part 2's solutio
 </p>
 </div>
 </div>
-<div id="outline-container-org596bb7c" class="outline-2">
-<h2 id="org596bb7c">Day 6</h2>
-<div class="outline-text-2" id="text-org596bb7c">
+<div id="outline-container-orgaa34bdd" class="outline-2">
+<h2 id="orgaa34bdd">Day 6</h2>
+<div class="outline-text-2" id="text-orgaa34bdd">
 <p>
 A grid problem for day 6. For the first part we construct a graph of nodes given a sparsely populated list of nodes and a potential subset of their edges. This bit me the first time around as I was trying to move too quickly and ended up missing that the edge list could be incomplete. Having solved that, our first task was the find the node at the exact center of the graph.
 </p>
@@ -953,45 +953,25 @@ A grid problem for day 6. For the first part we construct a graph of nodes given
 <code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">line</span> <span style="color: #51afef;">in</span> input.trim().lines() {</code>
 <code>        <span style="color: #51afef;">let</span> (id, rest) = line.split_once(<span style="color: #98be65;">'-'</span>).unwrap();</code>
 <code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">id</span> = id.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap();</code>
-<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">rest</span> = rest</code>
-<code>            .split(<span style="color: #98be65;">','</span>)</code>
-<code>            .map(|x| x.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap())</code>
-<code>            .collect::&lt;<span style="color: #ECBE7B;">HashSet</span>&lt;_&gt;&gt;();</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> <span style="color: #51afef;">in</span> rest.split(<span style="color: #98be65;">','</span>) {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">c</span> = c.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap();</code>
 <code></code>
-<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> <span style="color: #51afef;">in</span> rest.iter() {</code>
-<code>            <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(x) = graph.get_mut(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>c) {</code>
-<code>                x.connections.insert(id);</code>
-<code>            } <span style="color: #51afef;">else</span> {</code>
-<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Turns out the LHS of the input does not contain all nodes</code>
-<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">This bit me at first, so we need to insert new nodes for</code>
-<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">our connections if they don't yet exist</code>
-<code></span>                graph.insert(</code>
-<code>                    *c,</code>
-<code>                    <span style="color: #ECBE7B;">Node</span> {</code>
-<code>                        <span style="color: #dcaeea;">connections</span>: <span style="color: #ECBE7B;">HashSet</span>::from([id]),</code>
-<code>                        <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
-<code>                    },</code>
-<code>                );</code>
-<code>            }</code>
-<code>        }</code>
-<code></code>
-<code>        graph.insert(</code>
-<code>            id,</code>
-<code>            <span style="color: #ECBE7B;">Node</span> {</code>
-<code>                <span style="color: #dcaeea;">connections</span>: rest,</code>
-<code>                <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
-<code>            },</code>
-<code>        );</code>
-<code>    }</code>
-<code></code>
-<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">id</span> <span style="color: #51afef;">in</span> graph.clone().keys() {</code>
-<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">node_connections</span> = graph.get(id).unwrap().connections.clone();</code>
-<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">connected_id</span> <span style="color: #51afef;">in</span> node_connections {</code>
 <code>            graph</code>
-<code>                .get_mut(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>connected_id)</code>
-<code>                .unwrap()</code>
+<code>                .entry(id)</code>
+<code>                .or_insert(<span style="color: #ECBE7B;">Node</span> {</code>
+<code>                    <span style="color: #dcaeea;">connections</span>: <span style="color: #ECBE7B;">HashSet</span>::new(),</code>
+<code>                    <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
+<code>                })</code>
 <code>                .connections</code>
-<code>                .insert(*id);</code>
+<code>                .insert(c);</code>
+<code>            graph</code>
+<code>                .entry(c)</code>
+<code>                .or_insert(<span style="color: #ECBE7B;">Node</span> {</code>
+<code>                    <span style="color: #dcaeea;">connections</span>: <span style="color: #ECBE7B;">HashSet</span>::new(),</code>
+<code>                    <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
+<code>                })</code>
+<code>                .connections</code>
+<code>                .insert(id);</code>
 <code>        }</code>
 <code>    }</code>
 <code></code>
@@ -1012,38 +992,23 @@ Nodes in this graph can only lie on integer coordinates, and are connected NSEW,
 <code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Then we create a new graph for all nodes where that is true</code>
 <code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Repeat until we have 1 node</code>
 <code></span>    <span style="color: #51afef;">loop</span> {</code>
-<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">subgraph</span> = graph</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dead</span>: <span style="color: #ECBE7B;">HashSet</span>&lt;<span style="color: #ECBE7B;">usize</span>&gt; = graph</code>
 <code>            .iter()</code>
-<code>            .filter(|x| x.1.connections.len() == 4)</code>
-<code>            .collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;_, _&gt;&gt;();</code>
+<code>            .filter(|(_, n)| n.connections.len() != 4)</code>
+<code>            .map(|(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>id, _)| id)</code>
+<code>            .collect();</code>
 <code></code>
-<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">new_graph</span> = <span style="color: #ECBE7B;">HashMap</span>::&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Node</span>&gt;::new();</code>
+<code>        graph.retain(|id, _| !dead.contains(id));</code>
 <code></code>
-<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">node</span> <span style="color: #51afef;">in</span> subgraph.iter() {</code>
-<code>            new_graph.insert(</code>
-<code>                **node.0,</code>
-<code>                <span style="color: #ECBE7B;">Node</span> {</code>
-<code>                    <span style="color: #dcaeea;">connections</span>: node</code>
-<code>                        .1</code>
-<code>                        .connections</code>
-<code>                        .iter()</code>
-<code>                        .filter(|x| subgraph.contains_key(x))</code>
-<code>                        .map(|x| *x)</code>
-<code>                        .collect(),</code>
-<code>                    <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>,</code>
-<code>                },</code>
-<code>            );</code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">n</span> <span style="color: #51afef;">in</span> graph.values_mut() {</code>
+<code>            n.connections.retain(|x| !dead.contains(x));</code>
 <code>        }</code>
 <code></code>
-<code>        <span style="color: #51afef;">if</span> new_graph.len() == 1 {</code>
-<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">x</span> = new_graph.iter().next().unwrap();</code>
-<code></code>
-<code>            <span style="color: #51afef;">return</span> *x.0;</code>
-<code>        } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> new_graph.len() == 0 {</code>
-<code>            <span style="color: #51afef; font-weight: bold;">unreachable!</span>();</code>
+<code>        <span style="color: #51afef;">match</span> graph.len() {</code>
+<code>            1 =&gt; <span style="color: #51afef;">return</span> *graph.keys().next().unwrap(),</code>
+<code>            0 =&gt; <span style="color: #51afef; font-weight: bold;">unreachable!</span>(),</code>
+<code>            _ =&gt; {}</code>
 <code>        }</code>
-<code></code>
-<code>        graph = new_graph;</code>
 <code>    }</code>
 <code>}</code>
 </code></pre>
@@ -1082,7 +1047,7 @@ We start by computing the BFS Manhattan distance from our unknown point to each 
 <code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">corner_possible_locations</span> = corners</code>
 <code>        .iter()</code>
 <code>        .map(|corner_id| {</code>
-<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">posb</span> = distances_from(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef; font-weight: bold;">vec!</span>[1, 2, 3], *corner_id);</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">posb</span> = distances_from(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, [1, 2, 3], *corner_id);</code>
 <code></code>
 <code>            (</code>
 <code>                *corner_id,</code>
@@ -1091,68 +1056,53 @@ We start by computing the BFS Manhattan distance from our unknown point to each 
 <code>                    .zip(posb)</code>
 <code>                    .map(|x| circle(*x.0, x.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>))</code>
 <code>                    .reduce(|acc, x| <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>acc &amp; <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x)</code>
-<code>                    .unwrap()</code>
-<code>                    .into_iter()</code>
-<code>                    .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;(),</code>
+<code>                    .unwrap(),</code>
 <code>            )</code>
 <code>        })</code>
-<code>        .collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>)&gt;&gt;&gt;();</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">HashMap</span>&lt;<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">HashSet</span>&lt;(<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>)&gt;&gt;&gt;();</code>
 <code></code>
 <code>    <span style="color: #51afef;">let</span> (w, h) = {</code>
-<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">distances</span> = [</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">distances</span> = [</code>
 <code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[1]),</code>
 <code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[2]),</code>
 <code>            distances_from_single(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, corners[0], corners[3]),</code>
-<code>        ]</code>
-<code>        .into_iter()</code>
-<code>        .sorted()</code>
-<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code>        ];</code>
+<code>        distances.sort_unstable();</code>
 <code></code>
 <code>        (distances[0], distances[1])</code>
 <code>    };</code>
 <code></code>
-<code>    corners</code>
-<code>        .iter()</code>
-<code>        .permutations(2)</code>
-<code>        .map(|x| {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">node_id_and_coord</span>: <span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>))&gt; = <span style="color: #51afef; font-weight: bold;">iproduct!</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corners, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corners)</code>
+<code>        .filter(|(a, b)| a != b)</code>
+<code>        .map(|(a, b)| {</code>
 <code>            (</code>
-<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[x[0]],</code>
-<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[x[1]],</code>
-<code>                *x[0],</code>
+<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[a],</code>
+<code>                <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>corner_possible_locations[b],</code>
+<code>                *a,</code>
 <code>            )</code>
 <code>        })</code>
-<code>        .map(|x| {</code>
-<code>            (</code>
-<code>                x.2,</code>
-<code>                x.0.iter()</code>
-<code>                    .filter(|y| {</code>
-<code>                        x.1.iter().any(|z| {</code>
-<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dist</span> = manhattan_dist(**y, *z);</code>
-<code>                            (dist == w || dist == h) &amp;&amp; (y.0 == z.0 || y.1 == z.1)</code>
-<code>                        })</code>
+<code>        .filter_map(|(a, b, id)| {</code>
+<code>            a.iter()</code>
+<code>                .filter(|<span style="color: #bbc2cf; background-color: #282c34;">&amp;&amp;</span>y| {</code>
+<code>                    b.iter().any(|<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>z| {</code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dist</span> = manhattan_dist(y, z);</code>
+<code>                        (dist == w || dist == h) &amp;&amp; (y.0 == z.0 || y.1 == z.1)</code>
 <code>                    })</code>
-<code>                    .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;(),</code>
-<code>            )</code>
+<code>                })</code>
+<code>                .exactly_one()</code>
+<code>                .ok()</code>
+<code>                .map(|<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>p| (id, p))</code>
 <code>        })</code>
-<code>        .filter(|x| x.1.len() == 1)</code>
-<code>        .map(|x| (x.0, **x.1.first().unwrap()))</code>
 <code>        .unique_by(|x| x.1)</code>
-<code>        .into_iter()</code>
-<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>))&gt;&gt;()</code>
-<code>        .into_iter()</code>
-<code>        .chain([1<span style="color: #ECBE7B;">usize</span>, 2, 3].into_iter().zip(constraints))</code>
-<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
-<code>        .pipe(|x| {</code>
-<code>            x.iter()</code>
-<code>                .map(|y| y.1)</code>
-<code>                .zip(distances_from(</code>
-<code>                    <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph,</code>
-<code>                    <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>x.iter().map(|y| y.0).collect(),</code>
-<code>                    find,</code>
-<code>                ))</code>
-<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
-<code>        })</code>
+<code>        .chain([1, 2, 3].into_iter().zip(constraints))</code>
+<code>        .collect();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">dists</span> = distances_from(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> graph, node_id_and_coord.iter().map(|x| x.0), find);</code>
+<code></code>
+<code>    node_id_and_coord</code>
 <code>        .iter()</code>
+<code>        .map(|x| x.1)</code>
+<code>        .zip(dists)</code>
 <code>        .map(|x| circle(x.0, x.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>))</code>
 <code>        .reduce(|acc, s| <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>acc &amp; <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>s)</code>
 <code>        .unwrap()</code>
@@ -1170,6 +1120,356 @@ I ended up going overboard with ~45 line method chain to compute that last part 
 <p>
 From my brief look at the subreddit it appears that my solution for part 1 was fairly common, and my solution for part 2 was far less common. It turns out that you can just compute a simple set of transforms from the known/unknown points and apply that to get your answer. Probably a lot more elegant than what I did, but this was the first thing that came to mind.
 </p>
+</div>
+</div>
+<div id="outline-container-orgf130370" class="outline-2">
+<h2 id="orgf130370">Day 7</h2>
+<div class="outline-text-2" id="text-orgf130370">
+<p>
+Honestly, this was quite a messy solve for me. Today we're given a list of nodes, where each node either has a fixed position, a relative position, or a pair of other nodes which it lies exactly between. For part 1 we simply need to find the location of the node "SHOVEL", which we can solved through a simple recursive function starting a "SHOVEL" and satisfies all of its relative/between constrains until we know its exactly position.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">rec</span>(<span style="color: #dcaeea;">locs</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">mut</span> <span style="color: #ECBE7B;">BTreeMap</span>&lt;<span style="color: #ECBE7B;">String</span>, <span style="color: #ECBE7B;">Location</span>&gt;, <span style="color: #dcaeea;">find</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">String</span>) -&gt; (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>) {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>(entry) = locs.get(find).cloned() <span style="color: #51afef;">else</span> {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">panic!</span>(<span style="color: #98be65;">"Can't find {find}"</span>)</code>
+<code>    };</code>
+<code></code>
+<code>    <span style="color: #51afef;">match</span> entry {</code>
+<code>        <span style="color: #ECBE7B;">Location</span>::<span style="color: #ECBE7B;">At</span>(x, y) =&gt; (x, y),</code>
+<code>        <span style="color: #ECBE7B;">Location</span>::<span style="color: #ECBE7B;">Relative</span>((x, y), from) =&gt; {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">from_loc</span> = rec(locs, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>from);</code>
+<code></code>
+<code>            *locs.get_mut(find).unwrap() = <span style="color: #ECBE7B;">Location</span>::<span style="color: #ECBE7B;">At</span>(from_loc.0 + x, from_loc.1 + y);</code>
+<code></code>
+<code>            (from_loc.0 + x, from_loc.1 + y)</code>
+<code>        }</code>
+<code>        <span style="color: #ECBE7B;">Location</span>::<span style="color: #ECBE7B;">Between</span>(a, b) =&gt; {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">a_loc</span> = rec(locs, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>a);</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">b_loc</span> = rec(locs, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>b);</code>
+<code></code>
+<code>            *locs.get_mut(find).unwrap() =</code>
+<code>                <span style="color: #ECBE7B;">Location</span>::<span style="color: #ECBE7B;">At</span>((a_loc.0 + b_loc.0) / 2, (a_loc.1 + b_loc.1) / 2);</code>
+<code></code>
+<code>            ((a_loc.0 + b_loc.0) / 2, (a_loc.1 + b_loc.1) / 2)</code>
+<code>        }</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+For part 2 <b>all</b> we need to do is find the coordinates of the node "X", which in my mind was going to be as easy as calling the same recursive function as part 1, just with the target replaced by "X". This quickly blew up in a panic, and a little grepping around the file caused me to realize that "X" never appears as a node on the LHS of our input. The input lines are split into a node name, and then some rule. For part 2 I'm sure the input was carefully crafted such that "X" would never appear on the LHS, meaning we now have to come up with another way to find it. A bit more grepping around the file and I realized that even nodes which are adjacent to "X" cannot be solved for.
+</p>
+
+<p>
+So, I broke out my big hammer and expressed the entire problem as a relaxation simulation. Relaxation is a concept where we have a graph of nodes and edges, where each edge has some sort of ideal "weight". The goal of relaxation is to find a state where each nodes position most closely minimizes the weight delta on each edge.
+</p>
+
+<p>
+For this puzzle the nodes are the string names, where some nodes have fixed positions, meaning they ignore all edges, and other nodes have a list of constraints, such as "Node X is +2,-3 from Node Y". Most of the problem is now just setting up the relaxation graph, which requires taking a rule like the one above and adding it as a constraint for both Node X and Node Y (with Y's constraint position negated, i.e -2,+3).
+</p>
+
+<p>
+We begin by placing all nodes with a known position at their correct location, and every other node can be placed anywhere (I chose (0,0)). Each time through the graph we check how "strained" a nodes current position is by calculating how far, and in what direction, it would need to move to have perfectly satisfied its constraints. Then we move the node by that delta, record how far it was moved, and go to the next node. After looping through all nodes we take the average of all moves, and if it's below some epsilon (<code>~1e-7</code>) we call it good enough and report the position of "X".
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">iterative_relaxation</span>(<span style="color: #dcaeea;">locs</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">BTreeMap</span>&lt;<span style="color: #ECBE7B;">String</span>, <span style="color: #ECBE7B;">Location2</span>&gt;, <span style="color: #dcaeea;">find</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>) {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">points</span> = <span style="color: #ECBE7B;">BTreeMap</span>::&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>, _&gt;::new();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">known</span>: <span style="color: #ECBE7B;">BTreeMap</span>&lt;<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>, (<span style="color: #ECBE7B;">isize</span>, <span style="color: #ECBE7B;">isize</span>)&gt; = <span style="color: #ECBE7B;">BTreeMap</span>::new();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">eqs</span>: <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Equation</span>&gt; = <span style="color: #ECBE7B;">Vec</span>::new();</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> (name, loc) <span style="color: #51afef;">in</span> locs {</code>
+<code>        <span style="color: #51afef;">if</span> <span style="color: #51afef;">let</span> <span style="color: #ECBE7B;">Some</span>((x, y)) = loc.at {</code>
+<code>            points.insert(</code>
+<code>                name,</code>
+<code>                <span style="color: #ECBE7B;">Point</span> {</code>
+<code>                    <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">Some</span>((x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>, y <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>)).into(),</code>
+<code>                    <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                    <span style="color: #dcaeea;">point</span>: (x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>, y <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>).into(),</code>
+<code>                },</code>
+<code>            );</code>
+<code>            known.insert(name, (x, y));</code>
+<code>        } <span style="color: #51afef;">else</span> {</code>
+<code>            points.insert(</code>
+<code>                name,</code>
+<code>                <span style="color: #ECBE7B;">Point</span> {</code>
+<code>                    <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                    <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                    <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                },</code>
+<code>            );</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> <span style="color: #51afef;">in</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>loc.constraints {</code>
+<code>            eqs.push(<span style="color: #51afef;">match</span> c {</code>
+<code>                <span style="color: #ECBE7B;">Constraint</span>::<span style="color: #ECBE7B;">Relative</span>(rel, from) =&gt; <span style="color: #ECBE7B;">Equation</span>::<span style="color: #ECBE7B;">Relative</span> {</code>
+<code>                    <span style="color: #dcaeea;">x</span>: name,</code>
+<code>                    from,</code>
+<code>                    <span style="color: #dcaeea;">delta</span>: *rel,</code>
+<code>                },</code>
+<code>                <span style="color: #ECBE7B;">Constraint</span>::<span style="color: #ECBE7B;">Between</span>(a, b) =&gt; <span style="color: #ECBE7B;">Equation</span>::<span style="color: #ECBE7B;">Between</span> { <span style="color: #dcaeea;">x</span>: name, a, b },</code>
+<code>            });</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>eq <span style="color: #51afef;">in</span> eqs.iter() {</code>
+<code>        <span style="color: #51afef;">match</span> eq {</code>
+<code>            <span style="color: #ECBE7B;">Equation</span>::<span style="color: #ECBE7B;">Relative</span> { x, from, delta } =&gt; {</code>
+<code>                points</code>
+<code>                    .entry(x)</code>
+<code>                    .or_insert(<span style="color: #ECBE7B;">Point</span> {</code>
+<code>                        <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                        <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                        <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                    })</code>
+<code>                    .constraints</code>
+<code>                    .push(<span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Relative</span>(from, delta));</code>
+<code>                points</code>
+<code>                    .entry(from)</code>
+<code>                    .or_insert(<span style="color: #ECBE7B;">Point</span> {</code>
+<code>                        <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                        <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                        <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                    })</code>
+<code>                    .constraints</code>
+<code>                    .push(<span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Relative</span>(x, (-delta.0, -delta.1)));</code>
+<code>            }</code>
+<code>            <span style="color: #ECBE7B;">Equation</span>::<span style="color: #ECBE7B;">Between</span> { x, a, b } =&gt; {</code>
+<code>                points</code>
+<code>                    .entry(x)</code>
+<code>                    .or_insert(<span style="color: #ECBE7B;">Point</span> {</code>
+<code>                        <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                        <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                        <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                    })</code>
+<code>                    .constraints</code>
+<code>                    .push(<span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Between</span>(<span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span>(a), <span style="color: #ECBE7B;">Some</span>(b)));</code>
+<code>                points</code>
+<code>                    .entry(a)</code>
+<code>                    .or_insert(<span style="color: #ECBE7B;">Point</span> {</code>
+<code>                        <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                        <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                        <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                    })</code>
+<code>                    .constraints</code>
+<code>                    .push(<span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Between</span>(<span style="color: #ECBE7B;">Some</span>(x), <span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span>(b)));</code>
+<code>                points</code>
+<code>                    .entry(b)</code>
+<code>                    .or_insert(<span style="color: #ECBE7B;">Point</span> {</code>
+<code>                        <span style="color: #dcaeea;">fixed</span>: <span style="color: #ECBE7B;">None</span>.into(),</code>
+<code>                        <span style="color: #dcaeea;">constraints</span>: <span style="color: #ECBE7B;">Vec</span>::new(),</code>
+<code>                        <span style="color: #dcaeea;">point</span>: (0., 0.).into(),</code>
+<code>                    })</code>
+<code>                    .constraints</code>
+<code>                    .push(<span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Between</span>(<span style="color: #ECBE7B;">Some</span>(x), <span style="color: #ECBE7B;">Some</span>(a), <span style="color: #ECBE7B;">None</span>));</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef;">loop</span> {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">absolute_error</span> = 0.0<span style="color: #ECBE7B;">f64</span>;</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">p_key</span> <span style="color: #51afef;">in</span> points.keys().map(|x| x.to_string()).collect_vec() {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">p</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>points[p_key.as_str()];</code>
+<code>            <span style="color: #51afef;">if</span> p.fixed.is_some() {</code>
+<code>                <span style="color: #51afef;">continue</span>;</code>
+<code>            }</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">delta</span> = (0., 0.);</code>
+<code></code>
+<code>            <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">c</span> <span style="color: #51afef;">in</span> <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>p.constraints {</code>
+<code>                <span style="color: #51afef;">match</span> c {</code>
+<code>                    <span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Relative</span>(from, offset) =&gt; {</code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">from_p</span> = points[from].point;</code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">us</span> = p.point;</code>
+<code></code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">delta_us</span> = (</code>
+<code>                            from_p.0 + offset.0 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span> - us.0,</code>
+<code>                            from_p.1 + offset.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span> - us.1,</code>
+<code>                        );</code>
+<code></code>
+<code>                        delta.0 += delta_us.0;</code>
+<code>                        delta.1 += delta_us.1;</code>
+<code>                    }</code>
+<code>                    <span style="color: #ECBE7B;">Thing</span>::<span style="color: #ECBE7B;">Between</span>(a, b, c) =&gt; <span style="color: #51afef;">match</span> (a, b, c) {</code>
+<code>                        (<span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span>(b), <span style="color: #ECBE7B;">Some</span>(c)) =&gt; {</code>
+<code>                            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We're the midpoint, b/c are the ends</code>
+<code></span>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">bp</span> = points[b].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cp</span> = points[c].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">us</span> = p.point;</code>
+<code></code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">delta_us</span> = ((bp.0 + cp.0) / 2. - us.0, (bp.1 + cp.1) / 2. - us.1);</code>
+<code></code>
+<code>                            delta.0 += delta_us.0;</code>
+<code>                            delta.1 += delta_us.1;</code>
+<code>                        }</code>
+<code>                        (<span style="color: #ECBE7B;">Some</span>(a), <span style="color: #ECBE7B;">None</span>, <span style="color: #ECBE7B;">Some</span>(c)) =&gt; {</code>
+<code>                            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We're the left edge, a is middle, c is right end (assuming we're looking at a diagonal vector going up and to the right)</code>
+<code></span>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">ap</span> = points[a].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cp</span> = points[c].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">us</span> = p.point;</code>
+<code></code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">delta_us</span> =</code>
+<code>                                (ap.0 + (ap.0 - cp.0) - us.0, ap.1 + (ap.1 - cp.1) - us.1);</code>
+<code></code>
+<code>                            delta.0 += delta_us.0;</code>
+<code>                            delta.1 += delta_us.1;</code>
+<code>                        }</code>
+<code>                        (<span style="color: #ECBE7B;">Some</span>(a), <span style="color: #ECBE7B;">Some</span>(b), <span style="color: #ECBE7B;">None</span>) =&gt; {</code>
+<code>                            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We're the right edge</code>
+<code></span>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">ap</span> = points[a].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">bp</span> = points[b].point;</code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">us</span> = p.point;</code>
+<code></code>
+<code>                            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">delta_us</span> =</code>
+<code>                                (ap.0 + (ap.0 - bp.0) - us.0, ap.1 + (ap.1 - bp.1) - us.1);</code>
+<code></code>
+<code>                            delta.0 += delta_us.0;</code>
+<code>                            delta.1 += delta_us.1;</code>
+<code>                        }</code>
+<code>                        _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>                    },</code>
+<code>                }</code>
+<code>            }</code>
+<code></code>
+<code>            delta.0 /= p.constraints.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>;</code>
+<code>            delta.1 /= p.constraints.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>;</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">old</span> = p.point;</code>
+<code></code>
+<code>            points.get_mut(p_key.as_str()).unwrap().point =</code>
+<code>                (old.0 + delta.0 * 1., old.1 + delta.1 * 1.);</code>
+<code></code>
+<code>            absolute_error += delta.0.abs() + delta.1.abs();</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">mae</span> = absolute_error / (points.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">f64</span>);</code>
+<code>        <span style="color: #51afef;">if</span> mae &lt; 1e-6 {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">p</span> = points[find].point;</code>
+<code>            <span style="color: #51afef;">return</span> (p.0.round() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>, p.1.round() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>);</code>
+<code>        }</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+I'm likely going to come back and rewrite this as I know with 100% certainty I did not solve this in the optimal way.
+</p>
+</div>
+</div>
+<div id="outline-container-org350fde5" class="outline-2">
+<h2 id="org350fde5">Day 8</h2>
+<div class="outline-text-2" id="text-org350fde5">
+<p>
+What a fun puzzle! For the first part we're given a seed string, and rules for building it out to an arbitrary length. We repeat these rules until we have enough characters to form the password string, which is just a substring of some length, at some offset. Relatively simple string manipulation, and the answer is small enough that we can directly compute it.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">String</span> {</code>
+<code>    <span style="color: #51afef;">let</span> [seed, start, length] = input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|line| line.split(<span style="color: #98be65;">' '</span>).last().unwrap())</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()[..]</code>
+<code>    <span style="color: #51afef;">else</span> {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">panic!</span>();</code>
+<code>    };</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">seed</span> = seed.as_bytes();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">start</span> = start.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">length</span> = length.parse::&lt;<span style="color: #ECBE7B;">usize</span>&gt;().unwrap();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">buf</span> = <span style="color: #ECBE7B;">Vec</span>::with_capacity(length * 2);</code>
+<code>    buf.extend(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>seed[..]);</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">n</span> = 1;</code>
+<code>    <span style="color: #51afef;">while</span> buf.len() &lt; (start + length) {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">copy_start</span> = n - 1;</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">source</span> = buf[copy_start..copy_start + n]</code>
+<code>            .iter()</code>
+<code>            .map(|c| *c)</code>
+<code>            .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code>        buf.extend(source.iter().rev());</code>
+<code></code>
+<code>        n += 1;</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef;">return</span> <span style="color: #a9a1e1;">std</span>::<span style="color: #ECBE7B;">str</span>::from_utf8(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>buf[(start - 1)..(start - 1) + length])</code>
+<code>        .unwrap()</code>
+<code>        .to_string();</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+Part 2 is the obvious (if you've done AoC before that is) extension, where we have the exact same problem, only this time our answer substring doesn't begin until some offset after the 100,000,000,000,000th character. So we can not longer directly compute the solution in memory.
+</p>
+
+<p>
+Instead we're intended to discover that pattern that maps some index i to its source index j. Because of the string growth rules this isn't super straight forward, but we need 2 quantities: which block we're in, and what our relative offset within that block is. Once we have those 2 quantities we can find our source index. However, this only takes us back "1" step, which would still require having loads of characters in memory. So we take our 1 step back, check if we land in the inital seed string, and if we don't, we perform the same backwards step. Once we land in the seed region we know that's the answer character at that position.
+</p>
+
+<p>
+The hardest part about his problem is probably just identifying the pattern, it helps to draw the string out on paper, but there are some gotchas with small inputs. At inputs &lt;~20 characters there are many false mappings from i-&gt;j that produce the correct answer on the small scale, so you have to be careful to use a long enough example string to fully exercise your mapping.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">String</span> {</code>
+<code>    <span style="color: #51afef;">let</span> [seed, start, length] = input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|line| line.split(<span style="color: #98be65;">' '</span>).last().unwrap())</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()[..]</code>
+<code>    <span style="color: #51afef;">else</span> {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">panic!</span>();</code>
+<code>    };</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">seed</span> = seed.as_bytes();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">start</span> = start.parse::&lt;<span style="color: #ECBE7B;">u128</span>&gt;().unwrap();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">length</span> = length.parse::&lt;<span style="color: #ECBE7B;">u128</span>&gt;().unwrap();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">answer</span> = <span style="color: #51afef; font-weight: bold;">vec!</span>[b<span style="color: #98be65;">'0'</span>; length <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>];</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">final_indices</span> = (0..length)</code>
+<code>        .map(|x| 100000000000000<span style="color: #ECBE7B;">u128</span> + start - 1 + x)</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> (rel, abs) <span style="color: #51afef;">in</span> final_indices.iter().enumerate() {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">idx</span> = *abs;</code>
+<code></code>
+<code>        <span style="color: #51afef;">while</span> idx &gt;= seed.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">u128</span> {</code>
+<code>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Find which block this maps to</code>
+<code></span>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">without_seed</span> = idx - seed.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">u128</span>;</code>
+<code></code>
+<code>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Solve the quadratic formula to find the start block</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the inequality (n(n-1)/2) &lt;= x</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">rearrange = n^2 - n - 2x &lt;= 0</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">in polynomial form this is a = 1, b = -1, c = -2x</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We only care about the positive root</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">So block = (-b + sqrt(b^2 - 4ac))/2a</code>
+<code></span>            <span style="color: #5B6268;">//          </span><span style="color: #5B6268;">= (1  + sqrt(1   + 8x))/2</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">where x is equal to our absolute index, minus the seed length</code>
+<code></span>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">block</span> = (1 + (1 + 8 * without_seed).isqrt()) / 2;</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">block_start</span> = start_val(block);</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">relative_idx</span> = without_seed - block_start;</code>
+<code></code>
+<code>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Once we know what block we're in the formula for a</code>
+<code></span>            <span style="color: #5B6268;">// </span><span style="color: #5B6268;">specific char is 2 * (block_num - 1) - relative_idx</code>
+<code></span>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">new_idx</span> = 2 * (block - 1) - relative_idx;</code>
+<code></code>
+<code>            idx = new_idx;</code>
+<code>        }</code>
+<code></code>
+<code>        answer[rel] = seed[idx <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>];</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #ECBE7B;">String</span>::from_utf8(answer).unwrap()</code>
+<code>}</code>
+</code></pre>
+</div>
 </div>
 </div>
 </div>
