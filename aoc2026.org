@@ -182,3 +182,38 @@ Instead we're intended to discover that pattern that maps some index i to its so
 The hardest part about his problem is probably just identifying the pattern, it helps to draw the string out on paper, but there are some gotchas with small inputs. At inputs <~20 characters there are many false mappings from i->j that produce the correct answer on the small scale, so you have to be careful to use a long enough example string to fully exercise your mapping.
 
 #+RUST_INCLUDE: "aoc2026/day8/src/main.rs" part2
+
+* Day 9
+I was only able to solve part 1 on my own, had to look at what other people were doing for part 2 so I won't cover it here.
+
+Part 1 was essentially a constraints problem, where we're given a map with a bunch of unknown tiles, and rules on how those tiles must connect. We can then iteratively fill in the unknown tiles by checking how many constraints they have in each direction (NSEW), and as soon as tile has only 2 constraints (tiles only connect in exactly 2 directions at once), then we know that tiles type. If we tile has more than 2 possible connections it remains unknown.
+
+We can simply iterate over each tile checking constraints, and updating its type over and over until we make full pass over the board without changing anything. This of course leaves many unknown tiles still, but for part 1 that is ok.
+
+#+RUST_INCLUDE: "aoc2026/day9/src/main.rs" part1
+
+* Day 10
+For day 10 we are given what appears to be a maze, with a few different tile types. The goal of this maze is the walk the $N$ robots to their nearest shelter, reporting the product of all distances walked by the robots. I didn't look too closely at the input at first (nor did I trust that it would be kind ha!) so I ended up running a BFS for each robot until it encountered a shelter, then returning that path it walked to get there. After that I checked to make sure no 2 robots ended up in the same shelter, and that they never occupied the same cell on the same step. As it turns out, each robot is actually in a disjoint maze, so they can never land on the same shelter, nor can they occupy the same cell.
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" "enum Tile"
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" part1
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" solve
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" paths
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" bfs
+
+For part 2 we now have to control all $N$ robots at once, with the same command (move NSEW) to each of them at once. If a robot cannot walk in that direction the command is ignored. Our end goal is the same, but we need to land all robots in their shelters on the same step, once again reporting the shortest path, this time taking the product across all mazes.
+
+This is mostly the same structure of problem as above we just need to track more than one robot. The first step is to again get each robot's closest shelter, and then to set up our A* search. We're using A* as it allows us choose movements that are beneficial (or at least the least harmful) for all robots at once. In this case our cost heuristic is just the largest distance from a robot to its shelter, using the Manhattan distance, and ignoring walls. This prioritizes moves that shrink the distance for all robots.
+
+Our queue for A* is just a min heap, with the key being the estimated cost + the real distance traveled. After that it's a basic BFS where we track all positions at once. For each robot we try to move it NSEW, update it to a new position if we can, estimate the cost of that new position, and then update the distance cache, and the queue.
+
+This process continues until we encounter the first step where all robots are on their shelters, at which point we just return the distance for that state, which equals the number of steps in total.
+
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" "struct E"
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" "impl Ord for E"
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" part2
+#+RUST_INCLUDE: "aoc2026/day10/src/main.rs" solve2

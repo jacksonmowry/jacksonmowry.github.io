@@ -238,9 +238,9 @@ integrity="sha384-DnIhwLwkHYcy1EkiE+4CmcVwlrGwWNxXiqxBt8n0HgxG23S897N5gJrH1OdjdX
 <p>
 This year I'm focusing on solving puzzles in a more functional style (as opposed to last year where I solved everything using fairly standard C). I'm also going to take the opportunity to learn more about third-party Rust crates. So far in my Rust exploration I've avoided crates, so hopefully this will be a good learning experience.
 </p>
-<div id="outline-container-org260e77d" class="outline-2">
-<h2 id="org260e77d">Day 1</h2>
-<div class="outline-text-2" id="text-org260e77d">
+<div id="outline-container-org8e7fd38" class="outline-2">
+<h2 id="org8e7fd38">Day 1</h2>
+<div class="outline-text-2" id="text-org8e7fd38">
 <p>
 For day 1 we are given a list of ID's and need to report the product of the least/most frequent IDs.
 </p>
@@ -316,9 +316,9 @@ So far, the <code>fold</code> (or <code>reduce</code>) pattern is my favorite te
 </code></pre>
 </div>
 </div>
-<div id="outline-container-org5a5f0c3" class="outline-3">
-<h3 id="org5a5f0c3">Bash</h3>
-<div class="outline-text-3" id="text-org5a5f0c3">
+<div id="outline-container-org2a26d5e" class="outline-3">
+<h3 id="org2a26d5e">Bash</h3>
+<div class="outline-text-3" id="text-org2a26d5e">
 <p>
 Just because we can&hellip;
 </p>
@@ -342,9 +342,9 @@ part2: 193050
 </div>
 </div>
 </div>
-<div id="outline-container-org12e7eae" class="outline-2">
-<h2 id="org12e7eae">Day 2</h2>
-<div class="outline-text-2" id="text-org12e7eae">
+<div id="outline-container-org24d76b8" class="outline-2">
+<h2 id="org24d76b8">Day 2</h2>
+<div class="outline-text-2" id="text-org24d76b8">
 <p>
 For day 2 we are given a sequence of letters (selected from <code>roygbv</code>) and have to calculate the shortest path to hit each of those letters in sequence. Part 2 allows us to rearrange the letters so that we follow the longest path.
 </p>
@@ -361,9 +361,9 @@ The final solution first converts the input string into a sequence of numbers. T
 Part 2 just rearranges the input and then passes it off to the same distance function we used in part 1. We have the freedom to rearrange the nodes however we please, so I collected the nodes into a frequency map (thanks again to <code>itertools</code> <code>.counts()</code> method from yesterday). Once we have the counts of each node we loop over the total length of the path (we can't make it longer/shorter than the original), each time picking out the node with the largest distance from our current position. The node we chose then becomes our current positions, and we repeat until the original length. The final step is to pass that path off to the distance function, and we're done.
 </p>
 </div>
-<div id="outline-container-org891a853" class="outline-3">
-<h3 id="org891a853">Rethink</h3>
-<div class="outline-text-3" id="text-org891a853">
+<div id="outline-container-org17255fa" class="outline-3">
+<h3 id="org17255fa">Rethink</h3>
+<div class="outline-text-3" id="text-org17255fa">
 <p>
 My intuition was correct, there was a simpler way to solve the second part. After taking a look at the subreddit I had a "oh duh" moment: when rearranging a path the maximum distance we can travel will always be back to ourselves. So, instead of writing out a path and handing it off to the distance function from the first part we can instead rely only on the counts returned from <code>itertools</code>.
 </p>
@@ -507,9 +507,9 @@ With that simplification we'll perform at most 6 steps over the input. This is t
 </div>
 </div>
 </div>
-<div id="outline-container-orgbbfbeed" class="outline-3">
-<h3 id="orgbbfbeed">Bash</h3>
-<div class="outline-text-3" id="text-orgbbfbeed">
+<div id="outline-container-org8703800" class="outline-3">
+<h3 id="org8703800">Bash</h3>
+<div class="outline-text-3" id="text-org8703800">
 <p>
 Again, because why not
 </p>
@@ -574,9 +574,9 @@ Again, because why not
 </div>
 </div>
 </div>
-<div id="outline-container-org549843a" class="outline-2">
-<h2 id="org549843a">Day 3</h2>
-<div class="outline-text-2" id="text-org549843a">
+<div id="outline-container-orgcef93d3" class="outline-2">
+<h2 id="orgcef93d3">Day 3</h2>
+<div class="outline-text-2" id="text-orgcef93d3">
 <p>
 For day 3 we are given a map with cells either holding <code>.</code> or <code>#</code> characters. <code>#</code> represents a tree in that cell, and our task is to find how many trees on the map outline a square. For the second portion of the task we loosen the constraint that squares must have rotation 0, and allow for arbitrary rotation along integer coordinates.
 </p>
@@ -706,9 +706,9 @@ I have two approaches to calculating the coordinates for each corner. The first 
 </div>
 </div>
 </div>
-<div id="outline-container-org3e89df6" class="outline-2">
-<h2 id="org3e89df6">Day 4</h2>
-<div class="outline-text-2" id="text-org3e89df6">
+<div id="outline-container-org1d31fa6" class="outline-2">
+<h2 id="org1d31fa6">Day 4</h2>
+<div class="outline-text-2" id="text-org1d31fa6">
 <p>
 Back to <code>roygvb</code> for today! We're given list of "barcodes" made up of characters, with potential <code>?</code> characters representing an unreadable portion of the barcode. Our task is to determine the shortest sub-string of characters that can recreate that original barcode, with <code>?</code> characters specifying no constraints on that particular cell. The puzzle answer is just the sum of all lengths for each barcode's shortest sub-string.
 </p>
@@ -722,7 +722,7 @@ If you read the problem more carefully you'll see that we don't actually care wh
 </p>
 
 
-<div id="orgf8e8a5d" class="figure">
+<div id="org8022dea" class="figure">
 <p><img src="aoc2026_day4_diagram.png" alt="aoc2026_day4_diagram.png" />
 </p>
 </div>
@@ -780,9 +780,9 @@ For part 1 we simply call <code>minimum_instructions</code> in a loop, and sum t
 </p>
 </div>
 </div>
-<div id="outline-container-org6df0145" class="outline-2">
-<h2 id="org6df0145">Day 5</h2>
-<div class="outline-text-2" id="text-org6df0145">
+<div id="outline-container-orgfcf26f0" class="outline-2">
+<h2 id="orgfcf26f0">Day 5</h2>
+<div class="outline-text-2" id="text-orgfcf26f0">
 <p>
 For day 5 we are asked to compute all possible microwave times that can be input using either: at most 3 button presses, or as many button presses as we'd like, assuming we don't overflow the 4 digit display.
 </p>
@@ -939,9 +939,9 @@ And with that, day 5 is complete. You could fairly easily adapt part 2's solutio
 </p>
 </div>
 </div>
-<div id="outline-container-orgaa34bdd" class="outline-2">
-<h2 id="orgaa34bdd">Day 6</h2>
-<div class="outline-text-2" id="text-orgaa34bdd">
+<div id="outline-container-org47c58e3" class="outline-2">
+<h2 id="org47c58e3">Day 6</h2>
+<div class="outline-text-2" id="text-org47c58e3">
 <p>
 A grid problem for day 6. For the first part we construct a graph of nodes given a sparsely populated list of nodes and a potential subset of their edges. This bit me the first time around as I was trying to move too quickly and ended up missing that the edge list could be incomplete. Having solved that, our first task was the find the node at the exact center of the graph.
 </p>
@@ -1122,9 +1122,9 @@ From my brief look at the subreddit it appears that my solution for part 1 was f
 </p>
 </div>
 </div>
-<div id="outline-container-orgf130370" class="outline-2">
-<h2 id="orgf130370">Day 7</h2>
-<div class="outline-text-2" id="text-orgf130370">
+<div id="outline-container-org31d0f8e" class="outline-2">
+<h2 id="org31d0f8e">Day 7</h2>
+<div class="outline-text-2" id="text-org31d0f8e">
 <p>
 Honestly, this was quite a messy solve for me. Today we're given a list of nodes, where each node either has a fixed position, a relative position, or a pair of other nodes which it lies exactly between. For part 1 we simply need to find the location of the node "SHOVEL", which we can solved through a simple recursive function starting a "SHOVEL" and satisfies all of its relative/between constrains until we know its exactly position.
 </p>
@@ -1360,9 +1360,9 @@ I'm likely going to come back and rewrite this as I know with 100% certainty I d
 </p>
 </div>
 </div>
-<div id="outline-container-org350fde5" class="outline-2">
-<h2 id="org350fde5">Day 8</h2>
-<div class="outline-text-2" id="text-org350fde5">
+<div id="outline-container-org7edbe8b" class="outline-2">
+<h2 id="org7edbe8b">Day 8</h2>
+<div class="outline-text-2" id="text-org7edbe8b">
 <p>
 What a fun puzzle! For the first part we're given a seed string, and rules for building it out to an arbitrary length. We repeat these rules until we have enough characters to form the password string, which is just a substring of some length, at some offset. Relatively simple string manipulation, and the answer is small enough that we can directly compute it.
 </p>
@@ -1467,6 +1467,460 @@ The hardest part about his problem is probably just identifying the pattern, it 
 <code>    }</code>
 <code></code>
 <code>    <span style="color: #ECBE7B;">String</span>::from_utf8(answer).unwrap()</code>
+<code>}</code>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org2b4d163" class="outline-2">
+<h2 id="org2b4d163">Day 9</h2>
+<div class="outline-text-2" id="text-org2b4d163">
+<p>
+I was only able to solve part 1 on my own, had to look at what other people were doing for part 2 so I won't cover it here.
+</p>
+
+<p>
+Part 1 was essentially a constraints problem, where we're given a map with a bunch of unknown tiles, and rules on how those tiles must connect. We can then iteratively fill in the unknown tiles by checking how many constraints they have in each direction (NSEW), and as soon as tile has only 2 constraints (tiles only connect in exactly 2 directions at once), then we know that tiles type. If we tile has more than 2 possible connections it remains unknown.
+</p>
+
+<p>
+We can simply iterate over each tile checking constraints, and updating its type over and over until we make full pass over the board without changing anything. This of course leaves many unknown tiles still, but for part 1 that is ok.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">pcb</span> = input</code>
+<code>        .trim()</code>
+<code>        .lines()</code>
+<code>        .map(|line| {</code>
+<code>            line.chars()</code>
+<code>                .map(|c| <span style="color: #51afef;">match</span> c {</code>
+<code>                    <span style="color: #98be65;">'F'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_f(),</code>
+<code>                    <span style="color: #98be65;">'7'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_7(),</code>
+<code>                    <span style="color: #98be65;">'L'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_l(),</code>
+<code>                    <span style="color: #98be65;">'J'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_j(),</code>
+<code>                    <span style="color: #98be65;">'|'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_pipe(),</code>
+<code>                    <span style="color: #98be65;">'-'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_dash(),</code>
+<code>                    <span style="color: #98be65;">'.'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::unknown(),</code>
+<code>                    <span style="color: #98be65;">'#'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::damaged(),</code>
+<code>                    _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>                })</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>        })</code>
+<code>        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">loop</span> {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">changed</span> = 0<span style="color: #ECBE7B;">usize</span>;</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">row</span> <span style="color: #51afef;">in</span> 0..pcb.len() {</code>
+<code>            <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">col</span> <span style="color: #51afef;">in</span> 0..pcb[row].len() {</code>
+<code>                <span style="color: #51afef;">if</span> pcb[row][col].fixed {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We cannot modify a tile that was given to us</code>
+<code></span>                    <span style="color: #51afef;">continue</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">neighbors</span> = |<span style="color: #dcaeea;">row</span>: <span style="color: #ECBE7B;">usize</span>, <span style="color: #dcaeea;">col</span>: <span style="color: #ECBE7B;">usize</span>| {</code>
+<code>                    [</code>
+<code>                        <span style="color: #51afef;">if</span> col &gt; 0 {</code>
+<code>                            pcb[row][col - 1].right &amp;&amp; !pcb[row][col - 1].is_unknown()</code>
+<code>                        } <span style="color: #51afef;">else</span> {</code>
+<code>                            <span style="color: #51afef;">false</span></code>
+<code>                        },</code>
+<code>                        <span style="color: #51afef;">if</span> row &lt; pcb.len() - 1 {</code>
+<code>                            pcb[row + 1][col].up &amp;&amp; !pcb[row + 1][col].is_unknown()</code>
+<code>                        } <span style="color: #51afef;">else</span> {</code>
+<code>                            <span style="color: #51afef;">false</span></code>
+<code>                        },</code>
+<code>                        <span style="color: #51afef;">if</span> row &gt; 0 {</code>
+<code>                            pcb[row - 1][col].down &amp;&amp; !pcb[row - 1][col].is_unknown()</code>
+<code>                        } <span style="color: #51afef;">else</span> {</code>
+<code>                            <span style="color: #51afef;">false</span></code>
+<code>                        },</code>
+<code>                        <span style="color: #51afef;">if</span> col &lt; pcb[row].len() - 1 {</code>
+<code>                            pcb[row][col + 1].left &amp;&amp; !pcb[row][col + 1].is_unknown()</code>
+<code>                        } <span style="color: #51afef;">else</span> {</code>
+<code>                            <span style="color: #51afef;">false</span></code>
+<code>                        },</code>
+<code>                    ]</code>
+<code>                };</code>
+<code></code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">If exactly 2 of our neighbors are not unknown &amp;&amp; `true` then we must be</code>
+<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">the shape that fits those 2</code>
+<code></span>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">[left, down, up, right]</code>
+<code></span>                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">pattern</span> = neighbors(row, col);</code>
+<code>                <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">count</span> = pattern</code>
+<code>                    .iter()</code>
+<code>                    .fold(0<span style="color: #ECBE7B;">usize</span>, |acc, x| <span style="color: #51afef;">if</span> *x { acc + 1 } <span style="color: #51afef;">else</span> { acc });</code>
+<code>                <span style="color: #51afef;">if</span> count == 2 {</code>
+<code>                    pcb[row][col] = <span style="color: #51afef;">match</span> pattern {</code>
+<code>                        [<span style="color: #51afef;">true</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">false</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_7(),</code>
+<code>                        [<span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_f(),</code>
+<code>                        [<span style="color: #51afef;">false</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">true</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_l(),</code>
+<code>                        [<span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_j(),</code>
+<code>                        [<span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_pipe(),</code>
+<code>                        [<span style="color: #51afef;">true</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">false</span>, <span style="color: #51afef;">true</span>] =&gt; <span style="color: #ECBE7B;">Tile</span>::tile_dash(),</code>
+<code>                        _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>                    };</code>
+<code></code>
+<code>                    <span style="color: #51afef;">continue</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Left</code>
+<code></span>                <span style="color: #51afef;">if</span> col &gt; 0 {</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">left_tile</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>pcb[row][col - 1];</code>
+<code>                    <span style="color: #51afef;">if</span> !left_tile.right &amp;&amp; pcb[row][col].left {</code>
+<code>                        changed += 1;</code>
+<code>                        pcb[row][col].left = <span style="color: #51afef;">false</span>;</code>
+<code>                    }</code>
+<code>                } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> pcb[row][col].left {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We know we can never have a connection to the left</code>
+<code></span>                    changed += 1;</code>
+<code>                    pcb[row][col].left = <span style="color: #51afef;">false</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Down</code>
+<code></span>                <span style="color: #51afef;">if</span> row &lt; pcb.len() - 1 {</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">down_tile</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>pcb[row + 1][col];</code>
+<code>                    <span style="color: #51afef;">if</span> !down_tile.up &amp;&amp; pcb[row][col].down {</code>
+<code>                        changed += 1;</code>
+<code>                        pcb[row][col].down = <span style="color: #51afef;">false</span>;</code>
+<code>                    }</code>
+<code>                } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> pcb[row][col].down {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We know we can never have a connection to the down</code>
+<code></span>                    changed += 1;</code>
+<code>                    pcb[row][col].down = <span style="color: #51afef;">false</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Up</code>
+<code></span>                <span style="color: #51afef;">if</span> row &gt; 0 {</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">up_tile</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>pcb[row - 1][col];</code>
+<code>                    <span style="color: #51afef;">if</span> !up_tile.down &amp;&amp; pcb[row][col].up {</code>
+<code>                        changed += 1;</code>
+<code>                        pcb[row][col].up = <span style="color: #51afef;">false</span>;</code>
+<code>                    }</code>
+<code>                } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> pcb[row][col].up {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We know we can never have a connection up</code>
+<code></span>                    changed += 1;</code>
+<code>                    pcb[row][col].up = <span style="color: #51afef;">false</span>;</code>
+<code>                }</code>
+<code></code>
+<code>                <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Right</code>
+<code></span>                <span style="color: #51afef;">if</span> col &lt; pcb[row].len() - 1 {</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">right_tile</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>pcb[row][col + 1];</code>
+<code>                    <span style="color: #51afef;">if</span> !right_tile.left &amp;&amp; pcb[row][col].right {</code>
+<code>                        changed += 1;</code>
+<code>                        pcb[row][col].right = <span style="color: #51afef;">false</span>;</code>
+<code>                    }</code>
+<code>                } <span style="color: #51afef;">else</span> <span style="color: #51afef;">if</span> pcb[row][col].right {</code>
+<code>                    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We know we can never have a connection to the right</code>
+<code></span>                    changed += 1;</code>
+<code>                    pcb[row][col].right = <span style="color: #51afef;">false</span>;</code>
+<code>                }</code>
+<code>            }</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #c678dd;">eprintln!</span>(<span style="color: #98be65;">"Changed: </span><span style="color: #98be65; font-style: italic;">{changed}</span><span style="color: #98be65;">"</span>);</code>
+<code></code>
+<code>        <span style="color: #51afef;">if</span> changed == 0 {</code>
+<code>            <span style="color: #51afef;">break</span>;</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    cost(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>pcb)</code>
+<code>}</code>
+</code></pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd608cb9" class="outline-2">
+<h2 id="orgd608cb9">Day 10</h2>
+<div class="outline-text-2" id="text-orgd608cb9">
+<p>
+For day 10 we are given what appears to be a maze, with a few different tile types. The goal of this maze is the walk the \(N\) robots to their nearest shelter, reporting the product of all distances walked by the robots. I didn't look too closely at the input at first (nor did I trust that it would be kind ha!) so I ended up running a BFS for each robot until it encountered a shelter, then returning that path it walked to get there. After that I checked to make sure no 2 robots ended up in the same shelter, and that they never occupied the same cell on the same step. As it turns out, each robot is actually in a disjoint maze, so they can never land on the same shelter, nor can they occupy the same cell.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef; font-weight: bold;">#[derive(Debug)]</span></code>
+<code><span style="color: #51afef;">enum</span> <span style="color: #ECBE7B;">Tile</span> {</code>
+<code>    <span style="color: #ECBE7B;">Path</span>,</code>
+<code>    <span style="color: #ECBE7B;">Crystal</span>,</code>
+<code>    <span style="color: #ECBE7B;">Shelter</span>,</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part1</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    input</code>
+<code>        .trim()</code>
+<code>        .split(<span style="color: #98be65;">"\n\n"</span>)</code>
+<code>        .map(|region| {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">robots</span> = <span style="color: #ECBE7B;">Vec</span>::new();</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = region</code>
+<code>                .lines()</code>
+<code>                .enumerate()</code>
+<code>                .map(|(row, line)| {</code>
+<code>                    line.chars()</code>
+<code>                        .enumerate()</code>
+<code>                        .map(|(col, c)| <span style="color: #51afef;">match</span> c {</code>
+<code>                            <span style="color: #98be65;">'.'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span>,</code>
+<code>                            <span style="color: #98be65;">'#'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Crystal</span>,</code>
+<code>                            <span style="color: #98be65;">'S'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Shelter</span>,</code>
+<code>                            <span style="color: #98be65;">'@'</span> =&gt; {</code>
+<code>                                robots.push((row, col));</code>
+<code>                                <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span></code>
+<code>                            }</code>
+<code>                            _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>                        })</code>
+<code>                        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>                })</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>            (robots, map)</code>
+<code>        })</code>
+<code>        .map(|(robots, map)| solve(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>map, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>robots))</code>
+<code>        .product()</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">solve</span>(<span style="color: #dcaeea;">map</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Tile</span>&gt;&gt;, <span style="color: #dcaeea;">robotos</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Strat: for each robot, bfs to a shelter, path len is answer</code>
+<code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">as long as all destinations are unique</code>
+<code></span>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">paths</span> = paths(map, robotos);</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">shelters</span> = paths.iter().map(|p| p.last().unwrap()).collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code>    <span style="color: #c678dd;">eprintln!</span>(<span style="color: #98be65;">"Chosen shelters: </span><span style="color: #98be65; font-style: italic;">{shelters:?}</span><span style="color: #98be65;">"</span>);</code>
+<code>    <span style="color: #51afef;">if</span> shelters.len() != shelters.iter().unique().count() {</code>
+<code>        <span style="color: #51afef; font-weight: bold;">panic!</span>(<span style="color: #98be65;">"Multiple robots on one shelter!"</span>);</code>
+<code>    }</code>
+<code></code>
+<code>    paths.into_iter().map(|p| p.len()).sum()</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">paths</span>(<span style="color: #dcaeea;">map</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Tile</span>&gt;&gt;, <span style="color: #dcaeea;">robotos</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;) -&gt; <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;&gt; {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">paths</span> = <span style="color: #ECBE7B;">Vec</span>::new();</code>
+<code></code>
+<code>    <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">r</span> <span style="color: #51afef;">in</span> robotos {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">path</span> = bfs(map, *r);</code>
+<code>        paths.push(path);</code>
+<code>    }</code>
+<code></code>
+<code>    paths</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">bfs</span>(<span style="color: #dcaeea;">map</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Tile</span>&gt;&gt;, <span style="color: #dcaeea;">position</span>: (<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)) -&gt; <span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt; {</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">q</span> = <span style="color: #ECBE7B;">VecDeque</span>::from([(0, position)]);</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">meta</span>: <span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, (<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>))&gt;&gt; =</code>
+<code>        <span style="color: #51afef; font-weight: bold;">vec!</span>[<span style="color: #51afef; font-weight: bold;">vec!</span>[(<span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>, (<span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>, <span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>)); map[0].len()]; map.len()];</code>
+<code>    meta[position.0][position.1].0 = 0;</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">end</span> = <span style="color: #ECBE7B;">None</span>;</code>
+<code></code>
+<code>    <span style="color: #51afef;">while</span> !q.is_empty() {</code>
+<code>        <span style="color: #51afef;">let</span> (distance, position) = q.pop_front().unwrap();</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">d</span> <span style="color: #51afef;">in</span> [(-1<span style="color: #ECBE7B;">isize</span>, 0), (1, 0), (0, -1), (0, 1)] {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_row</span> = position.0 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span> + d.0;</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_col</span> = position.1 <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span> + d.1;</code>
+<code></code>
+<code>            <span style="color: #51afef;">if</span> !(0..map.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>).contains(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>next_row)</code>
+<code>                || !(0..map[0].len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>).contains(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>next_col)</code>
+<code>            {</code>
+<code>                <span style="color: #51afef;">continue</span>;</code>
+<code>            }</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_pos</span> = (next_row <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>, next_col <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>);</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">tile_type</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>map[next_pos.0][next_pos.1];</code>
+<code>            <span style="color: #51afef;">match</span> tile_type {</code>
+<code>                <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span> =&gt; {}</code>
+<code>                <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Crystal</span> =&gt; <span style="color: #51afef;">continue</span>,</code>
+<code>                <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Shelter</span> =&gt; {}</code>
+<code>            }</code>
+<code></code>
+<code>            <span style="color: #51afef;">if</span> meta[next_pos.0][next_pos.1].0 &gt; distance + 1 {</code>
+<code>                meta[next_pos.0][next_pos.1] = (distance + 1, position);</code>
+<code></code>
+<code>                <span style="color: #51afef;">match</span> tile_type {</code>
+<code>                    <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span> =&gt; {}</code>
+<code>                    <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Crystal</span> =&gt; <span style="color: #51afef;">continue</span>,</code>
+<code>                    <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Shelter</span> =&gt; end = <span style="color: #ECBE7B;">Some</span>(next_pos),</code>
+<code>                }</code>
+<code></code>
+<code>                q.push_back((distance + 1, next_pos));</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">path</span> = <span style="color: #ECBE7B;">Vec</span>::new();</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">cur</span> = end.unwrap();</code>
+<code>    <span style="color: #51afef;">while</span> cur != position {</code>
+<code>        path.push(cur);</code>
+<code>        cur = meta[cur.0][cur.1].1;</code>
+<code>    }</code>
+<code></code>
+<code>    path.reverse();</code>
+<code>    path</code>
+<code>}</code>
+</code></pre>
+</div>
+
+<p>
+For part 2 we now have to control all \(N\) robots at once, with the same command (move NSEW) to each of them at once. If a robot cannot walk in that direction the command is ignored. Our end goal is the same, but we need to land all robots in their shelters on the same step, once again reporting the shortest path, this time taking the product across all mazes.
+</p>
+
+<p>
+This is mostly the same structure of problem as above we just need to track more than one robot. The first step is to again get each robot's closest shelter, and then to set up our A* search. We're using A* as it allows us choose movements that are beneficial (or at least the least harmful) for all robots at once. In this case our cost heuristic is just the largest distance from a robot to its shelter, using the Manhattan distance, and ignoring walls. This priortizes moves that shink the distance for all robots.
+</p>
+
+<p>
+Our queue for A* is just a min heap, with the key being the estimated cost + the real distance traveled. After that it's a basic BFS where we track all positions at once. For each robot we try to move it NSEW, update it to a new position if we can, estimate the cost of that new position, and then update the distance cache, and the queue.
+</p>
+
+<p>
+This process continues until we encouter the first step where all robots are on their shelters, at which point we just return the distance for that state, which equals the number of steps in total.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef; font-weight: bold;">#[derive(PartialEq, Eq)]</span></code>
+<code><span style="color: #51afef;">struct</span> <span style="color: #ECBE7B;">E</span> {</code>
+<code>    <span style="color: #dcaeea;">cost</span>: <span style="color: #ECBE7B;">usize</span>,</code>
+<code>    <span style="color: #dcaeea;">distance</span>: <span style="color: #ECBE7B;">usize</span>,</code>
+<code>    <span style="color: #dcaeea;">positions</span>: <span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;,</code>
+<code>}</code>
+</code></pre>
+</div>
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">impl</span> <span style="color: #ECBE7B;">Ord</span> <span style="color: #51afef;">for</span> <span style="color: #ECBE7B;">E</span> {</code>
+<code>    <span style="color: #51afef;">fn</span> <span style="color: #c678dd;">cmp</span>(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #51afef;">self</span>, <span style="color: #dcaeea;">other</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Self</span>) -&gt; <span style="color: #a9a1e1;">std</span>::<span style="color: #a9a1e1;">cmp</span>::<span style="color: #ECBE7B;">Ordering</span> {</code>
+<code>        <span style="color: #51afef;">if</span> <span style="color: #51afef;">self</span>.cost == other.cost {</code>
+<code>            <span style="color: #51afef;">self</span>.distance.cmp(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>other.distance)</code>
+<code>        } <span style="color: #51afef;">else</span> {</code>
+<code>            <span style="color: #51afef;">self</span>.cost.cmp(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>other.cost).reverse()</code>
+<code>        }</code>
+<code>    }</code>
+<code>}</code>
+</code></pre>
+</div>
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">part2</span>(<span style="color: #dcaeea;">input</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">str</span>) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    input</code>
+<code>        .trim()</code>
+<code>        .split(<span style="color: #98be65;">"\n\n"</span>)</code>
+<code>        .map(|region| {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">robots</span> = <span style="color: #ECBE7B;">Vec</span>::new();</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">map</span> = region</code>
+<code>                .lines()</code>
+<code>                .enumerate()</code>
+<code>                .map(|(row, line)| {</code>
+<code>                    line.chars()</code>
+<code>                        .enumerate()</code>
+<code>                        .map(|(col, c)| <span style="color: #51afef;">match</span> c {</code>
+<code>                            <span style="color: #98be65;">'.'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span>,</code>
+<code>                            <span style="color: #98be65;">'#'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Crystal</span>,</code>
+<code>                            <span style="color: #98be65;">'S'</span> =&gt; <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Shelter</span>,</code>
+<code>                            <span style="color: #98be65;">'@'</span> =&gt; {</code>
+<code>                                robots.push((row, col));</code>
+<code>                                <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Path</span></code>
+<code>                            }</code>
+<code>                            _ =&gt; <span style="color: #51afef; font-weight: bold;">panic!</span>(),</code>
+<code>                        })</code>
+<code>                        .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;()</code>
+<code>                })</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>            (robots, map)</code>
+<code>        })</code>
+<code>        .map(|(robots, map)| <span style="color: #51afef; font-weight: bold;">dbg!</span>(solve2(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>map, <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>robots)))</code>
+<code>        .product()</code>
+<code>}</code>
+</code></pre>
+</div>
+<div class="org-src-container">
+<pre class="src src-rust"><code><code><span style="color: #51afef;">fn</span> <span style="color: #c678dd;">solve2</span>(<span style="color: #dcaeea;">map</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Vec</span>&lt;<span style="color: #ECBE7B;">Tile</span>&gt;&gt;, <span style="color: #dcaeea;">robotos</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span><span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;) -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">We need to search with all robots at once, something like a*</code>
+<code></span>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">paths</span> = paths(map, robotos);</code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">shelters</span> = paths.iter().map(|p| *p.last().unwrap()).collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cost</span> = |<span style="color: #dcaeea;">cur_rob_positions</span>: <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>[(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)]| -&gt; <span style="color: #ECBE7B;">usize</span> {</code>
+<code>        cur_rob_positions</code>
+<code>            .iter()</code>
+<code>            .zip(shelters.iter())</code>
+<code>            .map(|(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>(ry, rx), (sy, sx))| sy.abs_diff(ry) + sx.abs_diff(rx))</code>
+<code>            .max()</code>
+<code>            .unwrap_or(0)</code>
+<code>    };</code>
+<code></code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Queue holds cost to sort by, min heap, so we choose lowest cost</code>
+<code></span>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Cost is estimated above as max manhatten distance from rob to shelter</code>
+<code></span>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">q</span> = <span style="color: #ECBE7B;">BinaryHeap</span>::&lt;<span style="color: #ECBE7B;">E</span>&gt;::from([<span style="color: #ECBE7B;">E</span> {</code>
+<code>        <span style="color: #dcaeea;">cost</span>: cost(robotos),</code>
+<code>        <span style="color: #dcaeea;">distance</span>: 0,</code>
+<code>        <span style="color: #dcaeea;">positions</span>: robotos.clone(),</code>
+<code>    }]);</code>
+<code></code>
+<code>    <span style="color: #5B6268;">// </span><span style="color: #5B6268;">Cache holds true distance walked</code>
+<code></span>    <span style="color: #51afef;">let</span> <span style="color: #51afef;">mut</span> <span style="color: #dcaeea;">cache</span> = <span style="color: #ECBE7B;">BTreeMap</span>::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;(<span style="color: #ECBE7B;">usize</span>, <span style="color: #ECBE7B;">usize</span>)&gt;, <span style="color: #ECBE7B;">usize</span>&gt;::from([(robotos.clone(), 0)]);</code>
+<code></code>
+<code>    <span style="color: #51afef;">while</span> !q.is_empty() {</code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">head</span> = q.pop().unwrap();</code>
+<code></code>
+<code>        <span style="color: #51afef;">if</span> head.positions == shelters {</code>
+<code>            <span style="color: #51afef;">break</span>;</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">if</span> head.distance &gt; cache[<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>head.positions] {</code>
+<code>            <span style="color: #51afef;">continue</span>;</code>
+<code>        }</code>
+<code></code>
+<code>        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">r_positions</span> = head.positions;</code>
+<code></code>
+<code>        <span style="color: #51afef;">for</span> <span style="color: #dcaeea;">d</span> <span style="color: #51afef;">in</span> [(-1<span style="color: #ECBE7B;">isize</span>, 0), (1, 0), (0, -1), (0, 1)] {</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_r_positions</span> = r_positions</code>
+<code>                .iter()</code>
+<code>                .map(|(y, x)| {</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_row</span> = *y <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span> + d.0;</code>
+<code>                    <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_col</span> = *x <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span> + d.1;</code>
+<code></code>
+<code>                    <span style="color: #51afef;">if</span> !(0..map.len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>).contains(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>next_row)</code>
+<code>                        || !(0..map[0].len() <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">isize</span>).contains(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>next_col)</code>
+<code>                    {</code>
+<code>                        (*y, *x)</code>
+<code>                    } <span style="color: #51afef;">else</span> {</code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">next_pos</span> = (next_row <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>, next_col <span style="color: #51afef;">as</span> <span style="color: #ECBE7B;">usize</span>);</code>
+<code>                        <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">tile_type</span> = <span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>map[next_pos.0][next_pos.1];</code>
+<code>                        <span style="color: #51afef;">if</span> <span style="color: #51afef; font-weight: bold;">matches!</span>(tile_type, <span style="color: #ECBE7B;">Tile</span>::<span style="color: #ECBE7B;">Crystal</span>) {</code>
+<code>                            (*y, *x)</code>
+<code>                        } <span style="color: #51afef;">else</span> {</code>
+<code>                            next_pos</code>
+<code>                        }</code>
+<code>                    }</code>
+<code>                })</code>
+<code>                .collect::&lt;<span style="color: #ECBE7B;">Vec</span>&lt;_&gt;&gt;();</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cost</span> = cost(<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>next_r_positions);</code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">distance</span> = head.distance + 1;</code>
+<code></code>
+<code>            <span style="color: #51afef;">let</span> <span style="color: #dcaeea;">cur_dist</span> = cache.entry(next_r_positions.clone()).or_insert(<span style="color: #ECBE7B;">usize</span>::<span style="color: #ECBE7B;">MAX</span>);</code>
+<code>            <span style="color: #51afef;">if</span> distance &lt; *cur_dist {</code>
+<code>                *cur_dist = distance;</code>
+<code></code>
+<code>                q.push(<span style="color: #ECBE7B;">E</span> {</code>
+<code>                    <span style="color: #dcaeea;">cost</span>: cost + distance,</code>
+<code>                    distance,</code>
+<code>                    <span style="color: #dcaeea;">positions</span>: next_r_positions,</code>
+<code>                });</code>
+<code>            }</code>
+<code>        }</code>
+<code>    }</code>
+<code></code>
+<code>    cache[<span style="color: #bbc2cf; background-color: #282c34;">&amp;</span>shelters]</code>
 <code>}</code>
 </code></pre>
 </div>
