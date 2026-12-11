@@ -1,9 +1,4 @@
-use std::{
-    cmp::Reverse,
-    collections::{BinaryHeap, HashSet},
-};
-
-use rayon::prelude::*;
+use std::{cmp::Reverse, collections::BinaryHeap};
 
 const INPUT: &str = include_str!("../.part1.input");
 
@@ -47,61 +42,33 @@ fn part1(program: &str, item: i64) -> i64 {
     acc
 }
 
-type Piece = (i128, i128, u128);
+struct Range(i128, i128);
 
-fn normalize(domains: Vec<Piece>) -> Vec<Piece> {
-    let mut new: Vec<Piece> = Vec::with_capacity(domains.len() * 2);
-    let mut q: BinaryHeap<(Reverse<i128>, i128, u128)> = domains
-        .into_iter()
-        .map(|(lo, hi, count)| (Reverse(lo), hi, count))
-        .collect();
+fn merge_ranges(ranges: Vec<Range>) -> Vec<Range> {
+    let mut sorted_ranges = ranges;
+    sorted_ranges.sort_by_key(|r| r.0);
 
-    while q.len() > 1 {
-        let a = q.pop().unwrap();
-        let b = q.pop().unwrap();
+    let mut merged: Vec<Range> = Vec::new();
 
-        if a.1 < b.0.0 {
-            if let Some(last) = new.last_mut()
-                && last.1 + 1 == a.0.0
-                && last.2 == a.2
-            {
-                // Merge into previous region if we touch, and count is the same
-                last.1 = a.1;
+    for range in sorted_ranges {
+        if let Some(last) = merged.last_mut() {
+            if last.1 >= range.0 - 1 {
+                last.1 = last.1.max(range.1);
             } else {
-                new.push((a.0.0, a.1, a.2));
-                q.push(b);
+                merged.push(range);
             }
         } else {
-            // Head, middle, tail
-            if a.0.0 < b.0.0 {
-                // Head
-                new.push((a.0.0, b.0.0 - 1, a.2));
-            }
-
-            q.push((b.0, a.1.min(b.1), a.2 + b.2));
-
-            if a.1 != b.1 {
-                q.push((
-                    Reverse(a.1.min(b.1) + 1),
-                    a.1.max(b.1),
-                    if a.1 > b.1 { a.2 } else { b.2 },
-                ));
-            }
+            merged.push(range);
         }
     }
 
-    if q.len() == 1 {
-        let head = q.pop().unwrap();
-        new.push((head.0.0, head.1, head.2));
-    }
-
-    new
+    merged
 }
 
-fn part2(program: &str, target: i64) -> usize {
-    let mut domains: Vec<Piece> = Vec::from([(i64::MIN as i128, i64::MAX as i128, 1)]);
+fn part2(program: &str, target: i128) -> i128 {
+    let mut ranges: Vec<Range> = Vec::from([Range(target, target)]);
 
-    for line in program.trim().lines() {
+    for line in program.trim().lines().rev() {
         let parts = line.split(' ').collect::<Vec<_>>();
 
         let cond = if parts.len() > 5 {
@@ -121,44 +88,42 @@ fn part2(program: &str, target: i64) -> usize {
         } else {
             parts[2].parse::<i128>().unwrap()
         };
-        let next = |(lo, hi, count): Piece| -> Piece {
+
+        let next = |Range(lo, hi): Range| -> Range {
             if plus {
-                (lo + operand, hi + operand, count)
+                Range(lo - operand, hi - operand)
             } else {
-                (operand - hi, operand - lo, count)
+                Range(operand - hi, operand - lo)
             }
         };
 
-        let next: Vec<Piece> = match cond {
-            None => domains.into_iter().map(|d| next(d)).collect(),
-            Some(Conditional::Lt(rhs)) => domains
+        let next: Vec<Range> = match cond {
+            None => ranges.into_iter().map(|r| next(r)).collect(),
+            Some(Conditional::Lt(rhs)) => ranges
                 .into_iter()
-                .flat_map(|(lo, hi, count)| {
-                    // Section off into the parts of the range that meet and don't meet the conditional
-                    let passes =
-                        (lo <= hi.min(rhs - 1)).then(|| next((lo, hi.min(rhs - 1), count)));
-                    let fails = (lo.max(rhs) <= hi).then(|| (lo.max(rhs), hi, count));
+                .flat_map(|Range(lo, hi)| {
+                    let new_r = next(Range(lo, hi));
+                    let passes = (new_r.0 <= rhs - 1).then(|| Range(new_r.0, new_r.1.min(rhs - 1)));
+                    let fails = (hi >= rhs).then(|| Range(lo.max(rhs), hi));
                     passes.into_iter().chain(fails)
                 })
                 .collect(),
-            Some(Conditional::Gt(rhs)) => domains
+            Some(Conditional::Gt(rhs)) => ranges
                 .into_iter()
-                .flat_map(|(lo, hi, count)| {
-                    // Same thing as above, just flipped
-                    let passes =
-                        (hi >= lo.max(rhs + 1)).then(|| next((lo.max(rhs + 1), hi, count)));
-                    let fails = (rhs.min(hi) >= lo).then(|| (lo, hi.min(rhs), count));
+                .flat_map(|Range(lo, hi)| {
+                    let new_r = next(Range(lo, hi));
+                    let passes = (new_r.1 >= rhs + 1).then(|| Range(new_r.0.max(rhs + 1), new_r.1));
+                    let fails = (lo <= rhs).then(|| Range(lo, hi.min(rhs)));
                     passes.into_iter().chain(fails)
                 })
                 .collect(),
         };
 
-        domains = normalize(next);
+        ranges = merge_ranges(next);
     }
 
-    domains
+    ranges
         .into_iter()
-        .filter(|&(lo, hi, _)| (lo..=hi).contains(&(target as i128)))
-        .map(|(_, _, count)| count as usize)
-        .sum()
+        .map(|Range(lo, hi)| hi - lo + 1)
+        .sum::<i128>()
 }
