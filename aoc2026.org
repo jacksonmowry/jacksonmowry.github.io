@@ -217,3 +217,40 @@ This process continues until we encounter the first step where all robots are on
 #+RUST_INCLUDE: "aoc2026/day10/src/main.rs" "impl Ord for E"
 #+RUST_INCLUDE: "aoc2026/day10/src/main.rs" part2
 #+RUST_INCLUDE: "aoc2026/day10/src/main.rs" solve2
+
+* Day 11
+For day 11 we're given a program to be executed by a simple 2 address code machine with a single register. In addition to the 2 address code each instruction can have an optional conditional, that will only all the preceding instruction to execute if the conditional is true.
+
+For part 1 our task is to start the single register equal to =2026= and determine what the ending value is. A simple walk through the instructions line by line obeying the conditionals accomplishes this.
+
+#+RUST_INCLUDE: "aoc2026/day11/src/main.rs" part1
+
+The second part of the puzzle reverses the condition, no instead of starting at =2026= we just end there. Our new task is to calculate all possible values that can lead us to =2026=. My first attempt at solving this worked from the end of the program input and effectively applied a reverse step to all possible numbers at that point.
+
+Take the starting value =2026= and the last line of input =acc = acc + -359=. This is an unconditional instruction so it must always be executed, therefore we know there is exactly one value in the preimage for every value we current hold (remember we're stepping backwards). So we do a simple =2026 - -359= giving us =2385=.
+
+For instructions with a conditional we can produce either 1 or 2 preimage values for each value we hold. The next line =acc = 4769 - acc if acc < 2385= has 2 components. First we need to compute the inverse, so =4769 - 2385= giving us =2384=. Second we need to see if our current value (=2385=) passes the condition (=2385 < 2385=) which in this case is false. So, with those 2 values collected we now know that our preimage for =2385= at this stage is =[2385, 2384]=. If the conditional was true that would mean we must apply the operation, and therefore would not include the current value in the preimage.
+
+Sadly, this approach does work, but it's far too slow for the puzzle input we're given.
+
+The approach I ended up going with walks the puzzle from the top down tracking the ranges of inputs that are currently valid. We start with an infinite range (assuming =i64= ranges for the puzzle) and then walk down the program one line at a time. We track a series of domains (or =Piece= types).
+
+#+RUST_INCLUDE: "aoc2026/day11/src/main.rs" "type Piece"
+
+For the unconditional instructions things are easy, we simply take each range we have, and either shift it for a =+= instruction, or flip lo/hi, negate them, then shift for =-=.
+
+#+begin_example
+(lo, hi) -> instruction -> result
+(2026, 2030) -> acc = 4736 - acc -> (4736 - 2030, 4736 - 2026) = (2706, 2710)
+(2026, 2030) -> acc = acc + 4 -> (2026 + 4, 2030 + 4) = (2030, 2034)
+#+end_example
+
+The result is the range of values which can be produced by the input range when applying the instruction.
+
+Conditional instructions again have the possibility to split into 1 or 2 ranges, so we handle those separately. For each range we divide it into a "passes" and "fails" section, where passes contains all numbers for which the conditional is true, and fails everything else. For the range which passes the condition we apply the transformation shown in the box above, and the fails range is passed through untouched.
+
+#+RUST_INCLUDE: "aoc2026/day11/src/main.rs" part2
+
+To keep the working set of ranges under control we then normalize the set of ranges after each pass. This merges overlapping ranges, keeping track of the count of inputs that landed us within this range. We have to track counts because multiple starting paths may converge into a single range down the line, and we don't want to undercount them.
+
+#+RUST_INCLUDE: "aoc2026/day11/src/main.rs" normalize
